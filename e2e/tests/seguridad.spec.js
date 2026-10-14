@@ -16,7 +16,7 @@ test("SEG-01 Con contraseña incorrecta NO deja entrar y muestra el error", asyn
 });
 
 test("SEG-02 Con un usuario que no existe tampoco deja entrar (mismo mensaje)", async ({ page }) => {
-  await iniciarSesion(page, { usuario: "hacker", contrasena: "Admin2026*" });
+  await iniciarSesion(page, { usuario: "hacker", contrasena: "marcos123" });
   await expect(page.getByTestId("mensaje-login")).toHaveText("Usuario o contraseña incorrectos");
   await expect(page.getByTestId("pantalla-app")).toBeHidden();
 });

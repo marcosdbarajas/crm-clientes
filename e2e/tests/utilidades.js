@@ -2,8 +2,8 @@
 const { expect } = require("@playwright/test");
 
 const EVIDENCIAS = "../evidencias/e2e/";
-const ADMIN = { usuario: "admin", contrasena: "Admin2026*" };
-const VENDEDOR = { usuario: "vendedor", contrasena: "Vendedor2026*" };
+const ADMIN = { usuario: "admin", contrasena: "marcos123" };
+const VENDEDOR = { usuario: "vendedor", contrasena: "marcos123" };
 
 // Deja el CRM con los datos iniciales (solo existe en modo pruebas)
 async function reiniciarDatos(request) {

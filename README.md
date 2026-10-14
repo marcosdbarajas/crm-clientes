@@ -16,7 +16,7 @@ Proyecto académico de **Nuevas Tecnologías** que aplica las 8 etapas del ciclo
 | 📦 **Inventario y ventas** | **No se puede vender más de lo que hay en bodega** (vender 8 con 6 → rechazado, 409): el stock nunca queda negativo, ni siquiera con ventas simultáneas. Cantidades 0 o negativas → rechazadas. |
 | 👥 **Clientes** | Nombre de 3+ letras, correo válido y único, celular `3xx` o fijo `60x` de 10 dígitos, valor ≥ 0. |
 
-Usuarios de demostración: `admin` / `Admin2026*` (administrador) y `vendedor` / `Vendedor2026*` (vendedor).
+Usuarios del CRM: `admin` / `marcos123` (administrador) y `vendedor` / `marcos123` (vendedor).
 
 ## Resultados de la etapa de Pruebas
 

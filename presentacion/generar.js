@@ -181,8 +181,8 @@ function niveles(s, filas, x, y, w, color, fondo) {
   const s = D.contenido("Pruebas de seguridad: autenticación y autorización", "Seguridad");
   D.codigo(s, [
     "@ParameterizedTest(name = \"rechaza usuario [{0}] con contraseña [{1}]\")",
-    "@CsvSource({\"admin, admin123\", \"admin, admin2026*\",",
-    "            \"noexiste, Admin2026*\", \"vendedor, Admin2026*\"})",
+    "@CsvSource({\"admin, admin123\", \"admin, Marcos123\",",
+    "            \"admin, marcos12\", \"noexiste, marcos123\"})",
     "void credencialesIncorrectas(String usuario, String contrasena) {",
     "    AutenticacionException error = assertThrows(",
     "        AutenticacionException.class,",

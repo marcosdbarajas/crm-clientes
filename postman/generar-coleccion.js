@@ -77,14 +77,14 @@ const coleccion = {
       peticion("Login con contraseña incorrecta", "POST", "/api/login", {
         formulario: { usuario: "admin", contrasena: "admin123" }, pruebas: [estado(401), errorEs(CREDENCIALES), SIN_TOKEN] }),
       peticion("Login con usuario inexistente", "POST", "/api/login", {
-        formulario: { usuario: "hacker", contrasena: "Admin2026*" }, pruebas: [estado(401), errorEs(CREDENCIALES), SIN_TOKEN] }),
+        formulario: { usuario: "hacker", contrasena: "marcos123" }, pruebas: [estado(401), errorEs(CREDENCIALES), SIN_TOKEN] }),
       peticion("Acceso a clientes sin token", "GET", "/api/clientes", { pruebas: [estado(401), errorEs("Debe iniciar sesión")] }),
       peticion("Acceso con token inventado", "GET", "/api/clientes", {
         token: "tokenInventado", pruebas: [estado(401), errorEs("Sesión inválida")] }),
       peticion("Login correcto - administrador", "POST", "/api/login", {
-        formulario: { usuario: "admin", contrasena: "Admin2026*" }, pruebas: guardarToken("tokenAdmin", "ADMIN").concat([RAPIDO]) }),
+        formulario: { usuario: "admin", contrasena: "marcos123" }, pruebas: guardarToken("tokenAdmin", "ADMIN").concat([RAPIDO]) }),
       peticion("Login correcto - vendedor", "POST", "/api/login", {
-        formulario: { usuario: "vendedor", contrasena: "Vendedor2026*" }, pruebas: guardarToken("tokenVendedor", "VENDEDOR") })
+        formulario: { usuario: "vendedor", contrasena: "marcos123" }, pruebas: guardarToken("tokenVendedor", "VENDEDOR") })
     ] },
     { name: "2. Manejo de datos - Clientes", item: [
       peticion("Registrar cliente válido", "POST", "/api/clientes", { token: "tokenAdmin", formulario: ANA, pruebas: [estado(201),

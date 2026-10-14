@@ -10,9 +10,9 @@ public class UsuarioRepositorio {
 
     /** Credenciales de demostración (solo para la exposición académica). */
     public static final String ADMIN = "admin";
-    public static final String CLAVE_ADMIN = "Admin2026*";
+    public static final String CLAVE_ADMIN = "marcos123";
     public static final String VENDEDOR = "vendedor";
-    public static final String CLAVE_VENDEDOR = "Vendedor2026*";
+    public static final String CLAVE_VENDEDOR = "marcos123";
 
     private final Map<String, Usuario> usuarios = new ConcurrentHashMap<>();
 
