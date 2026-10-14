@@ -22,8 +22,13 @@ const C = {
   borde: "E5E7EB", fondo: "F8FAFC", verde: "15803D", verdeClaro: "DCFCE7", rojo: "B91C1C",
   rojoClaro: "FEE2E2", ambar: "B45309", ambarClaro: "FEF3C7", blanco: "FFFFFF"
 };
-const FUENTE = "Segoe UI";
-const CODIGO = "Consolas";
+// PARA_PDF=1 usa fuentes instaladas en la VM (DejaVu) para que el PDF se vea igual en cualquier equipo
+const PARA_PDF = process.env.PARA_PDF === "1";
+const FUENTE = PARA_PDF ? "DejaVu Sans" : "Segoe UI";
+const CODIGO = PARA_PDF ? "DejaVu Sans Mono" : "Consolas";
+// DejaVu es más ancha que Segoe UI/Consolas: en el PDF se reduce un poco el tamaño
+const AJUSTE_TITULO = PARA_PDF ? 0.86 : 1;
+const AJUSTE_CODIGO = PARA_PDF ? 0.84 : 1;
 
 const pptx = new PptxGenJS();
 pptx.layout = "LAYOUT_WIDE"; // 13.33 x 7.5 pulgadas
@@ -62,7 +67,7 @@ function contenido(titulo, seccion) {
   s.background = { color: C.blanco };
   s.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 13.33, h: 0.12, fill: { color: C.azul }, line: { color: C.azul } });
   s.addText(seccion.toUpperCase(), { x: 0.6, y: 0.35, w: 9, h: 0.3, fontFace: FUENTE, fontSize: 11, bold: true, color: C.azul, charSpacing: 2 });
-  s.addText(titulo, { x: 0.6, y: 0.62, w: 12.1, h: 0.75, fontFace: FUENTE, fontSize: 28, bold: true, color: C.navy });
+  s.addText(titulo, { x: 0.6, y: 0.62, w: 12.1, h: 0.75, fontFace: FUENTE, fontSize: Math.round(28 * AJUSTE_TITULO), bold: true, color: C.navy });
   s.addText("CRM PyMEs · Etapa 4: Pruebas", { x: 0.6, y: 7.0, w: 6, h: 0.3, fontFace: FUENTE, fontSize: 10, color: C.suave });
   s.addText(String(numero + 1), { x: 12.1, y: 7.0, w: 0.6, h: 0.3, fontFace: FUENTE, fontSize: 10, color: C.suave, align: "right" });
   return s;
@@ -95,7 +100,7 @@ function codigo(slide, lineas, x, y, w, h, titulo, tam) {
     if (/^ *(\/\/|<!--|#)/.test(l)) color = "94A3B8";
     else if (/@Test|@Parameterized|@ValueSource|@DisplayName|@Nested|@BeforeEach/.test(l)) color = "FBBF24";
     else if (/<artifactId>|<groupId>/.test(l)) color = "93C5FD";
-    return { text: l.length ? l : " ", options: { fontFace: CODIGO, fontSize: tam || 12, color: color, breakLine: i < lineas.length - 1 } };
+    return { text: l.length ? l : " ", options: { fontFace: CODIGO, fontSize: Math.round((tam || 12) * AJUSTE_CODIGO * 2) / 2, color: color, breakLine: i < lineas.length - 1 } };
   });
   slide.addText(runs, { x: x + 0.2, y: y + (titulo ? 0.42 : 0.18), w: w - 0.4, h: h - (titulo ? 0.55 : 0.3), valign: "top", margin: 0, paraSpaceAfter: 0 });
 }
@@ -294,7 +299,7 @@ function kpi(slide, valor, etiqueta, x, y, w, color, fondo) {
 
 // ---------- 9. Configuración Playwright ----------
 (function () {
-  const s = contenido("Cómo se configura (2): pruebas end-to-end con Playwright", "Configuración");
+  const s = contenido("Cómo se configura (2): pruebas E2E con Playwright", "Configuración");
   codigo(s, [
     "// playwright.config.js",
     "use: {",
@@ -476,6 +481,6 @@ DIAPOSITIVAS.forEach(function (s, i) {
   if (NOTAS[i]) s.addNotes(NOTAS[i]);
 });
 
-pptx.writeFile({ fileName: path.join(__dirname, "Etapa4-Pruebas-CRM-PyMEs.pptx") }).then(function (f) {
+pptx.writeFile({ fileName: PARA_PDF ? "/tmp/Etapa4-Pruebas-CRM-PyMEs.pptx" : path.join(__dirname, "Etapa4-Pruebas-CRM-PyMEs.pptx") }).then(function (f) {
   console.log("Presentación generada: " + f);
 });
