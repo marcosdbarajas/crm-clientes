@@ -68,9 +68,10 @@ y **pruebas independientes** (los datos se reinician antes de cada prueba).
 
 ## 8. Cómo se ejecuta
 ```bash
-./scripts/ejecutar-pruebas.sh          # todo: JUnit + cobertura + Newman + E2E + evidencias
-./scripts/demo-falla.sh inventario     # demostración: se quita el control de stock
-./scripts/demo-falla.sh seguridad      # demostración: se quita la verificación de contraseña
+./scripts/ejecucion-oficial.sh         # ejecución oficial completa + informe
+./scripts/ejecutar-pruebas.sh          # solo las pruebas: JUnit + cobertura + Newman + E2E
+./scripts/inyectar-defecto.sh inventario     # inyección de defecto: se quita el control de stock
+./scripts/inyectar-defecto.sh seguridad      # inyección de defecto: se quita la verificación de contraseña
 ```
 
 ## 9. Resultados obtenidos
@@ -80,6 +81,6 @@ y **pruebas independientes** (los datos se reinician antes de cada prueba).
 | Postman / Newman | **21 peticiones, 42 validaciones, 0 fallos** |
 | Pruebas E2E | **14 / 14 aprobadas** |
 | Cobertura de líneas | **92,6 %** (seguridad y servicio: 98 %) |
-| Defecto simulado: sin control de stock | **Detectado**: 5 pruebas fallan (se llegó a stock -4) |
-| Defecto simulado: sin verificación de contraseña | **Detectado**: 7 pruebas fallan |
+| Defecto inyectado: sin control de stock | **Detectado**: 5 pruebas fallan (se llegó a stock -4) |
+| Defecto inyectado: sin verificación de contraseña | **Detectado**: 7 pruebas fallan |
 | Hallazgo real | SEG-01 (E2E) detectó que el panel del CRM se veía antes del login; corregido en el CSS |

@@ -80,8 +80,18 @@ function newman() {
   };
 }
 
-function metricas() {
+// Datos de la ejecución oficial (los escribe scripts/generar-informe.js)
+function ejecucion() {
+  const archivo = path.join(RAIZ, "evidencias", "ejecucion.json");
+  if (!fs.existsSync(archivo)) {
+    throw new Error("Falta evidencias/ejecucion.json: ejecute ./scripts/ejecucion-oficial.sh");
+  }
+  return JSON.parse(fs.readFileSync(archivo, "utf8"));
+}
+
+function metricas(opciones) {
   const m = { junit: junit(), cobertura: cobertura(), e2e: e2e(), newman: newman() };
+  if (!(opciones && opciones.sinEjecucion)) m.ejecucion = ejecucion();
   const fallos = m.junit.fallos + m.e2e.fallos + m.newman.fallos;
   if (fallos > 0) {
     throw new Error("Hay " + fallos + " pruebas fallidas: corrija antes de generar la presentación");

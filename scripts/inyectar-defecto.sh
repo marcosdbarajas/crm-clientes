@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Demostración para la exposición: se introduce un defecto a propósito, las pruebas lo detectan,
-# se corrige y las pruebas vuelven a pasar.
+# Inyección de defectos (verificación de la eficacia de las pruebas): se introduce un defecto a
+# propósito, se comprueba que las pruebas lo detectan, se restaura el código y se verifica que
+# vuelven a pasar.
 #
-# Uso: ./scripts/demo-falla.sh [inventario|seguridad|correo]
+# Uso: ./scripts/inyectar-defecto.sh [inventario|seguridad|correo]
 #   inventario (por defecto): se quita el control de stock -> se podrían vender 8 con 6 en bodega
 #   seguridad:                se quita la verificación de contraseña -> cualquiera podría entrar
 #   correo:                   se quita la validación de correo duplicado
@@ -31,8 +32,8 @@ esac
 REEMPLAZO='if (false)'
 [ "$DEFECTO" = seguridad ] && REEMPLAZO='if (encontrado.isEmpty())'
 
-RESPALDO=/tmp/demo-falla-respaldo.java
-LOG=evidencias/logs/log-falla-$DEFECTO
+RESPALDO=/tmp/inyectar-defecto-respaldo.java
+LOG=evidencias/logs/defecto-$DEFECTO
 mkdir -p evidencias/logs
 cp "$ARCHIVO" "$RESPALDO"
 # Pase lo que pase (incluso Ctrl+C), el código original se restaura al salir

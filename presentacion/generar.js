@@ -345,20 +345,20 @@ function niveles(s, filas, x, y, w, color, fondo) {
   D.nota(s, "Segunda evidencia: la cobertura. El " + M.coberturaTexto + " de las líneas se ejecuta durante las pruebas; seguridad está al " + P.seguridad + " % y las reglas de negocio al " + P.servicio + " %. Si la cobertura bajara del 70 %, el build fallaría automáticamente.");
 })();
 
-// Cuántas pruebas fallaron en cada demostración (se lee del log real de Maven)
-function fallasDemo(defecto) {
+// Cuántas pruebas fallaron con cada defecto inyectado (se lee del log real de Maven)
+function fallasDefecto(defecto) {
   const log = require("fs").readFileSync(require("path").join(__dirname, "..", "evidencias", "logs",
-    "log-falla-" + defecto + "-detectada.txt"), "utf8");
+    "defecto-" + defecto + "-detectada.txt"), "utf8");
   const totales = log.match(/Tests run: \d+, Failures: (\d+), Errors: (\d+), Skipped: \d+$/gm);
   const ultimo = /Failures: (\d+), Errors: (\d+)/.exec(totales[totales.length - 1]);
   return Number(ultimo[1]) + Number(ultimo[2]);
 }
 
-// ---------- 17. Demostración: defecto de inventario ----------
+// ---------- 17. Inyección de defectos: inventario ----------
 (function () {
-  const s = D.contenido("Demostración: las pruebas detectan un error a propósito", "Evidencias");
+  const s = D.contenido("Inyección de defectos: ¿las pruebas detectan los errores?", "Evidencias");
   [["1", "Se introduce un defecto", "Se borra el control de stock en InventarioService: se podría vender más de lo que hay.", C.ambar, C.ambarClaro],
-   ["2", "Las pruebas fallan", fallasDemo("inventario") + " pruebas fallan: se esperaba el rechazo y no ocurrió (el stock llegó a -4) → BUILD FAILURE.", C.rojo, C.rojoClaro],
+   ["2", "Las pruebas fallan", fallasDefecto("inventario") + " pruebas fallan: se esperaba el rechazo y no ocurrió (el stock llegó a -4) → BUILD FAILURE.", C.rojo, C.rojoClaro],
    ["3", "Se corrige y vuelve a pasar", "Se restaura el código → " + J.total + "/" + J.total + " aprobadas → BUILD SUCCESS.", C.verde, C.verdeClaro]
   ].forEach(function (p, i) {
     const x = 0.6 + i * 4.1;
@@ -367,11 +367,11 @@ function fallasDemo(defecto) {
     s.addText(p[1], { x: x + 0.75, y: 1.75, w: 3.0, h: 0.55, fontFace: FUENTE, fontSize: 16, bold: true, color: p[3], valign: "middle" });
     s.addText(p[2], { x: x + 0.2, y: 2.35, w: 3.55, h: 0.95, fontFace: FUENTE, fontSize: 12, color: C.texto, valign: "top" });
   });
-  D.imagen(s, CAP + "terminal-falla-inventario.png", 0.6, 3.6, 12.1, 2.7);
-  D.codigo(s, ["$ ./scripts/demo-falla.sh inventario"], 0.6, 6.4, 4.6, 0.5, null, 13);
+  D.imagen(s, CAP + "terminal-defecto-inventario.png", 0.6, 3.6, 12.1, 2.7);
+  D.codigo(s, ["$ ./scripts/inyectar-defecto.sh inventario"], 0.6, 6.4, 4.6, 0.5, null, 13);
   s.addText("Así se demuestra que las pruebas sí protegen el código: si algo se rompe, avisan antes de llegar al cliente.",
     { x: 5.4, y: 6.4, w: 7.3, h: 0.5, fontFace: FUENTE, fontSize: 13, italic: true, color: C.navy, valign: "middle" });
-  D.nota(s, "Esta es la prueba de que las pruebas sirven. Borré a propósito el control de stock: " + fallasDemo("inventario") + " pruebas fallaron de inmediato y el build se detuvo; la de concurrencia incluso mostró el stock en -4. Al restaurar el código, todas vuelven a pasar.");
+  D.nota(s, "Para verificar que las pruebas realmente sirven, inyecté un defecto: borré a propósito el control de stock: " + fallasDefecto("inventario") + " pruebas fallaron de inmediato y el build se detuvo; la de concurrencia incluso mostró el stock en -4. Al restaurar el código, todas vuelven a pasar.");
 })();
 
 // ---------- 18. Hallazgo real y defecto de seguridad ----------
@@ -380,12 +380,12 @@ function fallasDemo(defecto) {
   D.tarjeta(s, "Error real encontrado por Playwright",
     "Un estilo CSS anulaba el atributo hidden: el panel del CRM se veía ANTES de iniciar sesión (los datos no cargaban, pero la pantalla quedaba expuesta). Se corrigió en el CSS y la prueba quedó como protección.",
     0.6, 1.6, 5.9, 2.75, C.rojo, C.rojoClaro);
-  D.tarjeta(s, "Demostración de seguridad",
-    "Si alguien borra la verificación de la contraseña, cualquiera podría entrar con una clave falsa: " + fallasDemo("seguridad") + " pruebas fallan y el build se detiene.",
+  D.tarjeta(s, "Defecto inyectado en seguridad",
+    "Si alguien borra la verificación de la contraseña, cualquiera podría entrar con una clave falsa: " + fallasDefecto("seguridad") + " pruebas fallan y el build se detiene.",
     0.6, 4.55, 5.9, 2.3, C.violeta, C.violetaClaro);
-  D.imagen(s, CAP + "terminal-falla-seguridad.png", 6.8, 1.6, 5.95, 4.7, { arriba: true });
-  D.codigo(s, ["$ ./scripts/demo-falla.sh seguridad"], 6.8, 6.35, 5.95, 0.5, null, 13);
-  D.nota(s, "Lo más valioso: mientras escribía las pruebas de seguridad, Playwright encontró un error real. Por un detalle del CSS, el panel del CRM se veía antes de iniciar sesión. Lo corregí y la prueba quedó como protección. Además, si alguien elimina la verificación de contraseña, " + fallasDemo("seguridad") + " pruebas lo detectan.");
+  D.imagen(s, CAP + "terminal-defecto-seguridad.png", 6.8, 1.6, 5.95, 4.7, { arriba: true });
+  D.codigo(s, ["$ ./scripts/inyectar-defecto.sh seguridad"], 6.8, 6.35, 5.95, 0.5, null, 13);
+  D.nota(s, "Lo más valioso: mientras escribía las pruebas de seguridad, Playwright encontró un error real. Por un detalle del CSS, el panel del CRM se veía antes de iniciar sesión. Lo corregí y la prueba quedó como protección. Además, si alguien elimina la verificación de contraseña, " + fallasDefecto("seguridad") + " pruebas lo detectan.");
 })();
 
 // ---------- 19. Integración continua ----------
@@ -417,34 +417,35 @@ function fallasDemo(defecto) {
   D.nota(s, "Todo esto se automatiza con integración continua: en cada cambio, GitHub Actions corre JUnit, Newman y Playwright. La etapa solo se aprueba si pasan las " + TOTAL + " pruebas, la cobertura es de al menos 70 % y se generan las evidencias.");
 })();
 
-// ---------- 20. Demo en vivo ----------
+// ---------- 20. Reproducir la evidencia ----------
 (function () {
-  const s = D.contenido("Demostración en vivo (máquina virtual dev-lab)", "Demo");
+  const s = D.contenido("Cómo reproducir y verificar esta evidencia", "Trazabilidad");
+  const X = M.ejecucion;
   D.codigo(s, [
-    "$ cd ~/proyectos/nuevas-tecnologias/crm-pymes",
+    "$ git clone <repositorio> && cd crm-pymes",
+    "$ git checkout " + X.commit + "        # mismo código evaluado",
     "",
-    "# 1. Toda la etapa de pruebas (JUnit + cobertura + Newman + E2E)",
-    "$ ./scripts/ejecutar-pruebas.sh",
-    "",
-    "# 2. Un error a propósito y cómo lo detectan",
-    "$ ./scripts/demo-falla.sh inventario",
-    "$ ./scripts/demo-falla.sh seguridad",
-    "",
-    "# 3. Ver la aplicación funcionando",
-    "$ java -jar target/crm-pymes-1.0.0.jar     # -> http://localhost:8080"
-  ], 0.6, 1.6, 7.4, 4.3, "Terminal de VS Code (Remote-SSH: dev-lab)", 13);
-  s.addText("Si algo falla en vivo, las diapositivas anteriores muestran la evidencia de una ejecución real.",
-    { x: 0.6, y: 6.1, w: 7.4, h: 0.6, fontFace: FUENTE, fontSize: 13, italic: true, color: C.ambar });
+    "# Ejecución oficial completa (en este orden):",
+    "$ ./scripts/ejecucion-oficial.sh",
+    "#   1. JUnit 5 + cobertura JaCoCo",
+    "#   2. Postman / Newman contra el CRM real",
+    "#   3. Playwright en el navegador",
+    "#   4. Inyección de defectos (inventario y seguridad)",
+    "#   5. Informe: evidencias/informe-ejecucion.md"
+  ], 0.6, 1.6, 7.4, 4.2, "Terminal (VM dev-lab)", 13);
+  s.addText("Ejecución oficial", { x: 8.4, y: 1.6, w: 4.4, h: 0.4, fontFace: FUENTE, fontSize: 16, bold: true, color: C.navy });
   D.vinetas(s, [
-    ["Reporte JUnit: ", "target/reports/surefire.html"],
-    ["Cobertura: ", "target/site/jacoco/index.html"],
-    ["Postman: ", "postman/reportes/newman.html"],
-    ["Reporte E2E: ", "e2e/reportes/playwright/index.html"],
-    ["Videos: ", "e2e/reportes/artefactos/"],
-    ["Plan de pruebas: ", "docs/plan-de-pruebas.md"],
-    ["Tablero: ", "trello.com/b/jA0Wg09k"]
-  ], 8.4, 1.7, 4.4, 5.0, 14);
-  D.nota(s, "Ahora lo muestro en vivo en la máquina virtual: primero toda la etapa de pruebas y luego la demostración del error. Usuarios de demostración: admin con clave Admin2026* y vendedor con clave Vendedor2026*. Si algo falla por la red o la VM, las diapositivas anteriores tienen la evidencia real.");
+    ["Fecha: ", X.fecha],
+    ["Commit: ", X.commit],
+    ["Sistema: ", X.sistema],
+    ["Java: ", X.java],
+    ["Maven: ", X.maven],
+    ["Node.js: ", X.node],
+    ["Duración: ", X.duracion]
+  ], 8.4, 2.1, 4.4, 3.6, 13);
+  s.addText("Cada número de esta presentación se lee automáticamente de los reportes de esa ejecución (Surefire, JaCoCo, Newman y Playwright).",
+    { x: 0.6, y: 6.0, w: 12.1, h: 0.7, fontFace: FUENTE, fontSize: 13, italic: true, color: C.suave });
+  D.nota(s, "Toda esta evidencia es reproducible: con el mismo commit y un solo script se vuelve a ejecutar la etapa completa. La ejecución oficial se hizo el " + X.fecha + " sobre el commit " + X.commit + ", y cada número de la presentación se lee automáticamente de esos reportes, no está escrito a mano.");
 })();
 
 // ---------- 21. Conclusiones ----------

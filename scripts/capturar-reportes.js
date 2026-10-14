@@ -1,5 +1,5 @@
 // Toma capturas de los reportes de pruebas y de la terminal para usarlas como evidencia.
-// Uso (desde la raíz, después de ejecutar-pruebas.sh y demo-falla.sh): node scripts/capturar-reportes.js
+// Uso (desde la raíz, después de ejecutar-pruebas.sh y inyectar-defecto.sh): node scripts/capturar-reportes.js
 const path = require("path");
 const fs = require("fs");
 const { chromium } = require(path.resolve("e2e/node_modules/playwright-core"));
@@ -36,7 +36,7 @@ function leer(archivo) {
   return fs.readFileSync(path.join(RAIZ, archivo), "utf8").split("\n");
 }
 
-// Mismo resumen que muestra scripts/demo-falla.sh
+// Mismo resumen que muestra scripts/inyectar-defecto.sh
 function resumenMaven(archivo, maxFallas) {
   const lineas = leer(archivo);
   const fallas = lineas.filter(function (l) {
@@ -105,12 +105,12 @@ function resumenMaven(archivo, maxFallas) {
     ["seguridad", "se elimina la verificación de la contraseña (cualquiera podría entrar)"]
   ];
   for (const d of demos) {
-    await capturarTerminal("./scripts/demo-falla.sh " + d[0], ["$ ./scripts/demo-falla.sh " + d[0],
+    await capturarTerminal("./scripts/inyectar-defecto.sh " + d[0], ["$ ./scripts/inyectar-defecto.sh " + d[0],
       ">> 1. Se introduce el defecto: " + d[1],
       ">> 2. Se ejecutan las pruebas con el defecto (deben FALLAR)"]
-      .concat(resumenMaven("evidencias/logs/log-falla-" + d[0] + "-detectada.txt", 4))
+      .concat(resumenMaven("evidencias/logs/defecto-" + d[0] + "-detectada.txt", 4))
       .concat(["", ">> 3. Se corrige el código y se vuelven a ejecutar las pruebas (deben PASAR)"])
-      .concat(resumenMaven("evidencias/logs/log-falla-" + d[0] + "-corregida.txt", 0)), "terminal-falla-" + d[0] + ".png");
+      .concat(resumenMaven("evidencias/logs/defecto-" + d[0] + "-corregida.txt", 0)), "terminal-defecto-" + d[0] + ".png");
   }
 
   await navegador.close();

@@ -57,7 +57,7 @@ crm-pymes/
 ├── postman/                      # Etapa 4: colección de Postman + Newman
 ├── e2e/                          # Etapa 4: pruebas end-to-end (Playwright)
 ├── evidencias/                   # e2e/ (pantallas), capturas/ (reportes), logs/
-├── scripts/                      # ejecutar-pruebas.sh, ejecutar-postman.sh, demo-falla.sh
+├── scripts/                      # ejecutar-pruebas.sh, ejecutar-postman.sh, inyectar-defecto.sh
 ├── docs/                         # Plan de pruebas y ciclo de vida
 ├── presentacion/                 # Diapositivas .pptx / .pdf y su generador
 └── .github/workflows/ci.yml      # Etapa 5: integración continua (GitHub Actions)
@@ -68,13 +68,18 @@ crm-pymes/
 ```bash
 cd ~/proyectos/nuevas-tecnologias/crm-pymes
 
-./scripts/ejecutar-pruebas.sh            # TODA la etapa: JUnit + cobertura + Newman + E2E
-./scripts/demo-falla.sh inventario       # defecto: se quita el control de stock -> fallan -> se corrige
-./scripts/demo-falla.sh seguridad        # defecto: se quita la verificación de contraseña
+./scripts/ejecucion-oficial.sh           # EJECUCIÓN OFICIAL: todo + informe + presentación
+./scripts/ejecutar-pruebas.sh            # solo las pruebas: JUnit + cobertura + Newman + E2E
+./scripts/inyectar-defecto.sh inventario # inyecta un defecto (sin control de stock) y verifica que se detecta
+./scripts/inyectar-defecto.sh seguridad  # inyecta un defecto (sin verificación de contraseña)
 ./scripts/ejecutar-postman.sh            # solo la colección de Postman con Newman
 
 java -jar target/crm-pymes-1.0.0.jar     # levanta el CRM en http://localhost:8080
 ```
+
+La ejecución oficial exige que el código esté confirmado en Git y deja en
+[`evidencias/informe-ejecucion.md`](evidencias/informe-ejecucion.md) el commit evaluado, la fecha,
+las versiones de las herramientas, los resultados y la inyección de defectos.
 
 Para ver el CRM desde Windows, en VS Code abre la pestaña **Puertos** y reenvía el `8080`.
 La colección `postman/crm-pymes.postman_collection.json` se puede importar en Postman
@@ -95,5 +100,5 @@ La colección `postman/crm-pymes.postman_collection.json` se puede importar en P
 ## Documentación y presentación
 
 - [Plan de pruebas](docs/plan-de-pruebas.md) · [Ciclo de vida aplicado](docs/ciclo-de-vida.md)
-- `presentacion/Etapa4-Pruebas-CRM-PyMEs.pptx` (y `.pdf`) con las evidencias reales. Para regenerarla:
-  `source scripts/entorno.sh && ./scripts/ejecutar-pruebas.sh && ./scripts/demo-falla.sh inventario && ./scripts/demo-falla.sh seguridad && node scripts/capturar-reportes.js && ./presentacion/generar-pdf.sh`
+- `presentacion/Etapa4-Pruebas-CRM-PyMEs.pptx` (y `.pdf`): se genera al final de la ejecución oficial,
+  con los números leídos de los reportes de esa ejecución.
