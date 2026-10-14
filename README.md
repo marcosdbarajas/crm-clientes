@@ -96,4 +96,4 @@ La colección `postman/crm-pymes.postman_collection.json` se puede importar en P
 
 - [Plan de pruebas](docs/plan-de-pruebas.md) · [Ciclo de vida aplicado](docs/ciclo-de-vida.md)
 - `presentacion/Etapa4-Pruebas-CRM-PyMEs.pptx` (y `.pdf`) con las evidencias reales. Para regenerarla:
-  `source scripts/entorno.sh && ./scripts/ejecutar-pruebas.sh && ./scripts/demo-falla.sh inventario && ./scripts/demo-falla.sh seguridad && node scripts/capturar-reportes.js && node presentacion/generar.js`
+  `source scripts/entorno.sh && ./scripts/ejecutar-pruebas.sh && ./scripts/demo-falla.sh inventario && ./scripts/demo-falla.sh seguridad && node scripts/capturar-reportes.js && ./presentacion/generar-pdf.sh`
