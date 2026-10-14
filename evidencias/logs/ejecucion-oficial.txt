@@ -1,9 +1,9 @@
 ######################################################
-  EJECUCIÓN OFICIAL · commit c39bd08 · 2026-10-14 17:03:07
+  EJECUCIÓN OFICIAL · commit f875c17 · 2026-10-14 17:14:26
 ######################################################
 ==============================================
  CRM PyMEs - Etapa 4: Pruebas
- 2026-10-14 17:03:07
+ 2026-10-14 17:14:26
 ==============================================
 
 >> [1/4] Pruebas unitarias y de integración (JUnit 5 + JaCoCo)
@@ -19,7 +19,7 @@
    Validaciones: 42 ejecutadas, 0 fallidas
 
 >> [4/4] Pruebas end-to-end en el navegador (Playwright)
-  14 passed (10.4s)
+  14 passed (9.8s)
 
 Reportes generados:
   - JUnit (HTML):      target/reports/surefire.html
@@ -37,9 +37,9 @@ Reportes generados:
 >         if (false) {
 
 >> 2. Se ejecutan las pruebas con el defecto (deben FALLAR)
-[ERROR] com.pymes.crm.servicio.InventarioServiceTest$Invalidas.venderMasQueElStock -- Time elapsed: 0.005 s <<< FAILURE!
+[ERROR] com.pymes.crm.servicio.InventarioServiceTest$Invalidas.venderMasQueElStock -- Time elapsed: 0.002 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Expected com.pymes.crm.servicio.StockInsuficienteException to be thrown, but nothing was thrown.
-[ERROR] com.pymes.crm.servicio.InventarioServiceTest$Invalidas.venderUnaMasQueElStock -- Time elapsed: 0.004 s <<< FAILURE!
+[ERROR] com.pymes.crm.servicio.InventarioServiceTest$Invalidas.venderUnaMasQueElStock -- Time elapsed: 0.002 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Expected com.pymes.crm.servicio.StockInsuficienteException to be thrown, but nothing was thrown.
 [ERROR] com.pymes.crm.servicio.InventarioServiceTest$Invalidas.ventaConStockAgotado -- Time elapsed: 0.002 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Expected com.pymes.crm.servicio.StockInsuficienteException to be thrown, but nothing was thrown.
@@ -57,11 +57,11 @@ org.opentest4j.AssertionFailedError: Expected com.pymes.crm.servicio.StockInsufi
 >         if (encontrado.isEmpty()) {
 
 >> 2. Se ejecutan las pruebas con el defecto (deben FALLAR)
-[ERROR] com.pymes.crm.seguridad.AuthServiceTest$Autenticacion.bloqueoPorIntentos -- Time elapsed: 0.028 s <<< FAILURE!
+[ERROR] com.pymes.crm.seguridad.AuthServiceTest$Autenticacion.bloqueoPorIntentos -- Time elapsed: 0.029 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Expected com.pymes.crm.seguridad.AutenticacionException to be thrown, but nothing was thrown.
-[ERROR] com.pymes.crm.seguridad.AuthServiceTest$Autenticacion.loginCorrectoReiniciaIntentos -- Time elapsed: 0.024 s <<< FAILURE!
+[ERROR] com.pymes.crm.seguridad.AuthServiceTest$Autenticacion.loginCorrectoReiniciaIntentos -- Time elapsed: 0.026 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Expected com.pymes.crm.seguridad.AutenticacionException to be thrown, but nothing was thrown.
-[ERROR] com.pymes.crm.seguridad.AuthServiceTest$Autenticacion.credencialesIncorrectas(String, String)[1] -- Time elapsed: 0.024 s <<< FAILURE!
+[ERROR] com.pymes.crm.seguridad.AuthServiceTest$Autenticacion.credencialesIncorrectas(String, String)[1] -- Time elapsed: 0.023 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Expected com.pymes.crm.seguridad.AutenticacionException to be thrown, but nothing was thrown.
 [ERROR] Tests run: 91, Failures: 7, Errors: 0, Skipped: 0
 [INFO] BUILD FAILURE

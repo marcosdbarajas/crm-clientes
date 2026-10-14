@@ -2,12 +2,12 @@
 
 | Dato | Valor |
 |---|---|
-| Fecha | 2026-10-14 17:03:07 |
-| Commit evaluado | `c39bd08` |
+| Fecha | 2026-10-14 17:14:26 |
+| Commit evaluado | `f875c17` |
 | Sistema | Ubuntu 26.04.1 LTS (VM dev-lab, Hyper-V) |
 | Java / Maven | OpenJDK 25.0.4.1 / Maven 3.9.11 |
 | Node.js / Playwright / Newman | v22.20.0 / 1.55.1 / 6.2.1 |
-| Duración total | 0 min 50 s |
+| Duración total | 0 min 44 s |
 
 ## Resultados
 

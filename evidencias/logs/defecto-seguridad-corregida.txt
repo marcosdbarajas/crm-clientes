@@ -30,42 +30,42 @@
 [INFO] -------------------------------------------------------
 [INFO] Running com.pymes.crm.servicio.ClienteServiceTest
 [INFO] Running com.pymes.crm.servicio.ClienteServiceTest$Eliminar
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.072 s -- in com.pymes.crm.servicio.ClienteServiceTest$Eliminar
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.064 s -- in com.pymes.crm.servicio.ClienteServiceTest$Eliminar
 [INFO] Running com.pymes.crm.servicio.ClienteServiceTest$Buscar
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in com.pymes.crm.servicio.ClienteServiceTest$Buscar
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in com.pymes.crm.servicio.ClienteServiceTest$Buscar
 [INFO] Running com.pymes.crm.servicio.ClienteServiceTest$Registrar
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in com.pymes.crm.servicio.ClienteServiceTest$Registrar
-[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.133 s -- in com.pymes.crm.servicio.ClienteServiceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in com.pymes.crm.servicio.ClienteServiceTest$Registrar
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.110 s -- in com.pymes.crm.servicio.ClienteServiceTest
 [INFO] Running com.pymes.crm.servicio.InventarioServiceTest
 [INFO] Running com.pymes.crm.servicio.InventarioServiceTest$Invalidas
-[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.104 s -- in com.pymes.crm.servicio.InventarioServiceTest$Invalidas
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.082 s -- in com.pymes.crm.servicio.InventarioServiceTest$Invalidas
 [INFO] Running com.pymes.crm.servicio.InventarioServiceTest$Validas
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in com.pymes.crm.servicio.InventarioServiceTest$Validas
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.156 s -- in com.pymes.crm.servicio.InventarioServiceTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.pymes.crm.servicio.InventarioServiceTest$Validas
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.122 s -- in com.pymes.crm.servicio.InventarioServiceTest
 [INFO] Running com.pymes.crm.servicio.ValidadorClienteTest
 [INFO] Running com.pymes.crm.servicio.ValidadorClienteTest$Reglas
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in com.pymes.crm.servicio.ValidadorClienteTest$Reglas
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in com.pymes.crm.servicio.ValidadorClienteTest$Reglas
 [INFO] Running com.pymes.crm.servicio.ValidadorClienteTest$Telefono
-[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.067 s -- in com.pymes.crm.servicio.ValidadorClienteTest$Telefono
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in com.pymes.crm.servicio.ValidadorClienteTest$Telefono
 [INFO] Running com.pymes.crm.servicio.ValidadorClienteTest$Email
-[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.043 s -- in com.pymes.crm.servicio.ValidadorClienteTest$Email
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.151 s -- in com.pymes.crm.servicio.ValidadorClienteTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.035 s -- in com.pymes.crm.servicio.ValidadorClienteTest$Email
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.078 s -- in com.pymes.crm.servicio.ValidadorClienteTest
 [INFO] Running com.pymes.crm.seguridad.HashContrasenaTest
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.461 s -- in com.pymes.crm.seguridad.HashContrasenaTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.288 s -- in com.pymes.crm.seguridad.HashContrasenaTest
 [INFO] Running com.pymes.crm.seguridad.AuthServiceTest
 [INFO] Running com.pymes.crm.seguridad.AuthServiceTest$Autorizacion
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.088 s -- in com.pymes.crm.seguridad.AuthServiceTest$Autorizacion
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.097 s -- in com.pymes.crm.seguridad.AuthServiceTest$Autorizacion
 [INFO] Running com.pymes.crm.seguridad.AuthServiceTest$Token
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.125 s -- in com.pymes.crm.seguridad.AuthServiceTest$Token
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.134 s -- in com.pymes.crm.seguridad.AuthServiceTest$Token
 [INFO] Running com.pymes.crm.seguridad.AuthServiceTest$Autenticacion
-[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.433 s -- in com.pymes.crm.seguridad.AuthServiceTest$Autenticacion
-[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.648 s -- in com.pymes.crm.seguridad.AuthServiceTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.430 s -- in com.pymes.crm.seguridad.AuthServiceTest$Autenticacion
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.669 s -- in com.pymes.crm.seguridad.AuthServiceTest
 [INFO] Running com.pymes.crm.web.InventarioApiTest
-[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.616 s -- in com.pymes.crm.web.InventarioApiTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.448 s -- in com.pymes.crm.web.InventarioApiTest
 [INFO] Running com.pymes.crm.web.SeguridadApiTest
-[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.193 s -- in com.pymes.crm.web.SeguridadApiTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.178 s -- in com.pymes.crm.web.SeguridadApiTest
 [INFO] Running com.pymes.crm.web.ClientesApiTest
-[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.149 s -- in com.pymes.crm.web.ClientesApiTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.154 s -- in com.pymes.crm.web.ClientesApiTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -78,6 +78,6 @@
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  5.618 s
-[INFO] Finished at: 2026-10-14T17:03:57Z
+[INFO] Total time:  4.878 s
+[INFO] Finished at: 2026-10-14T17:15:10Z
 [INFO] ------------------------------------------------------------------------

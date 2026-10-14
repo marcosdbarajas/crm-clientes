@@ -30,16 +30,16 @@
 [INFO] -------------------------------------------------------
 [INFO] Running com.pymes.crm.servicio.ClienteServiceTest
 [INFO] Running com.pymes.crm.servicio.ClienteServiceTest$Eliminar
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.073 s -- in com.pymes.crm.servicio.ClienteServiceTest$Eliminar
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.063 s -- in com.pymes.crm.servicio.ClienteServiceTest$Eliminar
 [INFO] Running com.pymes.crm.servicio.ClienteServiceTest$Buscar
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in com.pymes.crm.servicio.ClienteServiceTest$Buscar
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in com.pymes.crm.servicio.ClienteServiceTest$Buscar
 [INFO] Running com.pymes.crm.servicio.ClienteServiceTest$Registrar
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in com.pymes.crm.servicio.ClienteServiceTest$Registrar
-[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.136 s -- in com.pymes.crm.servicio.ClienteServiceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in com.pymes.crm.servicio.ClienteServiceTest$Registrar
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.111 s -- in com.pymes.crm.servicio.ClienteServiceTest
 [INFO] Running com.pymes.crm.servicio.InventarioServiceTest
 [INFO] Running com.pymes.crm.servicio.InventarioServiceTest$Invalidas
-[ERROR] Tests run: 7, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 0.099 s <<< FAILURE! -- in com.pymes.crm.servicio.InventarioServiceTest$Invalidas
-[ERROR] com.pymes.crm.servicio.InventarioServiceTest$Invalidas.venderMasQueElStock -- Time elapsed: 0.005 s <<< FAILURE!
+[ERROR] Tests run: 7, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 0.073 s <<< FAILURE! -- in com.pymes.crm.servicio.InventarioServiceTest$Invalidas
+[ERROR] com.pymes.crm.servicio.InventarioServiceTest$Invalidas.venderMasQueElStock -- Time elapsed: 0.002 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Expected com.pymes.crm.servicio.StockInsuficienteException to be thrown, but nothing was thrown.
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
 	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
@@ -51,7 +51,7 @@ org.opentest4j.AssertionFailedError: Expected com.pymes.crm.servicio.StockInsufi
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 
-[ERROR] com.pymes.crm.servicio.InventarioServiceTest$Invalidas.venderUnaMasQueElStock -- Time elapsed: 0.004 s <<< FAILURE!
+[ERROR] com.pymes.crm.servicio.InventarioServiceTest$Invalidas.venderUnaMasQueElStock -- Time elapsed: 0.002 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Expected com.pymes.crm.servicio.StockInsuficienteException to be thrown, but nothing was thrown.
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
 	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
@@ -76,9 +76,9 @@ org.opentest4j.AssertionFailedError: Expected com.pymes.crm.servicio.StockInsufi
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 
 [INFO] Running com.pymes.crm.servicio.InventarioServiceTest$Validas
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in com.pymes.crm.servicio.InventarioServiceTest$Validas
-[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.149 s <<< FAILURE! -- in com.pymes.crm.servicio.InventarioServiceTest
-[ERROR] com.pymes.crm.servicio.InventarioServiceTest.ventasSimultaneas -- Time elapsed: 0.028 s <<< FAILURE!
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.pymes.crm.servicio.InventarioServiceTest$Validas
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.125 s <<< FAILURE! -- in com.pymes.crm.servicio.InventarioServiceTest
+[ERROR] com.pymes.crm.servicio.InventarioServiceTest.ventasSimultaneas -- Time elapsed: 0.037 s <<< FAILURE!
 org.opentest4j.MultipleFailuresError: 
 Multiple Failures (3 failures)
 	org.opentest4j.AssertionFailedError: expected: <6> but was: <10>
@@ -148,25 +148,25 @@ Multiple Failures (3 failures)
 
 [INFO] Running com.pymes.crm.servicio.ValidadorClienteTest
 [INFO] Running com.pymes.crm.servicio.ValidadorClienteTest$Reglas
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in com.pymes.crm.servicio.ValidadorClienteTest$Reglas
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.pymes.crm.servicio.ValidadorClienteTest$Reglas
 [INFO] Running com.pymes.crm.servicio.ValidadorClienteTest$Telefono
-[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.048 s -- in com.pymes.crm.servicio.ValidadorClienteTest$Telefono
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s -- in com.pymes.crm.servicio.ValidadorClienteTest$Telefono
 [INFO] Running com.pymes.crm.servicio.ValidadorClienteTest$Email
-[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.050 s -- in com.pymes.crm.servicio.ValidadorClienteTest$Email
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.121 s -- in com.pymes.crm.servicio.ValidadorClienteTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.030 s -- in com.pymes.crm.servicio.ValidadorClienteTest$Email
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.078 s -- in com.pymes.crm.servicio.ValidadorClienteTest
 [INFO] Running com.pymes.crm.seguridad.HashContrasenaTest
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.264 s -- in com.pymes.crm.seguridad.HashContrasenaTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.513 s -- in com.pymes.crm.seguridad.HashContrasenaTest
 [INFO] Running com.pymes.crm.seguridad.AuthServiceTest
 [INFO] Running com.pymes.crm.seguridad.AuthServiceTest$Autorizacion
 [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.073 s -- in com.pymes.crm.seguridad.AuthServiceTest$Autorizacion
 [INFO] Running com.pymes.crm.seguridad.AuthServiceTest$Token
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.135 s -- in com.pymes.crm.seguridad.AuthServiceTest$Token
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.126 s -- in com.pymes.crm.seguridad.AuthServiceTest$Token
 [INFO] Running com.pymes.crm.seguridad.AuthServiceTest$Autenticacion
-[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.442 s -- in com.pymes.crm.seguridad.AuthServiceTest$Autenticacion
-[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.653 s -- in com.pymes.crm.seguridad.AuthServiceTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.426 s -- in com.pymes.crm.seguridad.AuthServiceTest$Autenticacion
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.629 s -- in com.pymes.crm.seguridad.AuthServiceTest
 [INFO] Running com.pymes.crm.web.InventarioApiTest
-[ERROR] Tests run: 7, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.606 s <<< FAILURE! -- in com.pymes.crm.web.InventarioApiTest
-[ERROR] com.pymes.crm.web.InventarioApiTest.ventaMayorAlStock -- Time elapsed: 0.021 s <<< FAILURE!
+[ERROR] Tests run: 7, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.448 s <<< FAILURE! -- in com.pymes.crm.web.InventarioApiTest
+[ERROR] com.pymes.crm.web.InventarioApiTest.ventaMayorAlStock -- Time elapsed: 0.017 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: expected: <409> but was: <201>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
@@ -180,9 +180,9 @@ org.opentest4j.AssertionFailedError: expected: <409> but was: <201>
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 
 [INFO] Running com.pymes.crm.web.SeguridadApiTest
-[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.242 s -- in com.pymes.crm.web.SeguridadApiTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.177 s -- in com.pymes.crm.web.SeguridadApiTest
 [INFO] Running com.pymes.crm.web.ClientesApiTest
-[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.280 s -- in com.pymes.crm.web.ClientesApiTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.135 s -- in com.pymes.crm.web.ClientesApiTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -201,8 +201,8 @@ org.opentest4j.AssertionFailedError: expected: <409> but was: <201>
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD FAILURE
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  5.480 s
-[INFO] Finished at: 2026-10-14T17:03:37Z
+[INFO] Total time:  4.905 s
+[INFO] Finished at: 2026-10-14T17:14:53Z
 [INFO] ------------------------------------------------------------------------
 [ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.3:test (default-test) on project crm-pymes: There are test failures.
 [ERROR] 
