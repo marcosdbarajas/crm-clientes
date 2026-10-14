@@ -27,6 +27,9 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Pruebas de API (Postman + Newman)
+        run: ./scripts/ejecutar-postman.sh
+
       - name: Pruebas end-to-end (Playwright)
         working-directory: e2e
         run: |
@@ -42,4 +45,5 @@ jobs:
           path: |
             target/site/jacoco/
             target/surefire-reports/
+            postman/reportes/
             e2e/reportes/

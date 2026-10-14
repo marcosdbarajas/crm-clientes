@@ -16,14 +16,14 @@
 [INFO] 
 [INFO] --- compiler:3.13.0:compile (default-compile) @ crm-pymes ---
 [INFO] Recompiling the module because of changed source code.
-[INFO] Compiling 8 source files with javac [debug release 21] to target/classes
+[INFO] Compiling 23 source files with javac [debug release 21] to target/classes
 [INFO] 
 [INFO] --- resources:3.3.1:testResources (default-testResources) @ crm-pymes ---
 [INFO] skip non existing resourceDirectory /home/marcos/proyectos/nuevas-tecnologias/crm-pymes/src/test/resources
 [INFO] 
 [INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ crm-pymes ---
 [INFO] Recompiling the module because of changed dependency.
-[INFO] Compiling 3 source files with javac [debug release 21] to target/test-classes
+[INFO] Compiling 9 source files with javac [debug release 21] to target/test-classes
 [INFO] 
 [INFO] --- surefire:3.5.3:test (default-test) @ crm-pymes ---
 [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
@@ -33,42 +33,62 @@
 [INFO] -------------------------------------------------------
 [INFO] Running com.pymes.crm.servicio.ClienteServiceTest
 [INFO] Running com.pymes.crm.servicio.ClienteServiceTest$Eliminar
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.057 s -- in com.pymes.crm.servicio.ClienteServiceTest$Eliminar
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.068 s -- in com.pymes.crm.servicio.ClienteServiceTest$Eliminar
 [INFO] Running com.pymes.crm.servicio.ClienteServiceTest$Buscar
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in com.pymes.crm.servicio.ClienteServiceTest$Buscar
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.pymes.crm.servicio.ClienteServiceTest$Buscar
 [INFO] Running com.pymes.crm.servicio.ClienteServiceTest$Registrar
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.pymes.crm.servicio.ClienteServiceTest$Registrar
-[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.093 s -- in com.pymes.crm.servicio.ClienteServiceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in com.pymes.crm.servicio.ClienteServiceTest$Registrar
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.112 s -- in com.pymes.crm.servicio.ClienteServiceTest
+[INFO] Running com.pymes.crm.servicio.InventarioServiceTest
+[INFO] Running com.pymes.crm.servicio.InventarioServiceTest$Invalidas
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.101 s -- in com.pymes.crm.servicio.InventarioServiceTest$Invalidas
+[INFO] Running com.pymes.crm.servicio.InventarioServiceTest$Validas
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.pymes.crm.servicio.InventarioServiceTest$Validas
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.153 s -- in com.pymes.crm.servicio.InventarioServiceTest
 [INFO] Running com.pymes.crm.servicio.ValidadorClienteTest
 [INFO] Running com.pymes.crm.servicio.ValidadorClienteTest$Reglas
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in com.pymes.crm.servicio.ValidadorClienteTest$Reglas
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in com.pymes.crm.servicio.ValidadorClienteTest$Reglas
 [INFO] Running com.pymes.crm.servicio.ValidadorClienteTest$Telefono
-[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.076 s -- in com.pymes.crm.servicio.ValidadorClienteTest$Telefono
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s -- in com.pymes.crm.servicio.ValidadorClienteTest$Telefono
 [INFO] Running com.pymes.crm.servicio.ValidadorClienteTest$Email
-[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in com.pymes.crm.servicio.ValidadorClienteTest$Email
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.116 s -- in com.pymes.crm.servicio.ValidadorClienteTest
-[INFO] Running com.pymes.crm.web.CrmServidorTest
-[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.321 s -- in com.pymes.crm.web.CrmServidorTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.031 s -- in com.pymes.crm.servicio.ValidadorClienteTest$Email
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.084 s -- in com.pymes.crm.servicio.ValidadorClienteTest
+[INFO] Running com.pymes.crm.seguridad.HashContrasenaTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.321 s -- in com.pymes.crm.seguridad.HashContrasenaTest
+[INFO] Running com.pymes.crm.seguridad.AuthServiceTest
+[INFO] Running com.pymes.crm.seguridad.AuthServiceTest$Autorizacion
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.094 s -- in com.pymes.crm.seguridad.AuthServiceTest$Autorizacion
+[INFO] Running com.pymes.crm.seguridad.AuthServiceTest$Token
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.138 s -- in com.pymes.crm.seguridad.AuthServiceTest$Token
+[INFO] Running com.pymes.crm.seguridad.AuthServiceTest$Autenticacion
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.449 s -- in com.pymes.crm.seguridad.AuthServiceTest$Autenticacion
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.684 s -- in com.pymes.crm.seguridad.AuthServiceTest
+[INFO] Running com.pymes.crm.web.InventarioApiTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.517 s -- in com.pymes.crm.web.InventarioApiTest
+[INFO] Running com.pymes.crm.web.SeguridadApiTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.193 s -- in com.pymes.crm.web.SeguridadApiTest
+[INFO] Running com.pymes.crm.web.ClientesApiTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.152 s -- in com.pymes.crm.web.ClientesApiTest
 [INFO] 
 [INFO] Results:
 [INFO] 
-[INFO] Tests run: 42, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 91, Failures: 0, Errors: 0, Skipped: 0
 [INFO] 
 [INFO] 
 [INFO] --- jacoco:0.8.14:report (reporte-cobertura) @ crm-pymes ---
 [INFO] Loading execution data file /home/marcos/proyectos/nuevas-tecnologias/crm-pymes/target/jacoco.exec
-[INFO] Analyzed bundle 'CRM PyMEs' with 8 classes
+[INFO] Analyzed bundle 'CRM PyMEs' with 23 classes
 [INFO] 
 [INFO] --- jar:3.4.2:jar (default-jar) @ crm-pymes ---
 [INFO] Building jar: /home/marcos/proyectos/nuevas-tecnologias/crm-pymes/target/crm-pymes-1.0.0.jar
 [INFO] 
 [INFO] --- jacoco:0.8.14:check (verificar-cobertura) @ crm-pymes ---
 [INFO] Loading execution data file /home/marcos/proyectos/nuevas-tecnologias/crm-pymes/target/jacoco.exec
-[INFO] Analyzed bundle 'crm-pymes' with 8 classes
+[INFO] Analyzed bundle 'crm-pymes' with 23 classes
 [INFO] All coverage checks have been met.
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  5.021 s
-[INFO] Finished at: 2026-10-14T13:45:08Z
+[INFO] Total time:  5.953 s
+[INFO] Finished at: 2026-10-14T14:39:36Z
 [INFO] ------------------------------------------------------------------------

@@ -1,0 +1,134 @@
+newman
+
+CRM PyMEs - Pruebas de API
+
+❏ 0. Preparación
+↳ Reiniciar datos de prueba
+  POST http://localhost:8086/api/pruebas/reiniciar [204 No Content, 64B, 22ms]
+  ✓  Responde 204
+
+↳ El servicio está activo
+  GET http://localhost:8086/api/salud [200 OK, 138B, 4ms]
+  ✓  Responde 200
+  ✓  Responde en menos de 1 segundo
+  ✓  Estado ok
+
+❏ 1. Seguridad - Autenticación
+↳ Login con contraseña incorrecta
+  POST http://localhost:8086/api/login [401 Unauthorized, 204B, 40ms]
+  ✓  Responde 401
+  ✓  Mensaje: Usuario o contraseña incorrectos
+  ✓  No entrega token
+
+↳ Login con usuario inexistente
+  POST http://localhost:8086/api/login [401 Unauthorized, 204B, 4ms]
+  ✓  Responde 401
+  ✓  Mensaje: Usuario o contraseña incorrectos
+  ✓  No entrega token
+
+↳ Acceso a clientes sin token
+  GET http://localhost:8086/api/clientes [401 Unauthorized, 191B, 3ms]
+  ✓  Responde 401
+  ✓  Mensaje: Debe iniciar sesión
+
+↳ Acceso con token inventado
+  GET http://localhost:8086/api/clientes [401 Unauthorized, 188B, 3ms]
+  ✓  Responde 401
+  ✓  Mensaje: Sesión inválida
+
+↳ Login correcto - administrador
+  POST http://localhost:8086/api/login [200 OK, 210B, 17ms]
+  ✓  Responde 200
+  ✓  Rol ADMIN
+  ✓  Responde en menos de 1 segundo
+
+↳ Login correcto - vendedor
+  POST http://localhost:8086/api/login [200 OK, 216B, 19ms]
+  ✓  Responde 200
+  ✓  Rol VENDEDOR
+
+❏ 2. Manejo de datos - Clientes
+↳ Registrar cliente válido
+  POST http://localhost:8086/api/clientes [201 Created, 267B, 9ms]
+  ✓  Responde 201
+  ✓  Correo normalizado
+
+↳ Registrar cliente con correo inválido
+  POST http://localhost:8086/api/clientes [400 Bad Request, 180B, 4ms]
+  ✓  Responde 400
+  ✓  Mensaje: El correo electrónico no es válido
+
+↳ Registrar el mismo correo dos veces
+  POST http://localhost:8086/api/clientes [400 Bad Request, 192B, 3ms]
+  ✓  Responde 400
+  ✓  Rechaza el duplicado
+
+❏ 3. Seguridad - Autorización (roles)
+↳ Vendedor intenta eliminar un cliente
+  DELETE http://localhost:8086/api/clientes/1 [403 Forbidden, 177B, 2ms]
+  ✓  Responde 403
+  ✓  Mensaje: No tiene permisos para esta acción
+
+↳ Administrador elimina el cliente
+  DELETE http://localhost:8086/api/clientes/1 [204 No Content, 64B, 2ms]
+  ✓  Responde 204
+
+❏ 4. Manejo de datos - Inventario
+↳ Consultar inventario inicial
+  GET http://localhost:8086/api/productos [200 OK, 388B, 9ms]
+  ✓  Responde 200
+  ✓  El teclado tiene 6 unidades en bodega
+
+↳ Vender 8 cuando hay 6 en bodega
+  POST http://localhost:8086/api/ventas [409 Conflict, 215B, 6ms]
+  ✓  Responde 409
+  ✓  Mensaje: Stock insuficiente para Teclado inalámbrico: solicitadas 8, disponibles 6
+
+↳ El stock sigue en 6 (no quedó negativo)
+  GET http://localhost:8086/api/productos [200 OK, 388B, 3ms]
+  ✓  Responde 200
+  ✓  El teclado tiene 6 unidades en bodega
+
+↳ Vender una cantidad negativa
+  POST http://localhost:8086/api/ventas [400 Bad Request, 179B, 3ms]
+  ✓  Responde 400
+  ✓  Mensaje: La cantidad debe ser mayor que cero
+
+↳ Venta válida de 2 unidades
+  POST http://localhost:8086/api/ventas [201 Created, 236B, 5ms]
+  ✓  Responde 201
+  ✓  Total = 2 x 85.000
+
+↳ El stock bajó a 4
+  GET http://localhost:8086/api/productos [200 OK, 388B, 2ms]
+  ✓  Responde 200
+  ✓  El teclado tiene 4 unidades en bodega
+
+❏ 5. Seguridad - Cierre de sesión
+↳ Cerrar sesión del administrador
+  POST http://localhost:8086/api/logout [204 No Content, 64B, 2ms]
+  ✓  Responde 204
+
+↳ El token cerrado ya no sirve
+  GET http://localhost:8086/api/clientes [401 Unauthorized, 188B, 2ms]
+  ✓  Responde 401
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │              21 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │              21 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │               0 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │              42 │               0 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 460ms                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 1.7kB (approx)                         │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 7ms [min: 2ms, max: 40ms, s.d.: 9ms] │
+└─────────────────────────────────────────────────────────────┘

@@ -1,0 +1,14 @@
+{
+  "name": "crm-pymes-postman",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pruebas de API del CRM PyMEs con Postman/Newman",
+  "scripts": {
+    "coleccion": "node generar-coleccion.js",
+    "test": "newman run crm-pymes.postman_collection.json"
+  },
+  "devDependencies": {
+    "newman": "6.2.1",
+    "newman-reporter-htmlextra": "1.23.1"
+  }
+}

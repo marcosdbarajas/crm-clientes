@@ -1,0 +1,725 @@
+{
+  "info": {
+    "name": "CRM PyMEs - Pruebas de API",
+    "description": "Etapa 4 (Pruebas): seguridad, manejo de datos e inventario. Ejecutar en orden (Newman o Collection Runner).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8086"
+    },
+    {
+      "key": "tokenAdmin",
+      "value": ""
+    },
+    {
+      "key": "tokenVendedor",
+      "value": ""
+    },
+    {
+      "key": "clienteId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "0. Preparación",
+      "item": [
+        {
+          "name": "Reiniciar datos de prueba",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/pruebas/reiniciar"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 204', function () { pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "El servicio está activo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/salud"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Responde en menos de 1 segundo', function () { pm.expect(pm.response.responseTime).to.be.below(1000); });",
+                  "pm.test('Estado ok', function () { pm.expect(pm.response.json().estado).to.eql('ok'); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "1. Seguridad - Autenticación",
+      "item": [
+        {
+          "name": "Login con contraseña incorrecta",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/login",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "usuario",
+                  "value": "admin"
+                },
+                {
+                  "key": "contrasena",
+                  "value": "admin123"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 401', function () { pm.response.to.have.status(401); });",
+                  "pm.test('Mensaje: Usuario o contraseña incorrectos', function () { pm.expect(pm.response.json().error).to.eql('Usuario o contraseña incorrectos'); });",
+                  "pm.test('No entrega token', function () { pm.expect(pm.response.text()).to.not.include('token'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login con usuario inexistente",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/login",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "usuario",
+                  "value": "hacker"
+                },
+                {
+                  "key": "contrasena",
+                  "value": "Admin2026*"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 401', function () { pm.response.to.have.status(401); });",
+                  "pm.test('Mensaje: Usuario o contraseña incorrectos', function () { pm.expect(pm.response.json().error).to.eql('Usuario o contraseña incorrectos'); });",
+                  "pm.test('No entrega token', function () { pm.expect(pm.response.text()).to.not.include('token'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Acceso a clientes sin token",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/clientes"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 401', function () { pm.response.to.have.status(401); });",
+                  "pm.test('Mensaje: Debe iniciar sesión', function () { pm.expect(pm.response.json().error).to.eql('Debe iniciar sesión'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Acceso con token inventado",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenInventado}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/clientes"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 401', function () { pm.response.to.have.status(401); });",
+                  "pm.test('Mensaje: Sesión inválida', function () { pm.expect(pm.response.json().error).to.eql('Sesión inválida'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login correcto - administrador",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/login",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "usuario",
+                  "value": "admin"
+                },
+                {
+                  "key": "contrasena",
+                  "value": "Admin2026*"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Rol ADMIN', function () { pm.expect(pm.response.json().rol).to.eql('ADMIN'); });",
+                  "pm.collectionVariables.set('tokenAdmin', pm.response.json().token);",
+                  "pm.test('Responde en menos de 1 segundo', function () { pm.expect(pm.response.responseTime).to.be.below(1000); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login correcto - vendedor",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/login",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "usuario",
+                  "value": "vendedor"
+                },
+                {
+                  "key": "contrasena",
+                  "value": "Vendedor2026*"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Rol VENDEDOR', function () { pm.expect(pm.response.json().rol).to.eql('VENDEDOR'); });",
+                  "pm.collectionVariables.set('tokenVendedor', pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Manejo de datos - Clientes",
+      "item": [
+        {
+          "name": "Registrar cliente válido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/clientes",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "nombre",
+                  "value": "Ana Gómez"
+                },
+                {
+                  "key": "email",
+                  "value": "ana@espiga.co"
+                },
+                {
+                  "key": "telefono",
+                  "value": "3001234567"
+                },
+                {
+                  "key": "empresa",
+                  "value": "Panadería La Espiga"
+                },
+                {
+                  "key": "valorOportunidad",
+                  "value": "2500000"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 201', function () { pm.response.to.have.status(201); });",
+                  "pm.test('Correo normalizado', function () { pm.expect(pm.response.json().email).to.eql('ana@espiga.co'); });",
+                  "pm.collectionVariables.set('clienteId', pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Registrar cliente con correo inválido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/clientes",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "nombre",
+                  "value": "Ana Gómez"
+                },
+                {
+                  "key": "email",
+                  "value": "correo-malo"
+                },
+                {
+                  "key": "telefono",
+                  "value": "3001234567"
+                },
+                {
+                  "key": "empresa",
+                  "value": "Panadería La Espiga"
+                },
+                {
+                  "key": "valorOportunidad",
+                  "value": "2500000"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 400', function () { pm.response.to.have.status(400); });",
+                  "pm.test('Mensaje: El correo electrónico no es válido', function () { pm.expect(pm.response.json().error).to.eql('El correo electrónico no es válido'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Registrar el mismo correo dos veces",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/clientes",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "nombre",
+                  "value": "Ana Gómez"
+                },
+                {
+                  "key": "email",
+                  "value": "ANA@espiga.co"
+                },
+                {
+                  "key": "telefono",
+                  "value": "3001234567"
+                },
+                {
+                  "key": "empresa",
+                  "value": "Panadería La Espiga"
+                },
+                {
+                  "key": "valorOportunidad",
+                  "value": "2500000"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 400', function () { pm.response.to.have.status(400); });",
+                  "pm.test('Rechaza el duplicado', function () { pm.expect(pm.response.json().error).to.include('Ya existe un cliente'); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Seguridad - Autorización (roles)",
+      "item": [
+        {
+          "name": "Vendedor intenta eliminar un cliente",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenVendedor}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/clientes/{{clienteId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 403', function () { pm.response.to.have.status(403); });",
+                  "pm.test('Mensaje: No tiene permisos para esta acción', function () { pm.expect(pm.response.json().error).to.eql('No tiene permisos para esta acción'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Administrador elimina el cliente",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/clientes/{{clienteId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 204', function () { pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. Manejo de datos - Inventario",
+      "item": [
+        {
+          "name": "Consultar inventario inicial",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenVendedor}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/productos"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('El teclado tiene 6 unidades en bodega', function () {",
+                  "  const teclado = pm.response.json().find(function (p) { return p.id === 1; });",
+                  "  pm.expect(teclado.stock).to.eql(6);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Vender 8 cuando hay 6 en bodega",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenVendedor}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/ventas",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "productoId",
+                  "value": "1"
+                },
+                {
+                  "key": "cantidad",
+                  "value": "8"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 409', function () { pm.response.to.have.status(409); });",
+                  "pm.test('Mensaje: Stock insuficiente para Teclado inalámbrico: solicitadas 8, disponibles 6', function () { pm.expect(pm.response.json().error).to.eql('Stock insuficiente para Teclado inalámbrico: solicitadas 8, disponibles 6'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "El stock sigue en 6 (no quedó negativo)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenVendedor}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/productos"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('El teclado tiene 6 unidades en bodega', function () {",
+                  "  const teclado = pm.response.json().find(function (p) { return p.id === 1; });",
+                  "  pm.expect(teclado.stock).to.eql(6);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Vender una cantidad negativa",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenVendedor}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/ventas",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "productoId",
+                  "value": "1"
+                },
+                {
+                  "key": "cantidad",
+                  "value": "-3"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 400', function () { pm.response.to.have.status(400); });",
+                  "pm.test('Mensaje: La cantidad debe ser mayor que cero', function () { pm.expect(pm.response.json().error).to.eql('La cantidad debe ser mayor que cero'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Venta válida de 2 unidades",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenVendedor}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/ventas",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "productoId",
+                  "value": "1"
+                },
+                {
+                  "key": "cantidad",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 201', function () { pm.response.to.have.status(201); });",
+                  "pm.test('Total = 2 x 85.000', function () { pm.expect(pm.response.json().total).to.eql(170000); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "El stock bajó a 4",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenVendedor}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/productos"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('El teclado tiene 4 unidades en bodega', function () {",
+                  "  const teclado = pm.response.json().find(function (p) { return p.id === 1; });",
+                  "  pm.expect(teclado.stock).to.eql(4);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5. Seguridad - Cierre de sesión",
+      "item": [
+        {
+          "name": "Cerrar sesión del administrador",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/logout"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 204', function () { pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "El token cerrado ya no sirve",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/clientes"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 401', function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,14 +1,22 @@
 
-Running 6 tests using 1 worker
+Running 14 tests using 1 worker
 
-  ✓  1 tests/clientes.spec.js:31:1 › E2E-01 La página carga y el servicio está activo (321ms)
-  ✓  2 tests/clientes.spec.js:38:1 › E2E-02 Registrar un cliente lo muestra en la tabla y actualiza los totales (403ms)
-  ✓  3 tests/clientes.spec.js:49:1 › E2E-03 Un correo inválido muestra un error y no guarda el cliente (475ms)
-  ✓  4 tests/clientes.spec.js:57:1 › E2E-04 No permite registrar dos veces el mismo correo (675ms)
-  ✓  5 tests/clientes.spec.js:66:1 › E2E-05 La búsqueda filtra por empresa (690ms)
-  ✓  6 tests/clientes.spec.js:77:1 › E2E-06 Eliminar un cliente lo quita de la tabla (593ms)
+  ✓   1 tests/clientes.spec.js:13:1 › E2E-01 Después de iniciar sesión se ve el CRM con el servicio activo (601ms)
+  ✓   2 tests/clientes.spec.js:21:1 › E2E-02 Registrar un cliente lo muestra en la tabla y actualiza los totales (638ms)
+  ✓   3 tests/clientes.spec.js:31:1 › E2E-03 Un correo inválido muestra un error y no guarda el cliente (593ms)
+  ✓   4 tests/clientes.spec.js:39:1 › E2E-04 No permite registrar dos veces el mismo correo (858ms)
+  ✓   5 tests/clientes.spec.js:48:1 › E2E-05 La búsqueda filtra por empresa (912ms)
+  ✓   6 tests/clientes.spec.js:59:1 › E2E-06 El administrador elimina un cliente y desaparece de la tabla (742ms)
+  ✓   7 tests/inventario.spec.js:17:1 › INV-01 Vender 8 teclados cuando solo hay 6 en bodega NO se realiza (707ms)
+  ✓   8 tests/inventario.spec.js:27:1 › INV-02 Una venta válida descuenta el stock y suma el total vendido (585ms)
+  ✓   9 tests/inventario.spec.js:35:1 › INV-03 Una cantidad negativa es rechazada y el stock no cambia (558ms)
+  ✓  10 tests/seguridad.spec.js:10:1 › SEG-01 Con contraseña incorrecta NO deja entrar y muestra el error (426ms)
+  ✓  11 tests/seguridad.spec.js:18:1 › SEG-02 Con un usuario que no existe tampoco deja entrar (mismo mensaje) (272ms)
+  ✓  12 tests/seguridad.spec.js:24:1 › SEG-03 Con usuario y contraseña correctos entra y muestra su rol (497ms)
+  ✓  13 tests/seguridad.spec.js:31:1 › SEG-04 Al cerrar sesión vuelve al login y no se puede volver a entrar sin credenciales (389ms)
+  ✓  14 tests/seguridad.spec.js:41:1 › SEG-05 El vendedor no tiene permiso para eliminar clientes (899ms)
 
-  6 passed (3.9s)
+  14 passed (9.8s)
 
 To open last HTML report run:
 
