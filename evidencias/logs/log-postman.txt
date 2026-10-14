@@ -15,13 +15,13 @@ CRM PyMEs - Pruebas de API
 
 ❏ 1. Seguridad - Autenticación
 ↳ Login con contraseña incorrecta
-  POST http://localhost:8086/api/login [401 Unauthorized, 204B, 40ms]
+  POST http://localhost:8086/api/login [401 Unauthorized, 204B, 42ms]
   ✓  Responde 401
   ✓  Mensaje: Usuario o contraseña incorrectos
   ✓  No entrega token
 
 ↳ Login con usuario inexistente
-  POST http://localhost:8086/api/login [401 Unauthorized, 204B, 4ms]
+  POST http://localhost:8086/api/login [401 Unauthorized, 204B, 3ms]
   ✓  Responde 401
   ✓  Mensaje: Usuario o contraseña incorrectos
   ✓  No entrega token
@@ -32,24 +32,24 @@ CRM PyMEs - Pruebas de API
   ✓  Mensaje: Debe iniciar sesión
 
 ↳ Acceso con token inventado
-  GET http://localhost:8086/api/clientes [401 Unauthorized, 188B, 3ms]
+  GET http://localhost:8086/api/clientes [401 Unauthorized, 188B, 4ms]
   ✓  Responde 401
   ✓  Mensaje: Sesión inválida
 
 ↳ Login correcto - administrador
-  POST http://localhost:8086/api/login [200 OK, 210B, 17ms]
+  POST http://localhost:8086/api/login [200 OK, 210B, 21ms]
   ✓  Responde 200
   ✓  Rol ADMIN
   ✓  Responde en menos de 1 segundo
 
 ↳ Login correcto - vendedor
-  POST http://localhost:8086/api/login [200 OK, 216B, 19ms]
+  POST http://localhost:8086/api/login [200 OK, 216B, 16ms]
   ✓  Responde 200
   ✓  Rol VENDEDOR
 
 ❏ 2. Manejo de datos - Clientes
 ↳ Registrar cliente válido
-  POST http://localhost:8086/api/clientes [201 Created, 267B, 9ms]
+  POST http://localhost:8086/api/clientes [201 Created, 267B, 11ms]
   ✓  Responde 201
   ✓  Correo normalizado
 
@@ -59,7 +59,7 @@ CRM PyMEs - Pruebas de API
   ✓  Mensaje: El correo electrónico no es válido
 
 ↳ Registrar el mismo correo dos veces
-  POST http://localhost:8086/api/clientes [400 Bad Request, 192B, 3ms]
+  POST http://localhost:8086/api/clientes [400 Bad Request, 192B, 4ms]
   ✓  Responde 400
   ✓  Rechaza el duplicado
 
@@ -70,12 +70,12 @@ CRM PyMEs - Pruebas de API
   ✓  Mensaje: No tiene permisos para esta acción
 
 ↳ Administrador elimina el cliente
-  DELETE http://localhost:8086/api/clientes/1 [204 No Content, 64B, 2ms]
+  DELETE http://localhost:8086/api/clientes/1 [204 No Content, 64B, 3ms]
   ✓  Responde 204
 
 ❏ 4. Manejo de datos - Inventario
 ↳ Consultar inventario inicial
-  GET http://localhost:8086/api/productos [200 OK, 388B, 9ms]
+  GET http://localhost:8086/api/productos [200 OK, 388B, 10ms]
   ✓  Responde 200
   ✓  El teclado tiene 6 unidades en bodega
 
@@ -85,17 +85,17 @@ CRM PyMEs - Pruebas de API
   ✓  Mensaje: Stock insuficiente para Teclado inalámbrico: solicitadas 8, disponibles 6
 
 ↳ El stock sigue en 6 (no quedó negativo)
-  GET http://localhost:8086/api/productos [200 OK, 388B, 3ms]
+  GET http://localhost:8086/api/productos [200 OK, 388B, 2ms]
   ✓  Responde 200
   ✓  El teclado tiene 6 unidades en bodega
 
 ↳ Vender una cantidad negativa
-  POST http://localhost:8086/api/ventas [400 Bad Request, 179B, 3ms]
+  POST http://localhost:8086/api/ventas [400 Bad Request, 179B, 4ms]
   ✓  Responde 400
   ✓  Mensaje: La cantidad debe ser mayor que cero
 
 ↳ Venta válida de 2 unidades
-  POST http://localhost:8086/api/ventas [201 Created, 236B, 5ms]
+  POST http://localhost:8086/api/ventas [201 Created, 236B, 6ms]
   ✓  Responde 201
   ✓  Total = 2 x 85.000
 
@@ -106,7 +106,7 @@ CRM PyMEs - Pruebas de API
 
 ❏ 5. Seguridad - Cierre de sesión
 ↳ Cerrar sesión del administrador
-  POST http://localhost:8086/api/logout [204 No Content, 64B, 2ms]
+  POST http://localhost:8086/api/logout [204 No Content, 64B, 3ms]
   ✓  Responde 204
 
 ↳ El token cerrado ya no sirve
@@ -126,9 +126,9 @@ CRM PyMEs - Pruebas de API
 ├─────────────────────────┼─────────────────┼─────────────────┤
 │              assertions │              42 │               0 │
 ├─────────────────────────┴─────────────────┴─────────────────┤
-│ total run duration: 460ms                                   │
+│ total run duration: 497ms                                   │
 ├─────────────────────────────────────────────────────────────┤
 │ total data received: 1.7kB (approx)                         │
 ├─────────────────────────────────────────────────────────────┤
-│ average response time: 7ms [min: 2ms, max: 40ms, s.d.: 9ms] │
+│ average response time: 8ms [min: 2ms, max: 42ms, s.d.: 9ms] │
 └─────────────────────────────────────────────────────────────┘

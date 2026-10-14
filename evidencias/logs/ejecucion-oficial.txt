@@ -1,0 +1,71 @@
+######################################################
+  EJECUCIÓN OFICIAL · commit c39bd08 · 2026-10-14 17:03:07
+######################################################
+==============================================
+ CRM PyMEs - Etapa 4: Pruebas
+ 2026-10-14 17:03:07
+==============================================
+
+>> [1/4] Pruebas unitarias y de integración (JUnit 5 + JaCoCo)
+[INFO] Tests run: 91, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+   Cobertura de líneas: 92.6%
+
+>> [2/4] Reporte HTML de pruebas (Surefire)
+   target/reports/surefire.html
+
+>> [3/4] Pruebas de API con Postman + Newman
+   Peticiones: 21 ejecutadas, 0 fallidas
+   Validaciones: 42 ejecutadas, 0 fallidas
+
+>> [4/4] Pruebas end-to-end en el navegador (Playwright)
+  14 passed (10.4s)
+
+Reportes generados:
+  - JUnit (HTML):      target/reports/surefire.html
+  - Cobertura JaCoCo:  target/site/jacoco/index.html
+  - Postman/Newman:    postman/reportes/newman.html
+  - Playwright (HTML): e2e/reportes/playwright/index.html
+  - Pantallas E2E:     evidencias/e2e/
+  - Videos E2E:        e2e/reportes/artefactos/
+
+>> Inyección de defectos (verifica que las pruebas detectan errores)
+>> 1. Se introduce el defecto: se elimina el control de stock (se podría vender más de lo que hay en bodega)
+43c43
+<         if (cantidad > producto.stock()) {
+---
+>         if (false) {
+
+>> 2. Se ejecutan las pruebas con el defecto (deben FALLAR)
+[ERROR] com.pymes.crm.servicio.InventarioServiceTest$Invalidas.venderMasQueElStock -- Time elapsed: 0.005 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected com.pymes.crm.servicio.StockInsuficienteException to be thrown, but nothing was thrown.
+[ERROR] com.pymes.crm.servicio.InventarioServiceTest$Invalidas.venderUnaMasQueElStock -- Time elapsed: 0.004 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected com.pymes.crm.servicio.StockInsuficienteException to be thrown, but nothing was thrown.
+[ERROR] com.pymes.crm.servicio.InventarioServiceTest$Invalidas.ventaConStockAgotado -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected com.pymes.crm.servicio.StockInsuficienteException to be thrown, but nothing was thrown.
+[ERROR] Tests run: 91, Failures: 5, Errors: 0, Skipped: 0
+[INFO] BUILD FAILURE
+
+>> 3. Se corrige el código y se vuelven a ejecutar las pruebas (deben PASAR)
+[INFO] Tests run: 91, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+>> 1. Se introduce el defecto: se elimina la verificación de la contraseña (cualquiera podría entrar)
+47c47
+<         if (encontrado.isEmpty() || !HashContrasena.verificar(contrasena, encontrado.get().hashContrasena())) {
+---
+>         if (encontrado.isEmpty()) {
+
+>> 2. Se ejecutan las pruebas con el defecto (deben FALLAR)
+[ERROR] com.pymes.crm.seguridad.AuthServiceTest$Autenticacion.bloqueoPorIntentos -- Time elapsed: 0.028 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected com.pymes.crm.seguridad.AutenticacionException to be thrown, but nothing was thrown.
+[ERROR] com.pymes.crm.seguridad.AuthServiceTest$Autenticacion.loginCorrectoReiniciaIntentos -- Time elapsed: 0.024 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected com.pymes.crm.seguridad.AutenticacionException to be thrown, but nothing was thrown.
+[ERROR] com.pymes.crm.seguridad.AuthServiceTest$Autenticacion.credencialesIncorrectas(String, String)[1] -- Time elapsed: 0.024 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected com.pymes.crm.seguridad.AutenticacionException to be thrown, but nothing was thrown.
+[ERROR] Tests run: 91, Failures: 7, Errors: 0, Skipped: 0
+[INFO] BUILD FAILURE
+
+>> 3. Se corrige el código y se vuelven a ejecutar las pruebas (deben PASAR)
+[INFO] Tests run: 91, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
