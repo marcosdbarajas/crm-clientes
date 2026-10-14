@@ -1,0 +1,39 @@
+# Reglas de alerta: se ven en Prometheus -> Alerts (http://localhost:9090/alerts)
+groups:
+  - name: crm-pymes
+    rules:
+      - alert: CRMCaido
+        expr: up{job="crm"} == 0
+        for: 15s
+        labels: { severidad: critica }
+        annotations:
+          resumen: "El CRM no responde"
+          descripcion: "Prometheus no puede leer /metrics desde hace más de 15 segundos."
+
+      - alert: AtaqueFuerzaBruta
+        expr: increase(crm_eventos_total{tipo="FUERZA_BRUTA"}[5m]) > 0
+        labels: { severidad: critica }
+        annotations:
+          resumen: "Posible ataque de fuerza bruta"
+          descripcion: "Se detectaron 5 o más inicios de sesión fallidos seguidos desde una misma IP."
+
+      - alert: RecorridoDeRutas
+        expr: increase(crm_eventos_total{tipo="RECORRIDO_DE_RUTAS"}[5m]) > 0
+        labels: { severidad: critica }
+        annotations:
+          resumen: "Intento de leer archivos internos"
+          descripcion: "Alguien intentó salirse de la carpeta pública con ../"
+
+      - alert: MuchosAccesosDenegados
+        expr: sum(increase(crm_eventos_total{tipo=~"ACCESO_DENEGADO|ACCESO_NO_AUTENTICADO"}[5m])) > 10
+        labels: { severidad: alerta }
+        annotations:
+          resumen: "Muchos accesos sin permiso"
+          descripcion: "Más de 10 accesos sin sesión o sin permiso en 5 minutos."
+
+      - alert: ErroresDelServidor
+        expr: sum(increase(crm_http_peticiones_total{codigo=~"5.."}[5m])) > 0
+        labels: { severidad: critica }
+        annotations:
+          resumen: "Errores internos del servidor"
+          descripcion: "El CRM respondió con errores 5xx en los últimos 5 minutos."

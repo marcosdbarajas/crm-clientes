@@ -1,0 +1,8 @@
+target/
+logs/
+e2e/
+postman/
+presentacion/
+evidencias/
+docs/
+.git/

@@ -1,0 +1,15 @@
+# Prometheus lee las métricas del CRM cada 5 segundos y evalúa las reglas de alerta.
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+rule_files:
+  - alertas.yml
+
+scrape_configs:
+  - job_name: crm
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["crm:8080"]
+        labels:
+          aplicacion: crm-pymes
