@@ -301,13 +301,13 @@ function niveles(s, filas, x, y, w, color, fondo) {
     "    .toHaveText(\"Usuario o contraseña incorrectos\");",
     "  await expect(page.getByTestId(\"pantalla-app\")).toBeHidden();",
     "});"
-  ], 0.6, 1.55, 7.6, 2.75, "e2e/tests/seguridad.spec.js", 11);
+  ], 0.6, 1.55, 7.6, 2.4, "e2e/tests/seguridad.spec.js", 11);
   D.vinetas(s, [
     ["Configuración: ", "playwright.config.js levanta el CRM real (java -jar) en modo pruebas antes de empezar."],
     ["Evidencia automática: ", "captura de pantalla y video de cada prueba."],
     ["Datos limpios: ", "antes de cada prueba se reinician los datos de demostración."]
-  ], 8.5, 1.6, 4.25, 2.8, 13);
-  D.imagen(s, CAP + "terminal-e2e.png", 0.6, 4.5, 12.1, 2.4, { arriba: true });
+  ], 8.5, 1.6, 4.25, 2.4, 13);
+  D.imagen(s, CAP + "terminal-e2e.png", 0.6, 4.1, 12.1, 2.85, { arriba: true });
   D.nota(s, "Playwright abre un navegador real y usa la página como una persona. Esta prueba escribe una contraseña incorrecta, presiona Entrar y verifica que aparezca el error y que el CRM siga oculto. Son " + M.e2e.total + " pruebas: clientes, seguridad e inventario.");
 })();
 
