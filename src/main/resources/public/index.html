@@ -42,6 +42,65 @@
   </main>
 
   <main class="contenido" id="pantalla-app" data-testid="pantalla-app" hidden>
+    <nav class="pestanas" data-testid="pestanas">
+      <button type="button" class="pestana activa" data-vista="operacion" data-testid="pestana-operacion">Operación</button>
+      <button type="button" class="pestana" data-vista="monitoreo" data-testid="pestana-monitoreo" hidden>Monitoreo en tiempo real</button>
+    </nav>
+
+    <!-- Panel de monitoreo: solo para el administrador -->
+    <section class="monitor" id="vista-monitoreo" data-testid="vista-monitoreo" hidden>
+      <div class="monitor-estado">
+        <span class="pulso" data-testid="monitor-en-linea">En línea</span>
+        <span>Encendida desde <b data-testid="monitor-inicio">-</b></span>
+        <span>Tiempo activo <b data-testid="monitor-activo">-</b></span>
+        <span class="suave">Actualizado <b data-testid="monitor-actualizado">-</b></span>
+        <button type="button" class="secundario oscuro" data-testid="btn-pausar">Pausar</button>
+      </div>
+      <div class="monitor-kpis">
+        <article><span>Peticiones</span><strong data-testid="mon-peticiones">0</strong></article>
+        <article><span>Latencia promedio</span><strong data-testid="mon-latencia">0 ms</strong></article>
+        <article><span>Errores 4xx / 5xx</span><strong data-testid="mon-errores">0 / 0</strong></article>
+        <article><span>Sesiones activas</span><strong data-testid="mon-sesiones">0</strong></article>
+        <article><span>Memoria (JVM)</span><strong data-testid="mon-memoria">0 MB</strong></article>
+        <article class="alerta"><span>Alertas</span><strong data-testid="mon-alertas">0</strong></article>
+        <article class="critico"><span>Críticos</span><strong data-testid="mon-criticos">0</strong></article>
+      </div>
+      <div class="monitor-fila">
+        <div class="monitor-caja">
+          <h3>Peticiones por minuto (últimos 15)</h3>
+          <svg class="grafica" data-testid="mon-grafica" viewBox="0 0 450 120" preserveAspectRatio="none"></svg>
+        </div>
+        <div class="monitor-caja">
+          <h3>Seguridad</h3>
+          <ul class="seguridad-lista">
+            <li>Logins fallidos <b data-testid="mon-logins-fallidos">0</b></li>
+            <li>Ataques de fuerza bruta <b data-testid="mon-fuerza-bruta">0</b></li>
+            <li>Cuentas bloqueadas <b data-testid="mon-bloqueadas">0</b></li>
+            <li>Accesos sin permiso / sin sesión <b data-testid="mon-denegados">0</b></li>
+            <li>Intentos de recorrido de rutas <b data-testid="mon-rutas">0</b></li>
+          </ul>
+        </div>
+      </div>
+      <div class="monitor-caja">
+        <div class="monitor-cabecera">
+          <h3>Registro de auditoría en vivo</h3>
+          <div class="filtros" data-testid="filtros">
+            <button type="button" class="filtro activo" data-filtro="todos">Todos</button>
+            <button type="button" class="filtro" data-filtro="seguridad" data-testid="filtro-seguridad">Seguridad</button>
+            <button type="button" class="filtro" data-filtro="criticos">Críticos</button>
+          </div>
+        </div>
+        <div class="tabla-eventos">
+          <table>
+            <thead><tr><th>Hora</th><th>Nivel</th><th>Evento</th><th>Usuario</th><th>IP</th><th>Petición</th><th class="num">Código</th><th class="num">ms</th><th>Detalle</th></tr></thead>
+            <tbody data-testid="tabla-eventos"></tbody>
+          </table>
+        </div>
+        <p class="suave registro-archivo" data-testid="mon-archivo"></p>
+      </div>
+    </section>
+
+    <div id="vista-operacion" data-testid="vista-operacion">
     <section class="tarjetas">
       <article class="kpi">
         <span class="kpi-titulo">Clientes registrados</span>
@@ -113,9 +172,11 @@
         <tbody id="tabla-productos" data-testid="tabla-productos"></tbody>
       </table>
     </section>
+    </div>
   </main>
 
   <footer class="pie">Proyecto académico - Nuevas Tecnologías - Ciclo de vida del software (etapa de Pruebas)</footer>
   <script src="app.js"></script>
+  <script src="monitoreo.js"></script>
 </body>
 </html>

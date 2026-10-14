@@ -2,6 +2,8 @@ package com.pymes.crm.web;
 
 import com.pymes.crm.Aplicacion;
 import com.pymes.crm.modelo.Cliente;
+import com.pymes.crm.monitoreo.FormatoPrometheus;
+import com.pymes.crm.monitoreo.Monitor;
 import com.pymes.crm.seguridad.AutenticacionException;
 import com.pymes.crm.seguridad.AutorizacionException;
 import com.pymes.crm.seguridad.Rol;
@@ -19,7 +21,10 @@ import java.net.InetSocketAddress;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /**
  * Servidor HTTP del CRM (servidor incluido en el JDK, sin frameworks).
@@ -29,6 +34,8 @@ import java.util.Map;
  * Con token:  POST /api/logout · GET /api/sesion · GET /api/resumen
  *             GET|POST /api/clientes · DELETE /api/clientes/{id} (solo ADMIN)
  *             GET /api/productos · GET|POST /api/ventas
+ * Solo ADMIN: GET /api/monitoreo/resumen · GET /api/monitoreo/eventos?desde=id
+ * Prometheus: GET /metrics
  * Pruebas:    POST /api/pruebas/reiniciar (solo si se inicia en modo pruebas)
  * </pre>
  */
@@ -42,6 +49,7 @@ public class CrmServidor {
     private final Aplicacion app;
     private final boolean modoPruebas;
     private HttpServer servidor;
+    private ExecutorService hilos;
 
     public CrmServidor(Aplicacion app, boolean modoPruebas) {
         this.app = app;
@@ -51,6 +59,8 @@ public class CrmServidor {
     /** Inicia el servidor; con puerto 0 el sistema elige uno libre. Devuelve el puerto real. */
     public int iniciar(int puerto) throws IOException {
         servidor = HttpServer.create(new InetSocketAddress("0.0.0.0", puerto), 0);
+        hilos = Executors.newFixedThreadPool(8); // varias peticiones a la vez (el panel consulta cada 2 s)
+        servidor.setExecutor(hilos);
         ruta("/api/salud", ex -> responder(ex, 200, Json.salud()));
         ruta("/api/login", this::login);
         ruta("/api/logout", ex -> {
@@ -66,6 +76,9 @@ public class CrmServidor {
         });
         ruta("/api/ventas", this::ventas);
         ruta("/api/pruebas/reiniciar", this::reiniciar);
+        ruta("/api/monitoreo/resumen", this::monitoreoResumen);
+        ruta("/api/monitoreo/eventos", this::monitoreoEventos);
+        ruta("/metrics", this::metricasPrometheus);
         ruta("/", this::archivoEstatico);
         servidor.start();
         return servidor.getAddress().getPort();
@@ -74,32 +87,59 @@ public class CrmServidor {
     public void detener() {
         if (servidor != null) {
             servidor.stop(0);
+            hilos.shutdownNow();
         }
     }
 
-    /** Registra una ruta y traduce cada error del negocio a su código HTTP. */
+    /** Registra una ruta, traduce cada error del negocio a su código HTTP y reporta la petición al monitoreo. */
     private void ruta(String ruta, Manejador manejador) {
         servidor.createContext(ruta, ex -> {
+            long inicio = System.nanoTime();
             try {
-                manejador.atender(ex);
-            } catch (AutenticacionException e) {
-                ex.getResponseHeaders().set("WWW-Authenticate", "Bearer");
-                responder(ex, 401, Json.error(e.getMessage()));
-            } catch (AutorizacionException e) {
-                responder(ex, 403, Json.error(e.getMessage()));
-            } catch (StockInsuficienteException e) {
-                responder(ex, 409, Json.error(e.getMessage()));
-            } catch (ValidacionException e) {
-                responder(ex, e.getMessage().startsWith("No existe") ? 404 : 400, Json.error(e.getMessage()));
-            } catch (NumberFormatException e) {
-                responder(ex, 400, Json.error("Dato numérico inválido"));
+                atender(ex, manejador);
+            } finally {
+                String camino = ex.getRequestURI().getRawPath();
+                if (Monitor.debeRegistrar(camino)) {
+                    app.monitor().peticion(new Monitor.Peticion(
+                            ex.getRemoteAddress().getAddress().getHostAddress(), ex.getRequestMethod(), camino,
+                            ex.getResponseCode(), (System.nanoTime() - inicio) / 1_000_000,
+                            (String) ex.getAttribute("crm.usuario"), (String) ex.getAttribute("crm.error")));
+                }
             }
         });
+    }
+
+    private void atender(HttpExchange ex, Manejador manejador) throws IOException {
+        try {
+            manejador.atender(ex);
+        } catch (AutenticacionException e) {
+            ex.setAttribute("crm.error", e.getMessage());
+            ex.getResponseHeaders().set("WWW-Authenticate", "Bearer");
+            responder(ex, 401, Json.error(e.getMessage()));
+        } catch (AutorizacionException e) {
+            ex.setAttribute("crm.error", e.getMessage());
+            responder(ex, 403, Json.error(e.getMessage()));
+        } catch (StockInsuficienteException e) {
+            ex.setAttribute("crm.error", e.getMessage());
+            responder(ex, 409, Json.error(e.getMessage()));
+        } catch (ValidacionException e) {
+            ex.setAttribute("crm.error", e.getMessage());
+            responder(ex, e.getMessage().startsWith("No existe") ? 404 : 400, Json.error(e.getMessage()));
+        } catch (NumberFormatException e) {
+            ex.setAttribute("crm.error", "Dato numérico inválido");
+            responder(ex, 400, Json.error("Dato numérico inválido"));
+        } catch (RuntimeException e) {
+            ex.setAttribute("crm.error", e.getClass().getSimpleName() + ": " + e.getMessage());
+            responder(ex, 500, Json.error("Error interno del servidor"));
+        }
     }
 
     private void login(HttpExchange ex) throws IOException {
         exigirMetodo(ex, "POST");
         Map<String, String> f = parametros(leerCuerpo(ex));
+        if (f.get("usuario") != null) {
+            ex.setAttribute("crm.usuario", f.get("usuario").trim().toLowerCase(java.util.Locale.ROOT));
+        }
         Sesion s = app.auth().iniciarSesion(f.get("usuario"), f.get("contrasena"));
         responder(ex, 200, Json.sesion(s, true));
     }
@@ -144,6 +184,39 @@ public class CrmServidor {
         }
     }
 
+    private void monitoreoResumen(HttpExchange ex) throws IOException {
+        app.auth().exigirRol(sesion(ex), Rol.ADMIN);
+        Monitor m = app.monitor();
+        responder(ex, 200, Json.resumenMonitoreo(m.metricas(), java.time.Instant.now(), app.auth().sesionesActivas(),
+                m.registro().todos().size(), String.valueOf(m.registro().archivo())));
+    }
+
+    private void monitoreoEventos(HttpExchange ex) throws IOException {
+        app.auth().exigirRol(sesion(ex), Rol.ADMIN);
+        String desde = parametros(ex.getRequestURI().getRawQuery()).get("desde");
+        long id = desde == null || desde.isBlank() ? 0 : Long.parseLong(desde);
+        responder(ex, 200, Json.lista(app.monitor().registro().desde(id, 300), Json::evento));
+    }
+
+    /** Métricas en formato Prometheus: las lee el servidor de Prometheus cada 5 segundos. */
+    private void metricasPrometheus(HttpExchange ex) throws IOException {
+        Map<String, Double> negocio = new LinkedHashMap<>();
+        negocio.put("crm_clientes_registrados", (double) app.clientes().listar().size());
+        negocio.put("crm_productos_stock_unidades", (double) app.inventario().listarProductos().stream()
+                .mapToInt(pr -> pr.stock()).sum());
+        negocio.put("crm_ventas_realizadas", (double) app.inventario().listarVentas().size());
+        negocio.put("crm_ventas_valor_pesos", app.inventario().listarVentas().stream()
+                .mapToDouble(v -> v.total().doubleValue()).sum());
+        negocio.put("crm_sesiones_activas", (double) app.auth().sesionesActivas());
+        byte[] cuerpo = FormatoPrometheus.generar(app.monitor().metricas(), negocio, java.time.Instant.now())
+                .getBytes(StandardCharsets.UTF_8);
+        ex.getResponseHeaders().set("Content-Type", "text/plain; version=0.0.4; charset=utf-8");
+        ex.sendResponseHeaders(200, cuerpo.length);
+        try (OutputStream out = ex.getResponseBody()) {
+            out.write(cuerpo);
+        }
+    }
+
     private void reiniciar(HttpExchange ex) throws IOException {
         if (!modoPruebas) {
             responder(ex, 404, Json.error("No encontrado"));
@@ -178,7 +251,9 @@ public class CrmServidor {
 
     /** Lee el token del encabezado "Authorization: Bearer ..." y valida la sesión (401 si falla). */
     private Sesion sesion(HttpExchange ex) {
-        return app.auth().validar(token(ex));
+        Sesion s = app.auth().validar(token(ex));
+        ex.setAttribute("crm.usuario", s.usuario());
+        return s;
     }
 
     private static String token(HttpExchange ex) {

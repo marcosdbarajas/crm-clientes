@@ -37,6 +37,7 @@ function cerrarSesionLocal() {
   pantallaLogin.hidden = false;
   $("usuario-actual").hidden = true;
   $("btn-salir").hidden = true;
+  document.dispatchEvent(new CustomEvent("sesion-cerrada"));
 }
 
 function mostrarApp(sesion) {
@@ -48,6 +49,8 @@ function mostrarApp(sesion) {
   etiqueta.hidden = false;
   $("btn-salir").hidden = false;
   cargar();
+  // Avisa al panel de monitoreo (monitoreo.js) quién inició sesión
+  document.dispatchEvent(new CustomEvent("sesion-iniciada", { detail: sesion }));
 }
 
 function negrita(texto) {

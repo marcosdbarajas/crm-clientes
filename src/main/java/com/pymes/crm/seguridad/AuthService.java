@@ -14,7 +14,7 @@ import java.util.concurrent.ConcurrentHashMap;
  *
  * <ul>
  *   <li>Mensaje genérico ante usuario o contraseña incorrectos: no revela cuál falló.</li>
- *   <li>Bloqueo de la cuenta tras {@value #MAX_INTENTOS} intentos fallidos seguidos.</li>
+ *   <li>Bloqueo temporal (15 min) de la cuenta tras {@value #MAX_INTENTOS} intentos fallidos seguidos.</li>
  *   <li>Token de sesión aleatorio (256 bits) que expira a los 30 minutos.</li>
  * </ul>
  */
@@ -22,12 +22,14 @@ public class AuthService {
 
     public static final int MAX_INTENTOS = 5;
     public static final Duration DURACION_SESION = Duration.ofMinutes(30);
+    public static final Duration DURACION_BLOQUEO = Duration.ofMinutes(15);
     public static final String CREDENCIALES_INCORRECTAS = "Usuario o contraseña incorrectos";
 
     private final UsuarioRepositorio usuarios;
     private final Clock reloj;
     private final Map<String, Sesion> sesiones = new ConcurrentHashMap<>();
     private final Map<String, Integer> intentosFallidos = new ConcurrentHashMap<>();
+    private final Map<String, java.time.Instant> ultimoFallo = new ConcurrentHashMap<>();
     private final SecureRandom aleatorio = new SecureRandom();
 
     public AuthService(UsuarioRepositorio usuarios, Clock reloj) {
@@ -41,11 +43,15 @@ public class AuthService {
         }
         String clave = usuario.trim().toLowerCase(Locale.ROOT);
         if (intentosFallidos.getOrDefault(clave, 0) >= MAX_INTENTOS) {
-            throw new AutenticacionException("Cuenta bloqueada por demasiados intentos fallidos");
+            if (reloj.instant().isBefore(ultimoFallo.get(clave).plus(DURACION_BLOQUEO))) {
+                throw new AutenticacionException("Cuenta bloqueada por demasiados intentos fallidos");
+            }
+            intentosFallidos.remove(clave); // pasó el tiempo de bloqueo: se permite intentar de nuevo
         }
         Optional<Usuario> encontrado = usuarios.buscar(clave);
         if (encontrado.isEmpty() || !HashContrasena.verificar(contrasena, encontrado.get().hashContrasena())) {
             intentosFallidos.merge(clave, 1, Integer::sum);
+            ultimoFallo.put(clave, reloj.instant());
             throw new AutenticacionException(CREDENCIALES_INCORRECTAS);
         }
         intentosFallidos.remove(clave);
@@ -84,10 +90,17 @@ public class AuthService {
         }
     }
 
+    /** Sesiones abiertas que todavía no expiran. */
+    public int sesionesActivas() {
+        java.time.Instant ahora = reloj.instant();
+        return (int) sesiones.values().stream().filter(s -> ahora.isBefore(s.expira())).count();
+    }
+
     /** Borra sesiones e intentos fallidos (se usa al reiniciar los datos de prueba). */
     public void reiniciar() {
         sesiones.clear();
         intentosFallidos.clear();
+        ultimoFallo.clear();
     }
 
     private String nuevoToken() {

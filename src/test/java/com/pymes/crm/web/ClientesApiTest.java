@@ -95,5 +95,7 @@ class ClientesApiTest extends ApiTestBase {
     void bloqueaRecorridoDeRutas() throws Exception {
         int codigo = pedir("GET", "/../pom.xml", null, null).statusCode();
         assertTrue(codigo == 400 || codigo == 404, "código " + codigo);
+        int codificado = pedir("GET", "/%2e%2e/pom.xml", null, null).statusCode();
+        assertTrue(codificado == 400 || codificado == 404, "versión codificada, código " + codificado);
     }
 }

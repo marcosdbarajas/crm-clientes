@@ -56,3 +56,55 @@ button.secundario:hover { background: var(--fondo); }
 select { font: inherit; padding: 9px 11px; border: 1px solid var(--borde); border-radius: 8px; color: var(--texto); background: #fff; }
 .form-venta { grid-template-columns: 2fr 1fr auto; }
 .stock-bajo { color: var(--error); font-weight: 700; }
+
+/* ---------- Pestañas ---------- */
+.pestanas { display: flex; gap: 8px; }
+.pestana { background: var(--panel); color: var(--texto); border: 1px solid var(--borde); }
+.pestana:hover { background: var(--fondo); }
+.pestana.activa { background: var(--primario); color: #fff; border-color: var(--primario); }
+
+/* ---------- Panel de monitoreo (estilo centro de control) ---------- */
+.monitor { background: #0b1120; color: #e2e8f0; border-radius: 16px; padding: 20px; display: grid; gap: 16px; }
+.monitor h3 { margin: 0 0 10px; font-size: .95rem; color: #cbd5e1; font-weight: 600; }
+.monitor .suave { color: #94a3b8; }
+.monitor-estado { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; font-size: .9rem; }
+.monitor-estado b { color: #fff; }
+.pulso { display: inline-flex; align-items: center; gap: 8px; color: #4ade80; font-weight: 700; }
+.pulso::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 0 rgba(74, 222, 128, .7); animation: pulso 1.6s infinite; }
+.pulso.pausado { color: #fbbf24; }
+.pulso.pausado::before { background: #fbbf24; animation: none; }
+.pulso.caido { color: #f87171; }
+.pulso.caido::before { background: #f87171; animation: none; }
+@keyframes pulso { 70% { box-shadow: 0 0 0 10px rgba(74, 222, 128, 0); } 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); } }
+button.oscuro { color: #e2e8f0; border-color: #334155; margin-left: auto; }
+button.oscuro:hover { background: #1e293b; }
+.monitor-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.monitor-kpis article { background: #111c33; border: 1px solid #1e293b; border-radius: 12px; padding: 12px; }
+.monitor-kpis span { font-size: .75rem; color: #94a3b8; text-transform: uppercase; letter-spacing: .04em; }
+.monitor-kpis strong { display: block; font-size: 1.5rem; margin-top: 4px; color: #fff; }
+.monitor-kpis .alerta strong { color: #fbbf24; }
+.monitor-kpis .critico strong { color: #f87171; }
+.monitor-fila { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+.monitor-caja { background: #111c33; border: 1px solid #1e293b; border-radius: 12px; padding: 14px; }
+.grafica { width: 100%; height: 130px; display: block; }
+.seguridad-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: .9rem; }
+.seguridad-lista li { display: flex; justify-content: space-between; border-bottom: 1px solid #1e293b; padding-bottom: 6px; }
+.seguridad-lista b { color: #fbbf24; }
+.monitor-cabecera { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.filtros { display: flex; gap: 6px; }
+.filtro { background: transparent; border: 1px solid #334155; color: #cbd5e1; padding: 6px 10px; font-size: .8rem; }
+.filtro.activo { background: #2563eb; border-color: #2563eb; color: #fff; }
+.tabla-eventos { max-height: 360px; overflow: auto; margin-top: 8px; }
+.monitor table { margin-top: 0; font-size: .8rem; font-family: "DejaVu Sans Mono", Consolas, monospace; }
+.monitor th { color: #94a3b8; position: sticky; top: 0; background: #111c33; }
+.monitor td, .monitor th { border-bottom: 1px solid #1e293b; padding: 7px 6px; white-space: nowrap; }
+.monitor td:last-child { white-space: normal; min-width: 260px; }
+.nivel { display: inline-block; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: .72rem; }
+.nivel.INFO { background: #1e3a5f; color: #93c5fd; }
+.nivel.ALERTA { background: #422006; color: #fbbf24; }
+.nivel.CRITICO { background: #450a0a; color: #fca5a5; }
+tr.fila-CRITICO td { background: rgba(248, 113, 113, .06); }
+tr.nuevo td { animation: resalte 2.5s ease-out; }
+@keyframes resalte { from { background: rgba(37, 99, 235, .45); } to { background: transparent; } }
+.registro-archivo { margin: 10px 0 0; font-size: .78rem; }
+@media (max-width: 900px) { .monitor-fila { grid-template-columns: 1fr; } }

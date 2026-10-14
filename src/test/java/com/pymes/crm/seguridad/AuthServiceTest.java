@@ -90,6 +90,18 @@ class AuthServiceTest {
         }
 
         @Test
+        @DisplayName("El bloqueo es temporal: a los 15 minutos se puede volver a entrar")
+        void bloqueoTemporal() {
+            for (int i = 0; i < AuthService.MAX_INTENTOS; i++) {
+                assertThrows(AutenticacionException.class, () -> auth.iniciarSesion(ADMIN, "incorrecta"));
+            }
+            reloj.avanzar(Duration.ofMinutes(14));
+            assertThrows(AutenticacionException.class, () -> auth.iniciarSesion(ADMIN, CLAVE_ADMIN));
+            reloj.avanzar(Duration.ofMinutes(1));
+            assertDoesNotThrow(() -> auth.iniciarSesion(ADMIN, CLAVE_ADMIN));
+        }
+
+        @Test
         @DisplayName("Un login correcto reinicia el contador de intentos fallidos")
         void loginCorrectoReiniciaIntentos() {
             for (int i = 0; i < AuthService.MAX_INTENTOS - 1; i++) {
