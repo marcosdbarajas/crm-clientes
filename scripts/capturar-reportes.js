@@ -70,6 +70,13 @@ function resumenMaven(archivo, maxFallas) {
     console.log("captura: " + archivo);
   }
 
+  // 0. Logo del CRM en PNG con fondo transparente (para la portada de la presentación)
+  await pagina.setViewportSize({ width: 900, height: 492 });
+  await pagina.goto("file://" + RAIZ + "/src/main/resources/public/logo.svg");
+  await pagina.screenshot({ path: path.join(SALIDA, "logo.png"), omitBackground: true });
+  await pagina.setViewportSize({ width: 1280, height: 720 });
+  console.log("captura: logo.png");
+
   // 1. Reportes HTML generados por las herramientas
   await capturar("file://" + RAIZ + "/target/site/jacoco/index.html", "jacoco-cobertura.png", "table.coverage");
   await capturar("file://" + RAIZ + "/target/reports/surefire.html", "junit-surefire.png", "table.table-striped");

@@ -14,6 +14,7 @@ const E2E = "evidencias/e2e/";
 (function () {
   const s = D.oscura();
   s.addText("NUEVAS TECNOLOGÍAS · CICLO DE VIDA DEL SOFTWARE", { x: 0.9, y: 1.2, w: 11, h: 0.4, fontFace: FUENTE, fontSize: 14, bold: true, color: "93C5FD", charSpacing: 3 });
+  D.imagen(s, CAP + "logo.png", 9.35, 0.55, 3.4, 1.9, { borde: false });
   s.addText("Etapa 4: Pruebas (Test)", { x: 0.9, y: 1.8, w: 11.5, h: 1.2, fontFace: FUENTE, fontSize: 54, bold: true, color: C.blanco });
   s.addText("Seguridad y manejo de datos verificados con pruebas automáticas en el proyecto CRM PyMEs",
     { x: 0.9, y: 3.05, w: 10.8, h: 0.9, fontFace: FUENTE, fontSize: 20, color: "CBD5E1" });

@@ -241,6 +241,7 @@ public class CrmServidor {
         if (ruta.endsWith(".html")) return "text/html; charset=utf-8";
         if (ruta.endsWith(".css")) return "text/css; charset=utf-8";
         if (ruta.endsWith(".js")) return "text/javascript; charset=utf-8";
+        if (ruta.endsWith(".svg")) return "image/svg+xml";
         return "application/octet-stream";
     }
 }

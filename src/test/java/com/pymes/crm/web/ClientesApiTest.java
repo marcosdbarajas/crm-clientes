@@ -82,6 +82,15 @@ class ClientesApiTest extends ApiTestBase {
     }
 
     @Test
+    @DisplayName("GET /logo.svg entrega el logo con el tipo image/svg+xml")
+    void entregaLogo() throws Exception {
+        HttpResponse<String> r = pedir("GET", "/logo.svg", null, null);
+        assertEquals(200, r.statusCode());
+        assertEquals("image/svg+xml", r.headers().firstValue("Content-Type").orElse(""));
+        assertTrue(r.body().startsWith("<svg"));
+    }
+
+    @Test
     @DisplayName("Bloquea intentos de leer archivos fuera de la carpeta pública")
     void bloqueaRecorridoDeRutas() throws Exception {
         int codigo = pedir("GET", "/../pom.xml", null, null).statusCode();
