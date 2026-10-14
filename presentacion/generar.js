@@ -30,6 +30,14 @@ pptx.layout = "LAYOUT_WIDE"; // 13.33 x 7.5 pulgadas
 pptx.author = "Marcos Guzman";
 pptx.title = "Etapa 4: Pruebas - CRM PyMEs";
 
+const DIAPOSITIVAS = [];
+const agregarDiapositiva = pptx.addSlide.bind(pptx);
+pptx.addSlide = function (opciones) {
+  const s = agregarDiapositiva(opciones);
+  DIAPOSITIVAS.push(s);
+  return s;
+};
+
 let numero = 0;
 
 // Inserta una imagen dentro de una caja conservando su proporción (centrada)
@@ -154,7 +162,7 @@ function kpi(slide, valor, etiqueta, x, y, w, color, fondo) {
     ["Tecnología: ", "Java 21 + API REST (servidor HTTP del JDK) + HTML/CSS/JS."],
     ["Entorno: ", "máquina virtual dev-lab (Ubuntu 26.04 en Hyper-V), trabajada con VS Code Remote-SSH."]
   ], 0.6, 1.65, 5.6, 5.0, 15);
-  imagen(s, "app", 6.5, 1.6, 6.3, 5.1, true);
+  imagen(s, "app", 6.3, 1.55, 6.45, 5.3, true);
 })();
 
 // ---------- 4. Qué es la etapa de pruebas ----------
@@ -244,7 +252,8 @@ function kpi(slide, valor, etiqueta, x, y, w, color, fondo) {
     "  <counter>LINE</counter>",
     "  <minimum>0.70</minimum>  <!-- mínimo 70 % -->",
     "</plugin>"
-  ], 0.6, 1.6, 6.6, 5.2, "pom.xml", 13);
+  ], 0.6, 1.6, 6.6, 4.3, "pom.xml", 13);
+  s.addText("Las pruebas viven en src/test/java y replican los paquetes de src/main/java: cada clase tiene su clase de prueba.", { x: 0.6, y: 6.05, w: 6.6, h: 0.75, fontFace: FUENTE, fontSize: 13, italic: true, color: C.suave });
   s.addText("Pasos", { x: 7.6, y: 1.6, w: 5, h: 0.45, fontFace: FUENTE, fontSize: 18, bold: true, color: C.navy });
   vinetas(s, [
     ["1. ", "Agregar la dependencia junit-jupiter con scope test (solo se usa al probar)."],
@@ -413,7 +422,8 @@ function kpi(slide, valor, etiqueta, x, y, w, color, fondo) {
     "# 3. Ver la aplicación funcionando",
     "$ java -jar target/crm-pymes-1.0.0.jar",
     "#    -> http://localhost:8080"
-  ], 0.6, 1.6, 7.4, 4.9, "Terminal de VS Code (Remote-SSH: dev-lab)", 14);
+  ], 0.6, 1.6, 7.4, 4.1, "Terminal de VS Code (Remote-SSH: dev-lab)", 14);
+  s.addText("Si algo falla en vivo, las diapositivas 10 a 13 muestran la evidencia de una ejecución real.", { x: 0.6, y: 5.95, w: 7.4, h: 0.6, fontFace: FUENTE, fontSize: 13, italic: true, color: C.ambar });
   vinetas(s, [
     ["Reporte JUnit: ", "target/reports/surefire.html"],
     ["Cobertura: ", "target/site/jacoco/index.html"],
@@ -442,6 +452,29 @@ function kpi(slide, valor, etiqueta, x, y, w, color, fondo) {
   }), { x: 0.9, y: 1.85, w: 11.3, h: 3.6, fontFace: FUENTE, fontSize: 19, color: "E2E8F0", paraSpaceAfter: 14, valign: "top" });
   s.addText("¡Gracias! · ¿Preguntas?", { x: 0.9, y: 5.9, w: 11, h: 0.7, fontFace: FUENTE, fontSize: 26, bold: true, color: "93C5FD" });
 })();
+
+// ---------- Notas del orador (guion para la exposición) ----------
+const NOTAS = [
+  "Buenos días. Mi parte es la etapa 4 del ciclo de vida del software: Pruebas. Voy a mostrar qué es, cómo se configura y la evidencia de que funciona, usando un proyecto real: un CRM para PyMEs.",
+  "En el ciclo DevOps de 8 etapas, Pruebas está justo después de Construir. Recibe el .jar que genera Maven y los requisitos de Planificación; entrega un reporte que autoriza o bloquea el paso a Lanzamiento.",
+  "El proyecto es un CRM web: registra clientes y oportunidades de venta. Lo importante para mí son sus reglas de negocio, porque eso es lo que se prueba: correo válido y único, teléfono colombiano, nombre mínimo y valor no negativo. Todo corre en la máquina virtual dev-lab.",
+  "Probar es verificar que el software hace lo que debe y no tiene errores críticos antes de llegar al usuario. Es más barato encontrar un error aquí que en producción, actúa como red de seguridad y deja evidencia.",
+  "Usé la pirámide de pruebas: muchas pruebas unitarias, rápidas y baratas; algunas de integración que levantan el servidor real; y pocas end-to-end que usan el navegador como una persona. En total 48 pruebas y 87 % de cobertura.",
+  "Todas las herramientas son open source. JUnit 5 para las pruebas en Java, Playwright para el navegador, JaCoCo para la cobertura, Surefire para el reporte y GitHub Actions para automatizar. En Trello planeamos Cypress; usé Playwright porque cumple la misma función y no necesita permisos de administrador.",
+  "Configurarlo es sencillo: en el pom.xml se agrega JUnit con scope test y el plugin de JaCoCo con un mínimo del 70 %. Con mvn test se corren las pruebas y con mvn verify además se valida la cobertura.",
+  "Este es un ejemplo real. Sigue el patrón AAA: preparar, ejecutar y verificar. Aquí verifico que no se pueda registrar dos veces el mismo correo, aunque cambien las mayúsculas.",
+  "Para las pruebas end-to-end, Playwright levanta el CRM real, abre un navegador y llena el formulario. En este caso escribe un correo inválido y comprueba que aparece el mensaje de error y que no se guarda nada. Graba captura y video de cada prueba.",
+  "Primera evidencia: la ejecución de Maven con las 42 pruebas JUnit aprobadas, 0 fallos, y el reporte HTML de Surefire con 100 % de éxito.",
+  "Segunda evidencia: la cobertura. El 87 % de las líneas se ejecuta en las pruebas, y el paquete de reglas de negocio está al 97 %. Si la cobertura bajara del 70 %, el build fallaría automáticamente.",
+  "Tercera evidencia: las 6 pruebas end-to-end aprobadas en el navegador, con su reporte y las pantallas que capturó el robot, por ejemplo el correo duplicado rechazado y la búsqueda en vivo.",
+  "Esta es la prueba de que las pruebas sirven: borré a propósito la validación de correo duplicado. Una prueba falló de inmediato y el build se detuvo. Al restaurar el código, las 42 vuelven a pasar.",
+  "Esto se automatiza con integración continua: en cada cambio, GitHub Actions corre todo. La etapa solo se aprueba si pasa el 100 % de las pruebas, la cobertura es de al menos 70 % y se generan las evidencias.",
+  "Ahora lo muestro en vivo en la máquina virtual: primero toda la etapa de pruebas, luego la demostración del error. Si algo falla por la red o la VM, las diapositivas anteriores tienen la evidencia de una ejecución real.",
+  "Para cerrar: las pruebas son una etapa que decide si el software puede avanzar. Combinando niveles y automatizándolos, la calidad se verifica sola en cada cambio. Gracias, ¿preguntas?"
+];
+DIAPOSITIVAS.forEach(function (s, i) {
+  if (NOTAS[i]) s.addNotes(NOTAS[i]);
+});
 
 pptx.writeFile({ fileName: path.join(__dirname, "Etapa4-Pruebas-CRM-PyMEs.pptx") }).then(function (f) {
   console.log("Presentación generada: " + f);
