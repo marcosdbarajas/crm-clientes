@@ -1,0 +1,39 @@
+<html><head><meta charset="utf-8"><style>
+body{margin:0;font-family:"DejaVu Sans",sans-serif;background:#fff;color:#0f172a}
+#d{width:980px;padding:28px;box-sizing:border-box}
+.fila{display:flex;gap:22px;align-items:stretch}
+.caja{border:2px solid #cbd5e1;border-radius:14px;padding:14px 16px;background:#f8fafc}
+.caja h3{margin:0 0 6px;font-size:19px}.caja p{margin:0;font-size:15px;color:#475569;line-height:1.4}
+.pc{width:230px;border-color:#2563eb;background:#eff6ff}
+.vm{flex:1;border-color:#0f172a;background:#f1f5f9}
+.docker{border:2px dashed #2496ed;border-radius:14px;padding:12px;background:#fff;margin-top:10px}
+.docker>b{color:#2496ed;font-size:14px}
+.cont{display:flex;gap:10px;margin-top:10px}
+.cont .caja{flex:1;background:#fff}
+.crm{border-color:#6366f1}.prom{border-color:#e6522c}.graf{border-color:#f59e0b}
+.vol{display:flex;gap:10px;margin-top:10px}.vol div{flex:1;border:2px solid #94a3b8;border-radius:10px;padding:6px 8px;font-size:13px;background:#f8fafc;text-align:center}
+.flecha{display:flex;align-items:center;font-size:14px;color:#2563eb;font-weight:bold;flex-direction:column;justify-content:center;width:95px;text-align:center}
+.flecha span{font-size:34px;line-height:1}
+.extra{display:flex;gap:12px;margin-top:10px}.extra .caja{flex:1;background:#fff;border-color:#16a34a}
+.tit{font-size:22px;font-weight:bold;margin:0 0 14px}
+</style></head><body><div id="d">
+<p class="tit">Mapa general: dónde corre cada cosa</p>
+<div class="fila">
+  <div class="caja pc"><h3>Tu PC (Windows)</h3><p>Solo navegador, CMD y VS Code.<br>No se instaló nada aquí.</p>
+    <div class="caja" style="margin-top:12px;background:#fff"><h3 style="font-size:15px">Navegador</h3><p>localhost:8080 · CRM<br>localhost:3000 · Grafana<br>localhost:9090 · Prometheus</p></div>
+    <div class="caja" style="margin-top:10px;background:#fff"><h3 style="font-size:15px">CMD / VS Code</h3><p>ssh dev-lab: controla la VM</p></div>
+  </div>
+  <div class="flecha"><span>⇄</span>Túnel SSH<br><small style="font-weight:normal;color:#475569">conexión cifrada; atraviesa el firewall de la VM</small></div>
+  <div class="caja vm"><h3>Máquina virtual dev-lab (Ubuntu 26.04 en Hyper-V)</h3><p>Código en ~/proyectos/nuevas-tecnologias/crm-pymes · Git · Java · Maven · Node</p>
+    <div class="docker"><b>Docker Compose</b>
+      <div class="cont">
+        <div class="caja crm"><h3>crm-pymes :8080</h3><p>La aplicación Java: login, clientes, inventario, panel de monitoreo y /metrics</p></div>
+        <div class="caja prom"><h3>Prometheus :9090</h3><p>Lee /metrics cada 5 s, guarda el historial y dispara alertas</p></div>
+        <div class="caja graf"><h3>Grafana :3000</h3><p>Dibuja el tablero con los datos de Prometheus</p></div>
+      </div>
+      <div class="vol"><div>volumen crm-registros<br>registro de auditoría</div><div>volumen prometheus-datos<br>métricas</div><div>volumen grafana-datos<br>configuración</div></div>
+    </div>
+    <div class="extra"><div class="caja"><h3 style="font-size:15px">Pruebas automáticas</h3><p>JUnit · Postman/Newman · Playwright · JaCoCo (puertos propios 8085 y 8086)</p></div>
+      <div class="caja"><h3 style="font-size:15px">Evidencias</h3><p>Reportes, capturas, logs, informe y presentación</p></div></div>
+  </div>
+</div></div></body></html>

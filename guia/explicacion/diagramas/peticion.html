@@ -1,0 +1,24 @@
+<html><head><meta charset="utf-8"><style>
+body{margin:0;font-family:"DejaVu Sans",sans-serif;background:#fff;color:#0f172a}
+#d{width:940px;padding:26px;box-sizing:border-box}.tit{font-size:22px;font-weight:bold;margin:0 0 6px}
+.sub{margin:0 0 16px;color:#475569;font-size:14px;font-family:"DejaVu Sans Mono"}
+.fila{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.p{border:2px solid #cbd5e1;border-radius:12px;padding:12px;background:#f8fafc;min-height:120px}
+.p h3{margin:0 0 4px;font-size:18px}.p small{color:#6366f1;font-family:"DejaVu Sans Mono";font-size:14px}
+.p p{margin:6px 0 0;font-size:15px;color:#475569;line-height:1.35}
+.f{font-size:26px;color:#94a3b8}
+.mon{margin-top:14px;border:2px solid #f59e0b;border-radius:12px;padding:12px 14px;background:#fffbeb;font-size:15px}
+.res{margin-top:12px;border:2px solid #16a34a;border-radius:12px;padding:12px 14px;background:#f0fdf4;font-size:15px}
+</style></head><body><div id="d">
+<p class="tit">Recorrido de una petición: "vender 8 teclados"</p>
+<p class="sub">POST /api/ventas  ·  productoId=1&amp;cantidad=8  ·  Authorization: Bearer &lt;token&gt;</p>
+<div class="fila">
+ <div class="p"><h3>1. Navegador / curl</h3><small>app.js</small><p>Envía la venta junto con el token de la sesión.</p></div>
+ <div class="p" style="border-color:#6366f1"><h3>2. Servidor web</h3><small>CrmServidor</small><p>Recibe la petición, empieza a medir el tiempo y busca la ruta /api/ventas.</p></div>
+ <div class="p" style="border-color:#6d28d9"><h3>3. Seguridad</h3><small>AuthService</small><p>¿El token existe y no expiró? Si no: 401. Ahora sabe que es "vendedor".</p></div>
+ <div class="p" style="border-color:#16a34a"><h3>4. Regla de negocio</h3><small>InventarioService</small><p>¿8 &gt; 6 en bodega? Sí: lanza StockInsuficiente. El stock no se toca.</p></div>
+ <div class="p" style="border-color:#dc2626"><h3>5. Respuesta</h3><small>Json</small><p>409 · "Stock insuficiente para Teclado inalámbrico: solicitadas 8, disponibles 6"</p></div>
+</div>
+<div class="mon"><b>6. Monitoreo (al final de CADA petición):</b> el Monitor la clasifica → evento <b>VENTA_RECHAZADA</b> (ALERTA), lo guarda en <b>auditoria.jsonl</b>, suma a las métricas de <b>/metrics</b> (que lee Prometheus) y aparece en el panel del administrador en menos de 2 s.</div>
+<div class="res"><b>Las pruebas verifican este mismo recorrido en 4 niveles:</b> InventarioServiceTest (solo el paso 4) · InventarioApiTest y Postman (pasos 2 a 5, por HTTP) · inventario.spec.js de Playwright (todo, desde el navegador).</div>
+</div></body></html>
