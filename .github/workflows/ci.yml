@@ -1,0 +1,45 @@
+# Etapa 5 - Lanzamiento: integración continua. En cada push se compila y se prueba todo.
+name: CI - Pruebas CRM PyMEs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Pruebas unitarias, de integración y cobertura (JUnit + JaCoCo)
+        run: mvn -B -ntp verify
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Pruebas end-to-end (Playwright)
+        working-directory: e2e
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npx playwright test
+
+      - name: Publicar reportes como evidencia
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reportes-de-pruebas
+          path: |
+            target/site/jacoco/
+            target/surefire-reports/
+            e2e/reportes/

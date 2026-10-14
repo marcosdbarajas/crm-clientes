@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CRM PyMEs</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="marca">
+      <span class="logo">CRM</span>
+      <div>
+        <h1>CRM PyMEs</h1>
+        <p>Gestión de clientes y oportunidades de venta</p>
+      </div>
+    </div>
+    <span class="estado" data-testid="estado-servicio">Conectando...</span>
+  </header>
+
+  <main class="contenido">
+    <section class="tarjetas">
+      <article class="kpi">
+        <span class="kpi-titulo">Clientes registrados</span>
+        <strong data-testid="total-clientes">0</strong>
+      </article>
+      <article class="kpi">
+        <span class="kpi-titulo">Total en oportunidades</span>
+        <strong data-testid="total-oportunidades">0</strong>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>Registrar cliente</h2>
+      <form id="form-cliente" data-testid="form-cliente" novalidate>
+        <label>Nombre del contacto
+          <input name="nombre" data-testid="input-nombre" placeholder="Ana Gómez" required>
+        </label>
+        <label>Correo electrónico
+          <input name="email" type="email" data-testid="input-email" placeholder="ana@empresa.co" required>
+        </label>
+        <label>Teléfono
+          <input name="telefono" data-testid="input-telefono" placeholder="3001234567" required>
+        </label>
+        <label>Empresa
+          <input name="empresa" data-testid="input-empresa" placeholder="Panadería La Espiga" required>
+        </label>
+        <label>Valor de la oportunidad (COP)
+          <input name="valorOportunidad" type="number" min="0" step="1000" data-testid="input-valor" placeholder="2500000" required>
+        </label>
+        <button type="submit" data-testid="btn-guardar">Guardar cliente</button>
+      </form>
+      <p class="mensaje" role="status" data-testid="mensaje"></p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-cabecera">
+        <h2>Clientes</h2>
+        <input type="search" id="buscar" data-testid="input-buscar" placeholder="Buscar por nombre o empresa">
+      </div>
+      <table>
+        <thead>
+          <tr><th>Nombre</th><th>Correo</th><th>Teléfono</th><th>Empresa</th><th class="num">Oportunidad</th><th></th></tr>
+        </thead>
+        <tbody id="tabla-clientes" data-testid="tabla-clientes"></tbody>
+      </table>
+      <p class="vacio" data-testid="sin-clientes">Aún no hay clientes registrados.</p>
+    </section>
+  </main>
+
+  <footer class="pie">Proyecto académico - Nuevas Tecnologías - Ciclo de vida del software (etapa de Pruebas)</footer>
+  <script src="app.js"></script>
+</body>
+</html>

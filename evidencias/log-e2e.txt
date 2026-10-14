@@ -1,0 +1,16 @@
+
+Running 6 tests using 1 worker
+
+  ✓  1 tests/clientes.spec.js:31:1 › E2E-01 La página carga y el servicio está activo (321ms)
+  ✓  2 tests/clientes.spec.js:38:1 › E2E-02 Registrar un cliente lo muestra en la tabla y actualiza los totales (403ms)
+  ✓  3 tests/clientes.spec.js:49:1 › E2E-03 Un correo inválido muestra un error y no guarda el cliente (475ms)
+  ✓  4 tests/clientes.spec.js:57:1 › E2E-04 No permite registrar dos veces el mismo correo (675ms)
+  ✓  5 tests/clientes.spec.js:66:1 › E2E-05 La búsqueda filtra por empresa (690ms)
+  ✓  6 tests/clientes.spec.js:77:1 › E2E-06 Eliminar un cliente lo quita de la tabla (593ms)
+
+  6 passed (3.9s)
+
+To open last HTML report run:
+
+  npx playwright show-report reportes/playwright
+

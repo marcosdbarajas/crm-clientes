@@ -1,0 +1,13 @@
+{
+  "name": "crm-pymes-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pruebas end-to-end del CRM PyMEs con Playwright",
+  "scripts": {
+    "test": "playwright test",
+    "reporte": "playwright show-report reportes/playwright"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.55.1"
+  }
+}
