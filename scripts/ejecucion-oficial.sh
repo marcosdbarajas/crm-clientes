@@ -27,6 +27,18 @@ mkdir -p evidencias/logs
   ./scripts/inyectar-defecto.sh inventario
   echo ""
   ./scripts/inyectar-defecto.sh seguridad
+  echo ""
+  echo ">> Monitoreo: ataques simulados contra el CRM en Docker y alertas de Prometheus"
+  if curl -sf localhost:9090/-/ready > /dev/null && curl -sf localhost:8080/api/salud > /dev/null; then
+    ./scripts/simular-ataques.sh http://localhost:8080 > evidencias/logs/simulacion-ataques.txt
+    echo "   Ataques simulados (evidencias/logs/simulacion-ataques.txt). Esperando la evaluación de Prometheus..."
+    sleep 30
+    curl -s localhost:9090/api/v1/alerts > evidencias/logs/prometheus-alertas.json
+    python3 -c "import json; [print('   ALERTA', a['labels']['alertname'], a['state'].upper()) for a in json.load(open('evidencias/logs/prometheus-alertas.json'))['data']['alerts']]"
+  else
+    echo "   Docker no está encendido (docker compose up -d): se omite esta parte"
+    rm -f evidencias/logs/prometheus-alertas.json
+  fi
 } 2>&1 | tee evidencias/logs/ejecucion-oficial.txt
 
 export EJECUCION_DURACION=$(( $(date +%s) - INICIO ))

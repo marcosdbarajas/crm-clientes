@@ -121,16 +121,17 @@ const E2E = "evidencias/e2e/";
    ["Playwright", "Automatiza un navegador real para pruebas end-to-end; graba video y capturas.", "playwright.dev"],
    ["JaCoCo", "Mide la cobertura de código y hace fallar el build si baja del 70 %.", "jacoco.org"],
    ["Maven Surefire", "Ejecuta las pruebas en cada build y genera el reporte HTML de resultados.", "maven.apache.org"],
-   ["GitHub Actions", "Integración continua: corre todas las pruebas automáticamente en cada push.", "github.com/features/actions"]
+   ["GitHub Actions", "Integración continua: corre todas las pruebas automáticamente en cada push.", "github.com/features/actions"],
+   ["Docker + Prometheus + Grafana", "Contenedores del CRM y del monitoreo: métricas, alertas y tablero en tiempo real.", "prometheus.io · grafana.com"]
   ].forEach(function (t, i) {
-    const y = 1.5 + i * 0.84;
-    s.addShape(pptx.ShapeType.roundRect, { x: 0.6, y: y, w: 12.1, h: 0.76, fill: { color: i % 2 ? C.blanco : C.fondo }, line: { color: C.borde }, rectRadius: 0.08 });
-    s.addText(t[0], { x: 0.85, y: y, w: 2.7, h: 0.76, fontFace: FUENTE, fontSize: 16, bold: true, color: C.azul, valign: "middle" });
-    s.addText(t[1], { x: 3.6, y: y, w: 6.5, h: 0.76, fontFace: FUENTE, fontSize: 13, color: C.texto, valign: "middle" });
-    s.addText(t[2], { x: 10.1, y: y, w: 2.45, h: 0.76, fontFace: FUENTE, fontSize: 11, color: C.suave, valign: "middle", align: "right" });
+    const y = 1.5 + i * 0.74;
+    s.addShape(pptx.ShapeType.roundRect, { x: 0.6, y: y, w: 12.1, h: 0.68, fill: { color: i % 2 ? C.blanco : C.fondo }, line: { color: C.borde }, rectRadius: 0.08 });
+    s.addText(t[0], { x: 0.85, y: y, w: 2.9, h: 0.68, fontFace: FUENTE, fontSize: 15, bold: true, color: C.azul, valign: "middle" });
+    s.addText(t[1], { x: 3.8, y: y, w: 6.3, h: 0.68, fontFace: FUENTE, fontSize: 13, color: C.texto, valign: "middle" });
+    s.addText(t[2], { x: 10.1, y: y, w: 2.45, h: 0.68, fontFace: FUENTE, fontSize: 11, color: C.suave, valign: "middle", align: "right" });
   });
   s.addText("Todas son open source o gratuitas. Playwright reemplaza a Cypress (planeado en Trello): misma función, sin permisos de administrador.",
-    { x: 0.6, y: 6.6, w: 12.1, h: 0.3, fontFace: FUENTE, fontSize: 11, italic: true, color: C.ambar });
+    { x: 0.6, y: 6.72, w: 12.1, h: 0.25, fontFace: FUENTE, fontSize: 11, italic: true, color: C.ambar });
   D.nota(s, "JUnit 5 para las pruebas en Java; Postman para definir pruebas de la API y Newman para correrlas desde la terminal; Playwright para el navegador; JaCoCo para la cobertura; Surefire para el reporte y GitHub Actions para automatizar.");
 })();
 
@@ -389,6 +390,86 @@ function fallasDefecto(defecto) {
   D.nota(s, "Lo más valioso: mientras escribía las pruebas de seguridad, Playwright encontró un error real. Por un detalle del CSS, el panel del CRM se veía antes de iniciar sesión. Lo corregí y la prueba quedó como protección. Además, si alguien elimina la verificación de contraseña, " + fallasDefecto("seguridad") + " pruebas lo detectan.");
 })();
 
+// ---------- M1. Monitoreo en tiempo real ----------
+(function () {
+  const s = D.contenido("Monitoreo en tiempo real desde el administrador", "Monitoreo");
+  D.imagen(s, E2E + "12-monitoreo-ataque.png", 0.6, 1.5, 7.4, 5.4, { arriba: true });
+  D.vinetas(s, [
+    ["Desde que se enciende: ", "hora de inicio, tiempo activo, peticiones, latencia, errores, sesiones y memoria."],
+    ["Seguridad en vivo: ", "logins fallidos, fuerza bruta, cuentas bloqueadas, accesos sin permiso, recorrido de rutas."],
+    ["Se actualiza solo ", "cada 2 segundos, sin recargar la página."],
+    ["Solo el administrador ", "lo ve; el vendedor recibe 403."]
+  ], 8.35, 1.6, 4.4, 3.6, 13);
+  D.kpi(s, String(J.porClase.MonitorTest + J.porClase.RegistroEventosTest + J.porClase.MonitoreoApiTest + M.e2e.porArchivo.monitoreo),
+    "pruebas del monitoreo (unitarias, API y navegador): 0 fallos", 8.35, 5.4, 4.4, C.verde, C.verdeClaro, 1.3);
+  D.nota(s, "Además de probar, el administrador puede ver en tiempo real cómo corre la aplicación: desde cuándo está encendida, cuántas peticiones atiende y, sobre todo, los eventos de seguridad. Esta captura la tomó Playwright: mientras el administrador miraba el panel, se simuló un ataque de fuerza bruta y un intento de leer /etc/passwd, y ambos aparecieron solos en el registro.");
+})();
+
+// ---------- M2. Registro de auditoría ----------
+(function () {
+  const s = D.contenido("Registro de auditoría y detección de ataques", "Monitoreo");
+  const tipos = [
+    ["LOGIN_FALLIDO", "ALERTA", "usuario o contraseña incorrectos"],
+    ["FUERZA_BRUTA", "CRÍTICO", "5 intentos fallidos en 5 min desde una IP"],
+    ["CUENTA_BLOQUEADA", "CRÍTICO", "intento sobre una cuenta bloqueada (15 min)"],
+    ["RECORRIDO_DE_RUTAS", "CRÍTICO", "intento de leer archivos con ../ o %2e%2e"],
+    ["ACCESO_NO_AUTENTICADO", "ALERTA", "sin sesión o con token falso (401)"],
+    ["ACCESO_DENEGADO", "ALERTA", "acción no permitida para su rol (403)"],
+    ["VENTA_RECHAZADA", "ALERTA", "venta mayor al stock (409)"],
+    ["APP_INICIADA / APP_DETENIDA", "INFO", "encendido y apagado de la aplicación"]
+  ];
+  tipos.forEach(function (t, i) {
+    const y = 1.55 + i * 0.5;
+    const color = t[1] === "CRÍTICO" ? C.rojo : t[1] === "ALERTA" ? C.ambar : C.azul;
+    s.addShape(pptx.ShapeType.roundRect, { x: 0.6, y: y, w: 7.3, h: 0.44, fill: { color: i % 2 ? C.blanco : C.fondo }, line: { color: C.borde }, rectRadius: 0.05 });
+    s.addText(t[0], { x: 0.75, y: y, w: 2.85, h: 0.44, fontFace: D.CODIGO, fontSize: 10, bold: true, color: C.navy, valign: "middle" });
+    s.addText(t[1], { x: 3.6, y: y, w: 1.0, h: 0.44, fontFace: FUENTE, fontSize: 10, bold: true, color: color, valign: "middle" });
+    s.addText(t[2], { x: 4.6, y: y, w: 3.25, h: 0.44, fontFace: FUENTE, fontSize: 10, color: C.texto, valign: "middle" });
+  });
+  D.codigo(s, [
+    "# logs/auditoria.jsonl (una línea por evento)",
+    "{\"id\":42,\"fecha\":\"2026-10-14T18:08:23Z\",",
+    " \"nivel\":\"CRITICO\",\"tipo\":\"FUERZA_BRUTA\",",
+    " \"usuario\":\"vendedor\",\"ip\":\"10.0.0.7\",",
+    " \"detalle\":\"Posible ataque de fuerza bruta:",
+    "  5 intentos fallidos en 5 minutos\"}"
+  ], 8.2, 1.55, 4.55, 2.55, "Formato JSON Lines", 10);
+  D.vinetas(s, [
+    ["Persistente: ", "el historial sobrevive a reinicios y al borrado del contenedor (volumen de Docker)."],
+    ["Sin ruido: ", "el panel no se registra a sí mismo ni los archivos estáticos."],
+    ["Seguro: ", "se muestra con textContent (no se puede inyectar código por el registro)."]
+  ], 8.2, 4.3, 4.55, 2.6, 12);
+  D.nota(s, "Cada petición queda en un registro de auditoría en formato JSON Lines, el estándar de la industria. El detector clasifica cada evento por gravedad: por ejemplo, 5 logins fallidos desde la misma IP generan una alerta crítica de fuerza bruta. El registro es persistente: se conserva aunque la aplicación se reinicie.");
+})();
+
+// ---------- M3. Prometheus + Grafana en Docker ----------
+(function () {
+  const fs = require("fs");
+  const path = require("path");
+  const conGrafana = fs.existsSync(path.join(__dirname, "..", CAP, "grafana-tablero.png"));
+  const s = D.contenido("Prometheus + Grafana en Docker", "Monitoreo");
+  if (conGrafana) {
+    D.imagen(s, CAP + "grafana-tablero.png", 0.6, 1.5, 8.4, 5.4, { arriba: true });
+  }
+  const x = conGrafana ? 9.2 : 0.6;
+  const w = conGrafana ? 3.55 : 6.0;
+  D.codigo(s, [
+    "$ docker compose up -d --build",
+    "",
+    "crm-pymes      :8080 CRM",
+    "crm-prometheus :9090 métricas",
+    "crm-grafana    :3000 tablero",
+    "",
+    "3 volúmenes persistentes"
+  ], x, 1.5, w, 2.55, "docker-compose.yml", conGrafana ? 10 : 13);
+  D.vinetas(s, [
+    ["Alertas: ", "CRM caído, fuerza bruta, recorrido de rutas, accesos denegados y errores 5xx."],
+    ["Métricas: ", "peticiones por código, latencia p50/p95, seguridad, memoria y negocio."],
+    ["Seguro: ", "el CRM corre sin root dentro del contenedor."]
+  ], x, 4.25, w, 2.7, 12);
+  D.nota(s, "Para el monitoreo profesional, la aplicación expone sus métricas en /metrics. Con Docker Compose se levantan tres contenedores: el CRM, Prometheus, que lee las métricas cada 5 segundos y evalúa reglas de alerta, y Grafana, que las muestra en un tablero en vivo. En la ejecución real, al simular los ataques se dispararon las alertas de fuerza bruta y de recorrido de rutas.");
+})();
+
 // ---------- 19. Integración continua ----------
 (function () {
   const s = D.contenido("Integración continua (CI) y criterios de aceptación", "Automatización");
@@ -457,7 +538,7 @@ function fallasDefecto(defecto) {
     "Las pruebas no son el final del desarrollo: son una etapa que decide si el software puede avanzar.",
     "Lo más importante se probó en todos los niveles: nadie entra con credenciales incorrectas y el inventario nunca queda negativo.",
     "Las pruebas detectaron un error real (el CRM visible antes del login) y cada defecto introducido a propósito.",
-    "Automatizar con Maven, Newman, Playwright y CI hace que la calidad se verifique sola en cada cambio."
+    "Automatizar las pruebas y monitorear en tiempo real (panel, Prometheus y Grafana) permite ver un ataque apenas ocurre."
   ];
   s.addText(puntos.map(function (p, i) {
     return { text: p, options: { bullet: { code: "25A0" }, breakLine: i < puntos.length - 1 } };

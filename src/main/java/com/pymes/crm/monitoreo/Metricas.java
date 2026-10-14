@@ -13,6 +13,13 @@ public class Metricas {
     /** Límites (en segundos) de los grupos del histograma de tiempos de respuesta. */
     static final double[] LIMITES = {0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5};
 
+    /**
+     * Tipos de evento que se publican desde el encendido con valor 0. Prometheus necesita ver el contador
+     * en 0 antes del primer ataque: si la serie nace directamente en 1, increase() no detecta el cambio.
+     */
+    static final String[] TIPOS_VIGILADOS = {"LOGIN_OK", "LOGIN_FALLIDO", "FUERZA_BRUTA", "CUENTA_BLOQUEADA",
+            "RECORRIDO_DE_RUTAS", "ACCESO_NO_AUTENTICADO", "ACCESO_DENEGADO", "VENTA_RECHAZADA", "ERROR_SERVIDOR"};
+
     private final Instant inicio;
     private final LongAdder peticiones = new LongAdder();
     private final LongAdder sumaMs = new LongAdder();
@@ -24,6 +31,9 @@ public class Metricas {
 
     public Metricas(Instant inicio) {
         this.inicio = inicio;
+        for (String tipo : TIPOS_VIGILADOS) {
+            porTipo.put(tipo, new LongAdder());
+        }
         for (int i = 0; i < histograma.length; i++) {
             histograma[i] = new LongAdder();
         }

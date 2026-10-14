@@ -90,6 +90,14 @@ class MonitorTest {
     }
 
     @Test
+    @DisplayName("Los contadores de seguridad existen en 0 desde el encendido (necesario para las alertas)")
+    void contadoresEnCero() {
+        String texto = FormatoPrometheus.generar(monitor.metricas(), Map.of(), Instant.parse("2026-10-14T20:00:00Z"));
+        assertTrue(texto.contains("crm_eventos_total{tipo=\"FUERZA_BRUTA\"} 0"), texto);
+        assertTrue(texto.contains("crm_eventos_total{tipo=\"RECORRIDO_DE_RUTAS\"} 0"));
+    }
+
+    @Test
     @DisplayName("Las métricas exportadas tienen el formato de Prometheus")
     void formatoPrometheus() {
         pedir("GET", "/api/clientes", 200, "admin", "");

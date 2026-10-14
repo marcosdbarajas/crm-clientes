@@ -44,10 +44,26 @@ function defecto(nombre) {
 }
 
 const M = metricas();
+const archivoAlertas = path.join(RAIZ, "evidencias", "logs", "prometheus-alertas.json");
+const alertas = fs.existsSync(archivoAlertas) ? JSON.parse(fs.readFileSync(archivoAlertas, "utf8")).data.alerts : null;
 const J = M.junit;
 const inv = defecto("inventario");
 const seg = defecto("seguridad");
 const ok = function (b) { return b ? "✅" : "❌"; };
+
+// Sección de monitoreo: alertas que disparó Prometheus durante la simulación de ataques
+const seccionMonitoreo = [
+  "## Monitoreo (Docker: CRM + Prometheus + Grafana)",
+  "",
+  alertas === null
+    ? "Docker no estaba encendido durante esta ejecución."
+    : "Tras simular los ataques (`evidencias/logs/simulacion-ataques.txt`), Prometheus disparó estas alertas:",
+  ""
+].concat(alertas === null ? [] : ["| Alerta | Estado | Descripción |", "|---|---|---|"].concat(alertas.map(function (a) {
+  return "| " + a.labels.alertname + " | " + a.state.toUpperCase() + " | " + a.annotations.resumen + " |";
+}))).concat(["", "Pruebas del monitoreo: " + (J.porClase.MonitorTest + J.porClase.RegistroEventosTest) + " unitarias + "
+  + J.porClase.MonitoreoApiTest + " de API + " + M.e2e.porArchivo.monitoreo
+  + " E2E (el panel muestra en vivo un ataque mientras el administrador lo mira)."]).join(String.fromCharCode(10));
 
 const informe = `# Informe de ejecución · Etapa 4: Pruebas
 
@@ -80,6 +96,8 @@ inventario ${J.porClase.InventarioServiceTest} unitarias + ${J.porClase.Inventar
 | Sin control de stock (se podría vender 8 con 6 en bodega) | ${inv.fallas} | ${ok(inv.restaurado)} |
 | Sin verificación de contraseña (cualquiera podría entrar) | ${seg.fallas} | ${ok(seg.restaurado)} |
 
+${seccionMonitoreo}
+
 ## Evidencias de esta ejecución
 
 | Evidencia | Ubicación |
@@ -88,6 +106,8 @@ inventario ${J.porClase.InventarioServiceTest} unitarias + ${J.porClase.Inventar
 | Reporte JUnit (HTML) | \`target/reports/surefire.html\` |
 | Cobertura JaCoCo | \`target/site/jacoco/index.html\` |
 | Reporte Postman / Newman | \`postman/reportes/newman.html\` |
+| Registro de auditoría (Docker) | volumen \`crm-registros\` → \`/datos/logs/auditoria.jsonl\` |
+| Tablero Grafana / alertas | \`evidencias/capturas/grafana-tablero.png\` · \`prometheus-alertas.png\` |
 | Reporte Playwright y videos | \`e2e/reportes/playwright/index.html\` · \`e2e/reportes/artefactos/\` |
 | Pantallas de las pruebas E2E | \`evidencias/e2e/\` |
 | Capturas para la presentación | \`evidencias/capturas/\` |

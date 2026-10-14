@@ -120,5 +120,32 @@ function resumenMaven(archivo, maxFallas) {
       .concat(resumenMaven("evidencias/logs/defecto-" + d[0] + "-corregida.txt", 0)), "terminal-defecto-" + d[0] + ".png");
   }
 
+  // 6. Monitoreo con Docker (solo si Prometheus y Grafana están encendidos: docker compose up -d)
+  const disponible = async function (url) {
+    try { return (await fetch(url)).ok; } catch (e) { return false; }
+  };
+  if (await disponible("http://localhost:3000/api/health")) {
+    const grafana = await navegador.newPage({ viewport: { width: 1600, height: 1000 }, deviceScaleFactor: 1.25 });
+    await grafana.goto("http://localhost:3000/login");
+    await grafana.fill("input[name=user]", "admin");
+    await grafana.fill("input[name=password]", "marcos123");
+    await grafana.click("button[type=submit]");
+    await grafana.waitForURL(function (u) { return !u.pathname.startsWith("/login"); });
+    await grafana.goto("http://localhost:3000/d/crm-pymes?orgId=1&from=now-15m&to=now&kiosk");
+    await grafana.waitForTimeout(6000); // Grafana termina de dibujar los paneles
+    await grafana.screenshot({ path: path.join(SALIDA, "grafana-tablero.png") });
+    await grafana.close();
+    console.log("captura: grafana-tablero.png");
+  } else {
+    console.log("Grafana no está encendido: se omite su captura");
+  }
+  if (await disponible("http://localhost:9090/-/ready")) {
+    await pagina.setViewportSize({ width: 1400, height: 900 });
+    await pagina.goto("http://localhost:9090/alerts");
+    await pagina.waitForTimeout(2500);
+    await pagina.screenshot({ path: path.join(SALIDA, "prometheus-alertas.png") });
+    console.log("captura: prometheus-alertas.png");
+  }
+
   await navegador.close();
 })();
