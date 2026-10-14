@@ -26,6 +26,7 @@ module.exports = defineConfig({
   webServer: {
     command: "java -jar ../target/crm-pymes-1.0.0.jar " + PUERTO,
     url: "http://localhost:" + PUERTO + "/api/salud",
+    env: { CRM_MODO_PRUEBAS: "1" }, // habilita el reinicio de datos entre pruebas
     reuseExistingServer: false,
     timeout: 30000
   }

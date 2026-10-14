@@ -1,14 +1,23 @@
 package com.pymes.crm.web;
 
 import com.pymes.crm.modelo.Cliente;
+import com.pymes.crm.modelo.Producto;
+import com.pymes.crm.modelo.Venta;
+import com.pymes.crm.seguridad.Sesion;
 
+import java.math.BigDecimal;
 import java.util.List;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /** Conversión mínima a JSON, sin librerías externas. */
 final class Json {
 
     private Json() {
+    }
+
+    static String salud() {
+        return "{\"estado\":\"ok\"}";
     }
 
     static String cliente(Cliente c) {
@@ -20,8 +29,37 @@ final class Json {
                 + ",\"valorOportunidad\":" + c.valorOportunidad().toPlainString() + "}";
     }
 
-    static String clientes(List<Cliente> clientes) {
-        return clientes.stream().map(Json::cliente).collect(Collectors.joining(",", "[", "]"));
+    static String producto(Producto p) {
+        return "{\"id\":" + p.id()
+                + ",\"nombre\":" + texto(p.nombre())
+                + ",\"precio\":" + p.precio().toPlainString()
+                + ",\"stock\":" + p.stock() + "}";
+    }
+
+    static String venta(Venta v) {
+        return "{\"id\":" + v.id()
+                + ",\"productoId\":" + v.productoId()
+                + ",\"producto\":" + texto(v.producto())
+                + ",\"cantidad\":" + v.cantidad()
+                + ",\"total\":" + v.total().toPlainString()
+                + ",\"vendedor\":" + texto(v.vendedor()) + "}";
+    }
+
+    static String sesion(Sesion s, boolean incluirToken) {
+        return "{" + (incluirToken ? "\"token\":" + texto(s.token()) + "," : "")
+                + "\"usuario\":" + texto(s.usuario())
+                + ",\"rol\":" + texto(s.rol().name()) + "}";
+    }
+
+    static String resumen(int clientes, BigDecimal oportunidades, int ventas, BigDecimal totalVentas) {
+        return "{\"clientes\":" + clientes
+                + ",\"totalOportunidades\":" + oportunidades.toPlainString()
+                + ",\"ventas\":" + ventas
+                + ",\"totalVentas\":" + totalVentas.toPlainString() + "}";
+    }
+
+    static <T> String lista(List<T> elementos, Function<T, String> conversor) {
+        return elementos.stream().map(conversor).collect(Collectors.joining(",", "[", "]"));
     }
 
     static String error(String mensaje) {

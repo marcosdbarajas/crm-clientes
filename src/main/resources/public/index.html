@@ -12,13 +12,35 @@
       <span class="logo">CRM</span>
       <div>
         <h1>CRM PyMEs</h1>
-        <p>Gestión de clientes y oportunidades de venta</p>
+        <p>Gestión de clientes, inventario y ventas</p>
       </div>
     </div>
-    <span class="estado" data-testid="estado-servicio">Conectando...</span>
+    <div class="barra-derecha">
+      <span class="estado" data-testid="estado-servicio">Conectando...</span>
+      <span class="usuario" data-testid="usuario-actual" hidden></span>
+      <button type="button" class="secundario" data-testid="btn-salir" hidden>Cerrar sesión</button>
+    </div>
   </header>
 
-  <main class="contenido">
+  <!-- Pantalla de inicio de sesión (autenticación) -->
+  <main class="login" id="pantalla-login" data-testid="pantalla-login">
+    <section class="panel login-panel">
+      <h2>Iniciar sesión</h2>
+      <p class="ayuda">Ingresa con tu usuario del CRM.</p>
+      <form id="form-login" data-testid="form-login" novalidate>
+        <label>Usuario
+          <input name="usuario" autocomplete="username" data-testid="input-usuario" required>
+        </label>
+        <label>Contraseña
+          <input name="contrasena" type="password" autocomplete="current-password" data-testid="input-contrasena" required>
+        </label>
+        <button type="submit" data-testid="btn-entrar">Entrar</button>
+      </form>
+      <p class="mensaje" role="alert" data-testid="mensaje-login"></p>
+    </section>
+  </main>
+
+  <main class="contenido" id="pantalla-app" data-testid="pantalla-app" hidden>
     <section class="tarjetas">
       <article class="kpi">
         <span class="kpi-titulo">Clientes registrados</span>
@@ -27,6 +49,10 @@
       <article class="kpi">
         <span class="kpi-titulo">Total en oportunidades</span>
         <strong data-testid="total-oportunidades">0</strong>
+      </article>
+      <article class="kpi">
+        <span class="kpi-titulo">Ventas realizadas</span>
+        <strong data-testid="total-ventas">0</strong>
       </article>
     </section>
 
@@ -65,6 +91,26 @@
         <tbody id="tabla-clientes" data-testid="tabla-clientes"></tbody>
       </table>
       <p class="vacio" data-testid="sin-clientes">Aún no hay clientes registrados.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Inventario y ventas</h2>
+      <form id="form-venta" class="form-venta" data-testid="form-venta" novalidate>
+        <label>Producto
+          <select name="productoId" data-testid="select-producto"></select>
+        </label>
+        <label>Cantidad
+          <input name="cantidad" type="number" step="1" data-testid="input-cantidad" placeholder="1" required>
+        </label>
+        <button type="submit" data-testid="btn-vender">Registrar venta</button>
+      </form>
+      <p class="mensaje" role="status" data-testid="mensaje-venta"></p>
+      <table>
+        <thead>
+          <tr><th>Producto</th><th class="num">Precio</th><th class="num">En bodega</th></tr>
+        </thead>
+        <tbody id="tabla-productos" data-testid="tabla-productos"></tbody>
+      </table>
     </section>
   </main>
 

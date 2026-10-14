@@ -1,7 +1,12 @@
 package com.pymes.crm.web;
 
+import com.pymes.crm.Aplicacion;
 import com.pymes.crm.modelo.Cliente;
-import com.pymes.crm.servicio.ClienteService;
+import com.pymes.crm.seguridad.AutenticacionException;
+import com.pymes.crm.seguridad.AutorizacionException;
+import com.pymes.crm.seguridad.Rol;
+import com.pymes.crm.seguridad.Sesion;
+import com.pymes.crm.servicio.StockInsuficienteException;
 import com.pymes.crm.servicio.ValidacionException;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
@@ -17,33 +22,51 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Servidor HTTP del CRM (usa el servidor incluido en el JDK, sin frameworks).
+ * Servidor HTTP del CRM (servidor incluido en el JDK, sin frameworks).
  *
  * <pre>
- * GET    /api/salud            estado del servicio
- * GET    /api/resumen          cantidad de clientes y total de oportunidades
- * GET    /api/clientes?q=texto lista o búsqueda de clientes
- * POST   /api/clientes         registra un cliente (formulario)
- * DELETE /api/clientes/{id}    elimina un cliente
- * GET    /                     interfaz web
+ * Públicas:   GET /api/salud · POST /api/login · GET / (interfaz web)
+ * Con token:  POST /api/logout · GET /api/sesion · GET /api/resumen
+ *             GET|POST /api/clientes · DELETE /api/clientes/{id} (solo ADMIN)
+ *             GET /api/productos · GET|POST /api/ventas
+ * Pruebas:    POST /api/pruebas/reiniciar (solo si se inicia en modo pruebas)
  * </pre>
  */
 public class CrmServidor {
 
-    private final ClienteService servicio;
+    @FunctionalInterface
+    private interface Manejador {
+        void atender(HttpExchange ex) throws IOException;
+    }
+
+    private final Aplicacion app;
+    private final boolean modoPruebas;
     private HttpServer servidor;
 
-    public CrmServidor(ClienteService servicio) {
-        this.servicio = servicio;
+    public CrmServidor(Aplicacion app, boolean modoPruebas) {
+        this.app = app;
+        this.modoPruebas = modoPruebas;
     }
 
     /** Inicia el servidor; con puerto 0 el sistema elige uno libre. Devuelve el puerto real. */
     public int iniciar(int puerto) throws IOException {
         servidor = HttpServer.create(new InetSocketAddress("0.0.0.0", puerto), 0);
-        servidor.createContext("/api/salud", ex -> responder(ex, 200, "{\"estado\":\"ok\"}"));
-        servidor.createContext("/api/resumen", this::resumen);
-        servidor.createContext("/api/clientes", this::clientes);
-        servidor.createContext("/", this::archivoEstatico);
+        ruta("/api/salud", ex -> responder(ex, 200, Json.salud()));
+        ruta("/api/login", this::login);
+        ruta("/api/logout", ex -> {
+            app.auth().cerrarSesion(token(ex));
+            responder(ex, 204, null);
+        });
+        ruta("/api/sesion", ex -> responder(ex, 200, Json.sesion(sesion(ex), false)));
+        ruta("/api/resumen", this::resumen);
+        ruta("/api/clientes", this::clientes);
+        ruta("/api/productos", ex -> {
+            sesion(ex);
+            responder(ex, 200, Json.lista(app.inventario().listarProductos(), Json::producto));
+        });
+        ruta("/api/ventas", this::ventas);
+        ruta("/api/pruebas/reiniciar", this::reiniciar);
+        ruta("/", this::archivoEstatico);
         servidor.start();
         return servidor.getAddress().getPort();
     }
@@ -54,37 +77,80 @@ public class CrmServidor {
         }
     }
 
-    private void clientes(HttpExchange ex) throws IOException {
-        try {
-            String ruta = ex.getRequestURI().getPath();
-            switch (ex.getRequestMethod()) {
-                case "GET" -> {
-                    String q = parametros(ex.getRequestURI().getRawQuery()).get("q");
-                    responder(ex, 200, Json.clientes(servicio.buscar(q)));
-                }
-                case "POST" -> {
-                    Map<String, String> f = parametros(leerCuerpo(ex));
-                    Cliente nuevo = servicio.registrar(new Cliente(0, f.get("nombre"), f.get("email"),
-                            f.get("telefono"), f.get("empresa"), decimal(f.get("valorOportunidad"))));
-                    responder(ex, 201, Json.cliente(nuevo));
-                }
-                case "DELETE" -> {
-                    servicio.eliminar(Long.parseLong(ruta.substring(ruta.lastIndexOf('/') + 1)));
-                    responder(ex, 204, null);
-                }
-                default -> responder(ex, 405, Json.error("Método no permitido"));
+    /** Registra una ruta y traduce cada error del negocio a su código HTTP. */
+    private void ruta(String ruta, Manejador manejador) {
+        servidor.createContext(ruta, ex -> {
+            try {
+                manejador.atender(ex);
+            } catch (AutenticacionException e) {
+                ex.getResponseHeaders().set("WWW-Authenticate", "Bearer");
+                responder(ex, 401, Json.error(e.getMessage()));
+            } catch (AutorizacionException e) {
+                responder(ex, 403, Json.error(e.getMessage()));
+            } catch (StockInsuficienteException e) {
+                responder(ex, 409, Json.error(e.getMessage()));
+            } catch (ValidacionException e) {
+                responder(ex, e.getMessage().startsWith("No existe") ? 404 : 400, Json.error(e.getMessage()));
+            } catch (NumberFormatException e) {
+                responder(ex, 400, Json.error("Dato numérico inválido"));
             }
-        } catch (NumberFormatException e) {
-            responder(ex, 400, Json.error("Dato numérico inválido"));
-        } catch (ValidacionException e) {
-            int codigo = e.getMessage().startsWith("No existe") ? 404 : 400;
-            responder(ex, codigo, Json.error(e.getMessage()));
-        }
+        });
+    }
+
+    private void login(HttpExchange ex) throws IOException {
+        exigirMetodo(ex, "POST");
+        Map<String, String> f = parametros(leerCuerpo(ex));
+        Sesion s = app.auth().iniciarSesion(f.get("usuario"), f.get("contrasena"));
+        responder(ex, 200, Json.sesion(s, true));
     }
 
     private void resumen(HttpExchange ex) throws IOException {
-        responder(ex, 200, "{\"clientes\":" + servicio.listar().size()
-                + ",\"totalOportunidades\":" + servicio.totalOportunidades().toPlainString() + "}");
+        sesion(ex);
+        var ventas = app.inventario().listarVentas();
+        BigDecimal totalVentas = ventas.stream().map(v -> v.total()).reduce(BigDecimal.ZERO, BigDecimal::add);
+        responder(ex, 200, Json.resumen(app.clientes().listar().size(), app.clientes().totalOportunidades(),
+                ventas.size(), totalVentas));
+    }
+
+    private void clientes(HttpExchange ex) throws IOException {
+        Sesion s = sesion(ex);
+        String ruta = ex.getRequestURI().getPath();
+        switch (ex.getRequestMethod()) {
+            case "GET" -> responder(ex, 200, Json.lista(
+                    app.clientes().buscar(parametros(ex.getRequestURI().getRawQuery()).get("q")), Json::cliente));
+            case "POST" -> {
+                Map<String, String> f = parametros(leerCuerpo(ex));
+                Cliente nuevo = app.clientes().registrar(new Cliente(0, f.get("nombre"), f.get("email"),
+                        f.get("telefono"), f.get("empresa"), decimal(f.get("valorOportunidad"))));
+                responder(ex, 201, Json.cliente(nuevo));
+            }
+            case "DELETE" -> {
+                app.auth().exigirRol(s, Rol.ADMIN);
+                app.clientes().eliminar(Long.parseLong(ruta.substring(ruta.lastIndexOf('/') + 1)));
+                responder(ex, 204, null);
+            }
+            default -> responder(ex, 405, Json.error("Método no permitido"));
+        }
+    }
+
+    private void ventas(HttpExchange ex) throws IOException {
+        Sesion s = sesion(ex);
+        if ("POST".equals(ex.getRequestMethod())) {
+            Map<String, String> f = parametros(leerCuerpo(ex));
+            responder(ex, 201, Json.venta(app.inventario().vender(
+                    Long.parseLong(valor(f, "productoId")), Integer.parseInt(valor(f, "cantidad")), s.usuario())));
+        } else {
+            responder(ex, 200, Json.lista(app.inventario().listarVentas(), Json::venta));
+        }
+    }
+
+    private void reiniciar(HttpExchange ex) throws IOException {
+        if (!modoPruebas) {
+            responder(ex, 404, Json.error("No encontrado"));
+            return;
+        }
+        app.reiniciar();
+        responder(ex, 204, null);
     }
 
     private void archivoEstatico(HttpExchange ex) throws IOException {
@@ -108,6 +174,30 @@ public class CrmServidor {
                 out.write(contenido);
             }
         }
+    }
+
+    /** Lee el token del encabezado "Authorization: Bearer ..." y valida la sesión (401 si falla). */
+    private Sesion sesion(HttpExchange ex) {
+        return app.auth().validar(token(ex));
+    }
+
+    private static String token(HttpExchange ex) {
+        String encabezado = ex.getRequestHeaders().getFirst("Authorization");
+        return encabezado != null && encabezado.startsWith("Bearer ") ? encabezado.substring(7).trim() : null;
+    }
+
+    private static void exigirMetodo(HttpExchange ex, String metodo) {
+        if (!metodo.equals(ex.getRequestMethod())) {
+            throw new ValidacionException("Use el método " + metodo);
+        }
+    }
+
+    private static String valor(Map<String, String> f, String campo) {
+        String v = f.get(campo);
+        if (v == null || v.isBlank()) {
+            throw new ValidacionException("El campo " + campo + " es obligatorio");
+        }
+        return v.trim();
     }
 
     private static void responder(HttpExchange ex, int codigo, String json) throws IOException {
