@@ -1,7 +1,7 @@
 // Pruebas E2E: un "robot" usa el CRM igual que lo haría una persona en el navegador.
 const { test, expect } = require("@playwright/test");
 
-const EVIDENCIAS = "evidencias/";
+const EVIDENCIAS = "../evidencias/e2e/";
 
 async function limpiarClientes(request) {
   const clientes = await (await request.get("/api/clientes")).json();

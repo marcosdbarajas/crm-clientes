@@ -30,12 +30,12 @@
 [INFO] -------------------------------------------------------
 [INFO] Running com.pymes.crm.servicio.ClienteServiceTest
 [INFO] Running com.pymes.crm.servicio.ClienteServiceTest$Eliminar
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.050 s -- in com.pymes.crm.servicio.ClienteServiceTest$Eliminar
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.062 s -- in com.pymes.crm.servicio.ClienteServiceTest$Eliminar
 [INFO] Running com.pymes.crm.servicio.ClienteServiceTest$Buscar
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in com.pymes.crm.servicio.ClienteServiceTest$Buscar
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in com.pymes.crm.servicio.ClienteServiceTest$Buscar
 [INFO] Running com.pymes.crm.servicio.ClienteServiceTest$Registrar
-[ERROR] Tests run: 3, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.019 s <<< FAILURE! -- in com.pymes.crm.servicio.ClienteServiceTest$Registrar
-[ERROR] com.pymes.crm.servicio.ClienteServiceTest$Registrar.rechazaCorreoDuplicado -- Time elapsed: 0.006 s <<< FAILURE!
+[ERROR] Tests run: 3, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.025 s <<< FAILURE! -- in com.pymes.crm.servicio.ClienteServiceTest$Registrar
+[ERROR] com.pymes.crm.servicio.ClienteServiceTest$Registrar.rechazaCorreoDuplicado -- Time elapsed: 0.009 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Expected com.pymes.crm.servicio.ValidacionException to be thrown, but nothing was thrown.
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
 	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
@@ -47,17 +47,17 @@ org.opentest4j.AssertionFailedError: Expected com.pymes.crm.servicio.ValidacionE
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 
-[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.098 s -- in com.pymes.crm.servicio.ClienteServiceTest
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.133 s -- in com.pymes.crm.servicio.ClienteServiceTest
 [INFO] Running com.pymes.crm.servicio.ValidadorClienteTest
 [INFO] Running com.pymes.crm.servicio.ValidadorClienteTest$Reglas
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in com.pymes.crm.servicio.ValidadorClienteTest$Reglas
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in com.pymes.crm.servicio.ValidadorClienteTest$Reglas
 [INFO] Running com.pymes.crm.servicio.ValidadorClienteTest$Telefono
-[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.057 s -- in com.pymes.crm.servicio.ValidadorClienteTest$Telefono
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.075 s -- in com.pymes.crm.servicio.ValidadorClienteTest$Telefono
 [INFO] Running com.pymes.crm.servicio.ValidadorClienteTest$Email
-[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s -- in com.pymes.crm.servicio.ValidadorClienteTest$Email
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.104 s -- in com.pymes.crm.servicio.ValidadorClienteTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.030 s -- in com.pymes.crm.servicio.ValidadorClienteTest$Email
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.143 s -- in com.pymes.crm.servicio.ValidadorClienteTest
 [INFO] Running com.pymes.crm.web.CrmServidorTest
-[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.305 s -- in com.pymes.crm.web.CrmServidorTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.397 s -- in com.pymes.crm.web.CrmServidorTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -69,8 +69,8 @@ org.opentest4j.AssertionFailedError: Expected com.pymes.crm.servicio.ValidacionE
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD FAILURE
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  2.747 s
-[INFO] Finished at: 2026-10-14T13:44:54Z
+[INFO] Total time:  3.317 s
+[INFO] Finished at: 2026-10-14T14:05:23Z
 [INFO] ------------------------------------------------------------------------
 [ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.3:test (default-test) on project crm-pymes: There are test failures.
 [ERROR] 

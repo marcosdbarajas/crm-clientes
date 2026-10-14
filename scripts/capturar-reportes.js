@@ -60,23 +60,27 @@ function leer(archivo) {
   await capturar("file://" + RAIZ + "/e2e/reportes/playwright/index.html", "playwright-reporte.png", { x: 140, y: 0, width: 1000, height: 470 });
 
   // 2. Terminal: ejecución exitosa de JUnit
-  const junit = leer("evidencias/log-junit.txt").filter(function (l) {
+  const junit = leer("evidencias/logs/log-junit.txt").filter(function (l) {
     return /Tests run|BUILD|jacoco|surefire/.test(l) && !/argLine/.test(l);
   });
   await capturarHtml(terminal("mvn verify", ["$ mvn verify"].concat(junit)), "terminal-junit.png");
 
   // 3. Terminal: pruebas E2E
-  const e2e = leer("evidencias/log-e2e.txt").filter(function (l) { return l.trim() && !/show-report|To open/.test(l); });
+  const e2e = leer("evidencias/logs/log-e2e.txt").filter(function (l) { return l.trim() && !/show-report|To open/.test(l); });
   await capturarHtml(terminal("npx playwright test", ["$ npx playwright test"].concat(e2e)), "terminal-e2e.png");
 
-  // 4. Terminal: defecto detectado
-  const falla = leer("evidencias/log-falla-detectada.txt").filter(function (l) {
-    return /<<< FAIL|AssertionFailed|Tests run: 42|BUILD/.test(l);
-  });
+  // 4. Terminal: defecto detectado y luego corregido (ambas ejecuciones son reales)
+  function resumen(archivo) {
+    return leer(archivo).filter(function (l) {
+      return /<<< FAIL|AssertionFailed|Tests run: 42|BUILD/.test(l) && !/Time elapsed: [0-9.]+ s -- in/.test(l);
+    });
+  }
   await capturarHtml(terminal("./scripts/demo-falla.sh", ["$ ./scripts/demo-falla.sh",
-    ">> 1. Defecto introducido: se quita la validación de correo duplicado",
-    ">> 2. Ejecutando las pruebas..."].concat(falla)
-    .concat([">> 3. Se corrige el código y se vuelve a ejecutar: 42/42 BUILD SUCCESS"])), "terminal-falla.png");
+    ">> 1. Se introduce el defecto: se elimina la validación de correo duplicado",
+    ">> 2. Se ejecutan las pruebas con el defecto (deben FALLAR)"]
+    .concat(resumen("evidencias/logs/log-falla-detectada.txt"))
+    .concat(["", ">> 3. Se corrige el código y se vuelven a ejecutar las pruebas (deben PASAR)"])
+    .concat(resumen("evidencias/logs/log-falla-corregida.txt"))), "terminal-falla.png");
 
   await navegador.close();
 })();

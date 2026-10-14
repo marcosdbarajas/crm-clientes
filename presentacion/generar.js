@@ -11,10 +11,10 @@ const IMG = {
   jacoco: ["evidencias/capturas/jacoco-cobertura.png", 1673, 207],
   surefire: ["evidencias/capturas/junit-surefire.png", 1755, 111],
   playwright: ["evidencias/capturas/playwright-reporte.png", 1500, 705],
-  app: ["e2e/evidencias/02-cliente-registrado.png", 1280, 800],
-  correoInvalido: ["e2e/evidencias/03-correo-invalido.png", 1280, 800],
-  duplicado: ["e2e/evidencias/04-correo-duplicado.png", 1280, 800],
-  busqueda: ["e2e/evidencias/05-busqueda.png", 1280, 800]
+  app: ["evidencias/e2e/02-cliente-registrado.png", 1280, 800],
+  correoInvalido: ["evidencias/e2e/03-correo-invalido.png", 1280, 800],
+  duplicado: ["evidencias/e2e/04-correo-duplicado.png", 1280, 800],
+  busqueda: ["evidencias/e2e/05-busqueda.png", 1280, 800]
 };
 
 const C = {
