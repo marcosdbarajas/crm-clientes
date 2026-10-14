@@ -133,5 +133,7 @@ Reglas de alerta: CRM caído, fuerza bruta, recorrido de rutas, muchos accesos d
 ## Documentación y presentación
 
 - [Plan de pruebas](docs/plan-de-pruebas.md) · [Ciclo de vida aplicado](docs/ciclo-de-vida.md)
+- `guia/Guia-Paso-a-Paso-CRM-PyMEs.docx` (y `.pdf`): guía de demostración desde la consola, paso a paso
+  (33 comandos validados en orden). Se regenera con `node guia/generar-guia.js`.
 - `presentacion/Etapa4-Pruebas-CRM-PyMEs.pptx` (y `.pdf`): se genera al final de la ejecución oficial,
   con los números leídos de los reportes de esa ejecución.

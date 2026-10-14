@@ -7,8 +7,10 @@ import { fileURLToPath } from "url";
 
 const require = createRequire(import.meta.url);
 const dir = path.dirname(fileURLToPath(import.meta.url));
+const PDF = process.argv[2] ? path.resolve(process.argv[2]) : path.join(dir, "Etapa4-Pruebas-CRM-PyMEs.pdf");
+const SALIDA = process.argv[3] ? path.resolve(process.argv[3]) : path.join(dir, "vista-previa");
 const { chromium } = require(path.resolve(dir, "../e2e/node_modules/playwright-core"));
-const salida = path.join(dir, "vista-previa");
+const salida = SALIDA;
 fs.rmSync(salida, { recursive: true, force: true });
 fs.mkdirSync(salida, { recursive: true });
 
@@ -16,7 +18,7 @@ const pagina = path.join(salida, "render.html");
 fs.writeFileSync(pagina, "<html><body style='margin:0'><canvas id=c></canvas><script type=module>" +
   "import * as pdfjs from 'file://" + dir + "/node_modules/pdfjs-dist/build/pdf.mjs';" +
   "pdfjs.GlobalWorkerOptions.workerSrc='file://" + dir + "/node_modules/pdfjs-dist/build/pdf.worker.mjs';" +
-  "window.render=async function(n){const doc=await pdfjs.getDocument('file://" + dir + "/Etapa4-Pruebas-CRM-PyMEs.pdf').promise;" +
+  "window.render=async function(n){const doc=await pdfjs.getDocument('file://" + PDF + "').promise;" +
   "const p=await doc.getPage(n);const v=p.getViewport({scale:1.2});const c=document.getElementById('c');c.width=v.width;c.height=v.height;" +
   "await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;return doc.numPages;};window.listo=true;</script></body></html>");
 

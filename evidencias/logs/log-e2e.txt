@@ -1,25 +1,25 @@
 
 Running 17 tests using 1 worker
 
-  ✓   1 tests/clientes.spec.js:13:1 › E2E-01 Después de iniciar sesión se ve el CRM con el servicio activo (568ms)
-  ✓   2 tests/clientes.spec.js:21:1 › E2E-02 Registrar un cliente lo muestra en la tabla y actualiza los totales (625ms)
-  ✓   3 tests/clientes.spec.js:31:1 › E2E-03 Un correo inválido muestra un error y no guarda el cliente (675ms)
-  ✓   4 tests/clientes.spec.js:39:1 › E2E-04 No permite registrar dos veces el mismo correo (945ms)
-  ✓   5 tests/clientes.spec.js:48:1 › E2E-05 La búsqueda filtra por empresa (891ms)
-  ✓   6 tests/clientes.spec.js:59:1 › E2E-06 El administrador elimina un cliente y desaparece de la tabla (825ms)
-  ✓   7 tests/inventario.spec.js:17:1 › INV-01 Vender 8 teclados cuando solo hay 6 en bodega NO se realiza (602ms)
-  ✓   8 tests/inventario.spec.js:27:1 › INV-02 Una venta válida descuenta el stock y suma el total vendido (547ms)
-  ✓   9 tests/inventario.spec.js:35:1 › INV-03 Una cantidad negativa es rechazada y el stock no cambia (552ms)
-  ✓  10 tests/monitoreo.spec.js:23:1 › MON-01 El administrador ve el panel con el estado de la app desde que se encendió (1.9s)
-  ✓  11 tests/monitoreo.spec.js:35:1 › MON-02 Un ataque de fuerza bruta aparece en vivo en el panel del administrador (3.0s)
-  ✓  12 tests/monitoreo.spec.js:59:1 › MON-03 El vendedor no ve el monitoreo (353ms)
-  ✓  13 tests/seguridad.spec.js:10:1 › SEG-01 Con contraseña incorrecta NO deja entrar y muestra el error (409ms)
-  ✓  14 tests/seguridad.spec.js:18:1 › SEG-02 Con un usuario que no existe tampoco deja entrar (mismo mensaje) (330ms)
-  ✓  15 tests/seguridad.spec.js:24:1 › SEG-03 Con usuario y contraseña correctos entra y muestra su rol (436ms)
-  ✓  16 tests/seguridad.spec.js:31:1 › SEG-04 Al cerrar sesión vuelve al login y no se puede volver a entrar sin credenciales (533ms)
+  ✓   1 tests/clientes.spec.js:13:1 › E2E-01 Después de iniciar sesión se ve el CRM con el servicio activo (556ms)
+  ✓   2 tests/clientes.spec.js:21:1 › E2E-02 Registrar un cliente lo muestra en la tabla y actualiza los totales (632ms)
+  ✓   3 tests/clientes.spec.js:31:1 › E2E-03 Un correo inválido muestra un error y no guarda el cliente (523ms)
+  ✓   4 tests/clientes.spec.js:39:1 › E2E-04 No permite registrar dos veces el mismo correo (915ms)
+  ✓   5 tests/clientes.spec.js:48:1 › E2E-05 La búsqueda filtra por empresa (1.0s)
+  ✓   6 tests/clientes.spec.js:59:1 › E2E-06 El administrador elimina un cliente y desaparece de la tabla (857ms)
+  ✓   7 tests/inventario.spec.js:17:1 › INV-01 Vender 8 teclados cuando solo hay 6 en bodega NO se realiza (571ms)
+  ✓   8 tests/inventario.spec.js:27:1 › INV-02 Una venta válida descuenta el stock y suma el total vendido (561ms)
+  ✓   9 tests/inventario.spec.js:35:1 › INV-03 Una cantidad negativa es rechazada y el stock no cambia (553ms)
+  ✓  10 tests/monitoreo.spec.js:23:1 › MON-01 El administrador ve el panel con el estado de la app desde que se encendió (1.8s)
+  ✓  11 tests/monitoreo.spec.js:35:1 › MON-02 Un ataque de fuerza bruta aparece en vivo en el panel del administrador (3.2s)
+  ✓  12 tests/monitoreo.spec.js:59:1 › MON-03 El vendedor no ve el monitoreo (365ms)
+  ✓  13 tests/seguridad.spec.js:10:1 › SEG-01 Con contraseña incorrecta NO deja entrar y muestra el error (411ms)
+  ✓  14 tests/seguridad.spec.js:18:1 › SEG-02 Con un usuario que no existe tampoco deja entrar (mismo mensaje) (365ms)
+  ✓  15 tests/seguridad.spec.js:24:1 › SEG-03 Con usuario y contraseña correctos entra y muestra su rol (366ms)
+  ✓  16 tests/seguridad.spec.js:31:1 › SEG-04 Al cerrar sesión vuelve al login y no se puede volver a entrar sin credenciales (528ms)
   ✓  17 tests/seguridad.spec.js:41:1 › SEG-05 El vendedor no tiene permiso para eliminar clientes (1.0s)
 
-  17 passed (15.4s)
+  17 passed (15.6s)
 
 To open last HTML report run:
 
