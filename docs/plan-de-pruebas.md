@@ -2,70 +2,84 @@
 
 ## 1. Objetivo
 Verificar que el CRM cumple sus requisitos y no tiene errores críticos **antes** de pasar a
-la etapa de Lanzamiento, con pruebas **automatizadas**, **repetibles** y con **evidencia**.
+Lanzamiento, con énfasis en las dos áreas de mayor riesgo:
+**seguridad** (nadie entra sin credenciales válidas ni hace lo que su rol no permite) y
+**manejo de datos** (el inventario nunca queda en números negativos).
 
 ## 2. Alcance
-| Incluido | No incluido (fuera del alcance académico) |
+| Incluido | Fuera del alcance académico |
 |---|---|
-| Reglas de validación de clientes | Pruebas de carga y estrés |
-| Registro, búsqueda, resumen y eliminación | Persistencia en base de datos (se usa memoria) |
-| API REST (códigos HTTP y mensajes) | Compatibilidad con varios navegadores |
-| Flujo completo en el navegador | Pruebas de penetración formales |
+| Autenticación, sesiones, bloqueo por intentos y roles | Pruebas de carga y estrés |
+| Inventario y ventas (stock, cantidades, totales, concurrencia) | Persistencia en base de datos (se usa memoria) |
+| Registro, búsqueda y eliminación de clientes | Compatibilidad con varios navegadores |
+| API REST (códigos HTTP y mensajes) y flujos en el navegador | Pruebas de penetración formales |
 
 ## 3. Niveles de prueba y herramientas
-
 | Nivel | Qué verifica | Herramienta | Cantidad |
 |---|---|---|---|
-| Unitarias | Una clase aislada (validador, servicio) | **JUnit 5** | 34 |
-| Integración | Servidor HTTP + servicio + repositorio juntos | **JUnit 5** + `java.net.http.HttpClient` | 8 |
-| End-to-end (E2E) | El sistema completo desde el navegador | **Playwright** (Chromium) | 6 |
-| Cobertura | Qué porcentaje del código ejecutan las pruebas | **JaCoCo** | ≥ 70 % exigido |
+| Unitarias | Una clase aislada (AuthService, InventarioService, validador…) | **JUnit 5** | 64 |
+| Integración | Servidor HTTP real + servicios, vía peticiones HTTP | **JUnit 5** + `HttpClient` | 27 |
+| API (colección) | Los mismos flujos, como los ejecutaría un tester | **Postman + Newman** | 21 peticiones / 42 validaciones |
+| End-to-end | El sistema completo desde el navegador | **Playwright** (Chromium) | 14 |
+| Cobertura | Porcentaje del código ejecutado por las pruebas | **JaCoCo** | ≥ 70 % exigido |
 
-Técnicas usadas: patrón **AAA** (Arrange-Act-Assert), **pruebas parametrizadas**
-(`@ParameterizedTest`), **valores límite** (nombre de 2 vs 3 letras, valor 0 vs -1),
-**particiones de equivalencia** (correos/teléfonos válidos e inválidos) y
-**pruebas independientes** (`@BeforeEach` reinicia los datos).
+Técnicas: patrón **AAA**, **pruebas parametrizadas**, **valores límite** (vender 6, 7 y 8 con 6 en
+bodega; cantidad 0 y -1), **particiones de equivalencia** (credenciales válidas e inválidas),
+**reloj controlado** para probar la expiración de sesión, **concurrencia** (10 ventas simultáneas)
+y **pruebas independientes** (los datos se reinician antes de cada prueba).
 
-## 4. Casos de prueba principales
+## 4. Casos de prueba de seguridad
+| ID | Caso | Resultado esperado | Niveles |
+|---|---|---|---|
+| SEG-01 | Login con contraseña incorrecta | 401 "Usuario o contraseña incorrectos", sin token | Unit · API · Postman · E2E |
+| SEG-02 | Login con usuario inexistente | Mismo mensaje que SEG-01 (no revela usuarios) | Unit · API · Postman · E2E |
+| SEG-03 | Login correcto | 200 con token y rol; entra a la aplicación | Unit · API · Postman · E2E |
+| SEG-04 | Cerrar sesión | El token deja de servir (401) | Unit · API · Postman · E2E |
+| SEG-05 | Vendedor intenta eliminar un cliente | 403 "No tiene permisos para esta acción" | Unit · API · Postman · E2E |
+| SEG-06 | Acceso a datos sin token o con token inventado | 401 | API · Postman |
+| SEG-07 | 5 intentos fallidos seguidos | Cuenta bloqueada aunque luego la clave sea correcta | Unit · API |
+| SEG-08 | Sesión con más de 30 minutos | 401 "La sesión expiró" | Unit |
+| SEG-09 | Contraseñas guardadas | Hash PBKDF2 con sal, nunca texto plano | Unit |
+| SEG-10 | Ruta `/../pom.xml` | No entrega archivos internos | API |
 
-| ID | Caso | Entrada | Resultado esperado | Nivel |
-|---|---|---|---|---|
-| CP-01 | Cliente válido | Datos completos | Se acepta | Unitaria |
-| CP-02 | Correo inválido | `ana@`, `@espiga.co`, `ana@espiga` | Se rechaza | Unitaria |
-| CP-03 | Teléfono inválido | 9 dígitos, 11 dígitos, empieza en 2 | Se rechaza | Unitaria |
-| CP-04 | Nombre corto (valor límite) | `Al` | "El nombre debe tener al menos 3 caracteres" | Unitaria |
-| CP-05 | Valor negativo (valor límite) | `-1` / `0` | Rechaza `-1`, acepta `0` | Unitaria |
-| CP-06 | Correo duplicado | `ana@espiga.co` y `ANA@espiga.co` | Se rechaza el segundo | Unitaria |
-| CP-07 | Búsqueda | `CARLOS`, `modas` | Encuentra sin importar mayúsculas | Unitaria |
-| CP-08 | Total de oportunidades | 3 clientes | Suma 4.500.000 | Unitaria |
-| CP-09 | API registrar | `POST /api/clientes` | 201 + JSON del cliente | Integración |
-| CP-10 | API con error | correo inválido | 400 + mensaje claro | Integración |
-| CP-11 | API eliminar | `DELETE` dos veces | 204 y luego 404 | Integración |
-| CP-12 | Seguridad de rutas | `/../pom.xml` | No entrega el archivo | Integración |
-| E2E-01 | Carga inicial | Abrir la página | Servicio activo, 0 clientes | E2E |
-| E2E-02 | Registrar desde la interfaz | Formulario completo | Aparece en la tabla y suben los totales | E2E |
-| E2E-03 | Error visible al usuario | Correo inválido | Mensaje rojo, no se guarda | E2E |
-| E2E-04 | Duplicado desde la interfaz | Mismo correo dos veces | Mensaje "Ya existe…" | E2E |
-| E2E-05 | Búsqueda en vivo | `ferre` | Solo muestra Ferretería | E2E |
-| E2E-06 | Eliminar desde la interfaz | Clic en Eliminar | Desaparece y el total vuelve a 0 | E2E |
+## 5. Casos de prueba de manejo de datos (inventario)
+| ID | Caso | Resultado esperado | Niveles |
+|---|---|---|---|
+| INV-01 | **Vender 8 con 6 en bodega** | 409 "Stock insuficiente…", el stock sigue en 6, no se registra venta | Unit · API · Postman · E2E |
+| INV-02 | Venta válida de 2 | 201, total = 170.000, stock baja a 4 | Unit · API · Postman · E2E |
+| INV-03 | Cantidad negativa o cero | 400 "La cantidad debe ser mayor que cero" | Unit · API · Postman · E2E |
+| INV-04 | Valores límite: vender 6 y luego 1 / vender 7 | Vender 6 deja 0; lo demás se rechaza | Unit |
+| INV-05 | 10 ventas simultáneas de 1 con 6 en bodega | Solo 6 se realizan; el stock nunca es negativo | Unit |
+| INV-06 | Producto inexistente o cantidad no numérica | 404 / 400 | Unit · API |
 
-## 5. Criterios de aceptación (salida de la etapa)
-1. El 100 % de las pruebas pasa (`BUILD SUCCESS`).
+## 6. Casos de prueba de clientes
+| ID | Caso | Resultado esperado |
+|---|---|---|
+| CLI-01 | Cliente válido | Se registra y normaliza (correo en minúsculas) |
+| CLI-02 | Correo, teléfono, nombre o valor inválidos | Se rechaza con un mensaje claro |
+| CLI-03 | Correo duplicado (sin importar mayúsculas) | Se rechaza el segundo |
+| CLI-04 | Búsqueda por nombre o empresa | Encuentra sin distinguir mayúsculas |
+| CLI-05 | Resumen | Suma correcta de oportunidades |
+
+## 7. Criterios de aceptación (salida de la etapa)
+1. El 100 % de las pruebas pasa (JUnit, Newman y Playwright).
 2. Cobertura de líneas ≥ 70 % (si no, `mvn verify` falla automáticamente).
 3. Reportes y evidencias generados en cada ejecución.
 
-## 6. Cómo se ejecuta
+## 8. Cómo se ejecuta
 ```bash
-./scripts/ejecutar-pruebas.sh   # todo: JUnit + cobertura + E2E + evidencias
-mvn test                        # solo JUnit
-cd e2e && npx playwright test   # solo E2E
-./scripts/demo-falla.sh         # demostración: un defecto hace fallar las pruebas
+./scripts/ejecutar-pruebas.sh          # todo: JUnit + cobertura + Newman + E2E + evidencias
+./scripts/demo-falla.sh inventario     # demostración: se quita el control de stock
+./scripts/demo-falla.sh seguridad      # demostración: se quita la verificación de contraseña
 ```
 
-## 7. Resultados obtenidos
+## 9. Resultados obtenidos
 | Métrica | Resultado |
 |---|---|
-| Pruebas JUnit | **42 / 42 aprobadas** |
-| Pruebas E2E | **6 / 6 aprobadas** |
-| Cobertura de líneas | **87,2 %** |
-| Defecto simulado (correo duplicado) | **Detectado** por CP-06 (unitaria) y E2E-04 |
+| Pruebas JUnit (unitarias + integración) | **91 / 91 aprobadas** |
+| Postman / Newman | **21 peticiones, 42 validaciones, 0 fallos** |
+| Pruebas E2E | **14 / 14 aprobadas** |
+| Cobertura de líneas | **92,6 %** (seguridad y servicio: 98 %) |
+| Defecto simulado: sin control de stock | **Detectado**: 5 pruebas fallan (se llegó a stock -4) |
+| Defecto simulado: sin verificación de contraseña | **Detectado**: 7 pruebas fallan |
+| Hallazgo real | SEG-01 (E2E) detectó que el panel del CRM se veía antes del login; corregido en el CSS |
