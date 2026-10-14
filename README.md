@@ -82,3 +82,8 @@ La aplicación queda en `http://localhost:8080` (desde Windows: `http://dev-lab.
 
 - [Plan de pruebas](docs/plan-de-pruebas.md)
 - [Ciclo de vida aplicado al proyecto](docs/ciclo-de-vida.md)
+
+## Presentación
+
+- `presentacion/Etapa4-Pruebas-CRM-PyMEs.pptx` (y su versión `.pdf`): 16 diapositivas con las evidencias reales.
+- Se regenera con `cd presentacion && node generar.js` después de `./scripts/ejecutar-pruebas.sh` y `node scripts/capturar-reportes.js`.

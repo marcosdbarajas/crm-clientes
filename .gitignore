@@ -2,3 +2,5 @@ target/
 e2e/node_modules/
 e2e/reportes/
 *.log
+presentacion/node_modules/
+presentacion/vista-previa/
