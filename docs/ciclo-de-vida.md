@@ -8,7 +8,7 @@ documentado también en el tablero de Trello del proyecto.
 | 1 | **Planificación** | Objetivos, alcance y requisitos del CRM; backlog en tarjetas | Trello, OpenProject |
 | 2 | **Código** | Java 21 (clientes, seguridad, inventario, API) + interfaz HTML/CSS/JS, versionado con Git | VS Code (Remote-SSH), Git |
 | 3 | **Construir** | `pom.xml` compila y empaqueta `crm-pymes-1.0.0.jar` | Apache Maven |
-| 4 | **Pruebas** ⭐ | 64 unitarias + 27 de integración + 21 peticiones Postman + 14 E2E, cobertura 92,6 %; énfasis en seguridad e inventario | **JUnit 5, Postman + Newman, Playwright, JaCoCo** |
+| 4 | **Pruebas** ⭐ | 64 unitarias + 28 de integración + 21 peticiones Postman + 14 E2E, cobertura 93,2 %; énfasis en seguridad e inventario | **JUnit 5, Postman + Newman, Playwright, JaCoCo** |
 | 5 | **Lanzamiento** | Pipeline CI que compila y prueba en cada cambio | GitHub Actions (`.github/workflows/ci.yml`) |
 | 6 | **Desplegar** | El `.jar` se ejecuta en la VM; empaquetable en contenedor | Java, Docker (propuesto) |
 | 7 | **Operar** | Servidor HTTP en el puerto 8080, endpoint `/api/salud` | Servidor HTTP del JDK, Nginx (propuesto) |

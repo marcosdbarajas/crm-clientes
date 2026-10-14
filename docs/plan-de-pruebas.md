@@ -18,7 +18,7 @@ Lanzamiento, con énfasis en las dos áreas de mayor riesgo:
 | Nivel | Qué verifica | Herramienta | Cantidad |
 |---|---|---|---|
 | Unitarias | Una clase aislada (AuthService, InventarioService, validador…) | **JUnit 5** | 64 |
-| Integración | Servidor HTTP real + servicios, vía peticiones HTTP | **JUnit 5** + `HttpClient` | 27 |
+| Integración | Servidor HTTP real + servicios, vía peticiones HTTP | **JUnit 5** + `HttpClient` | 28 |
 | API (colección) | Los mismos flujos, como los ejecutaría un tester | **Postman + Newman** | 21 peticiones / 42 validaciones |
 | End-to-end | El sistema completo desde el navegador | **Playwright** (Chromium) | 14 |
 | Cobertura | Porcentaje del código ejecutado por las pruebas | **JaCoCo** | ≥ 70 % exigido |
@@ -77,10 +77,10 @@ y **pruebas independientes** (los datos se reinician antes de cada prueba).
 ## 9. Resultados obtenidos
 | Métrica | Resultado |
 |---|---|
-| Pruebas JUnit (unitarias + integración) | **91 / 91 aprobadas** |
+| Pruebas JUnit (unitarias + integración) | **92 / 92 aprobadas** |
 | Postman / Newman | **21 peticiones, 42 validaciones, 0 fallos** |
 | Pruebas E2E | **14 / 14 aprobadas** |
-| Cobertura de líneas | **92,6 %** (seguridad y servicio: 98 %) |
+| Cobertura de líneas | **93,2 %** (seguridad y servicio: 98 %) |
 | Defecto inyectado: sin control de stock | **Detectado**: 5 pruebas fallan (se llegó a stock -4) |
 | Defecto inyectado: sin verificación de contraseña | **Detectado**: 7 pruebas fallan |
 | Hallazgo real | SEG-01 (E2E) detectó que el panel del CRM se veía antes del login; corregido en el CSS |

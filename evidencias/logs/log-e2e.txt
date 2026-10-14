@@ -1,22 +1,22 @@
 
 Running 14 tests using 1 worker
 
-  ✓   1 tests/clientes.spec.js:13:1 › E2E-01 Después de iniciar sesión se ve el CRM con el servicio activo (565ms)
-  ✓   2 tests/clientes.spec.js:21:1 › E2E-02 Registrar un cliente lo muestra en la tabla y actualiza los totales (692ms)
-  ✓   3 tests/clientes.spec.js:31:1 › E2E-03 Un correo inválido muestra un error y no guarda el cliente (671ms)
-  ✓   4 tests/clientes.spec.js:39:1 › E2E-04 No permite registrar dos veces el mismo correo (939ms)
-  ✓   5 tests/clientes.spec.js:48:1 › E2E-05 La búsqueda filtra por empresa (863ms)
-  ✓   6 tests/clientes.spec.js:59:1 › E2E-06 El administrador elimina un cliente y desaparece de la tabla (787ms)
-  ✓   7 tests/inventario.spec.js:17:1 › INV-01 Vender 8 teclados cuando solo hay 6 en bodega NO se realiza (650ms)
-  ✓   8 tests/inventario.spec.js:27:1 › INV-02 Una venta válida descuenta el stock y suma el total vendido (533ms)
-  ✓   9 tests/inventario.spec.js:35:1 › INV-03 Una cantidad negativa es rechazada y el stock no cambia (510ms)
-  ✓  10 tests/seguridad.spec.js:10:1 › SEG-01 Con contraseña incorrecta NO deja entrar y muestra el error (391ms)
-  ✓  11 tests/seguridad.spec.js:18:1 › SEG-02 Con un usuario que no existe tampoco deja entrar (mismo mensaje) (258ms)
-  ✓  12 tests/seguridad.spec.js:24:1 › SEG-03 Con usuario y contraseña correctos entra y muestra su rol (434ms)
-  ✓  13 tests/seguridad.spec.js:31:1 › SEG-04 Al cerrar sesión vuelve al login y no se puede volver a entrar sin credenciales (500ms)
-  ✓  14 tests/seguridad.spec.js:41:1 › SEG-05 El vendedor no tiene permiso para eliminar clientes (920ms)
+  ✓   1 tests/clientes.spec.js:13:1 › E2E-01 Después de iniciar sesión se ve el CRM con el servicio activo (568ms)
+  ✓   2 tests/clientes.spec.js:21:1 › E2E-02 Registrar un cliente lo muestra en la tabla y actualiza los totales (714ms)
+  ✓   3 tests/clientes.spec.js:31:1 › E2E-03 Un correo inválido muestra un error y no guarda el cliente (690ms)
+  ✓   4 tests/clientes.spec.js:39:1 › E2E-04 No permite registrar dos veces el mismo correo (823ms)
+  ✓   5 tests/clientes.spec.js:48:1 › E2E-05 La búsqueda filtra por empresa (959ms)
+  ✓   6 tests/clientes.spec.js:59:1 › E2E-06 El administrador elimina un cliente y desaparece de la tabla (854ms)
+  ✓   7 tests/inventario.spec.js:17:1 › INV-01 Vender 8 teclados cuando solo hay 6 en bodega NO se realiza (603ms)
+  ✓   8 tests/inventario.spec.js:27:1 › INV-02 Una venta válida descuenta el stock y suma el total vendido (650ms)
+  ✓   9 tests/inventario.spec.js:35:1 › INV-03 Una cantidad negativa es rechazada y el stock no cambia (554ms)
+  ✓  10 tests/seguridad.spec.js:10:1 › SEG-01 Con contraseña incorrecta NO deja entrar y muestra el error (440ms)
+  ✓  11 tests/seguridad.spec.js:18:1 › SEG-02 Con un usuario que no existe tampoco deja entrar (mismo mensaje) (273ms)
+  ✓  12 tests/seguridad.spec.js:24:1 › SEG-03 Con usuario y contraseña correctos entra y muestra su rol (459ms)
+  ✓  13 tests/seguridad.spec.js:31:1 › SEG-04 Al cerrar sesión vuelve al login y no se puede volver a entrar sin credenciales (560ms)
+  ✓  14 tests/seguridad.spec.js:41:1 › SEG-05 El vendedor no tiene permiso para eliminar clientes (1.0s)
 
-  14 passed (9.8s)
+  14 passed (10.3s)
 
 To open last HTML report run:
 

@@ -23,16 +23,16 @@ Usuarios del CRM: `admin` / `marcos123` (administrador) y `vendedor` / `marcos12
 | Nivel | Herramienta | Cantidad | Resultado |
 |---|---|---|---|
 | Unitarias | JUnit 5 | 64 | ✅ 64 / 64 |
-| Integración (API REST real) | JUnit 5 + HttpClient | 27 | ✅ 27 / 27 |
+| Integración (API REST real) | JUnit 5 + HttpClient | 28 | ✅ 28 / 28 |
 | API desde Postman | Postman + Newman | 21 peticiones · 42 validaciones | ✅ 0 fallos |
 | End-to-end (navegador) | Playwright | 14 | ✅ 14 / 14 |
-| Cobertura de código | JaCoCo | — | ✅ 92,6 % de líneas (mínimo 70 %) |
+| Cobertura de código | JaCoCo | — | ✅ 93,2 % de líneas (mínimo 70 %) |
 
 ```
               /\
              /E2E\          14 · Playwright (Chromium)
             /------\
-           /  API   \       27 JUnit + 21 Postman/Newman
+           /  API   \       28 JUnit + 21 Postman/Newman
           /----------\
          /  Unitarias \    64 · JUnit 5
         /--------------\

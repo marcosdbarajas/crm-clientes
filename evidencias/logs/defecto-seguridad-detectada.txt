@@ -9,7 +9,7 @@
 [INFO] argLine set to -javaagent:/home/marcos/.m2/repository/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14-runtime.jar=destfile=/home/marcos/proyectos/nuevas-tecnologias/crm-pymes/target/jacoco.exec
 [INFO] 
 [INFO] --- resources:3.3.1:resources (default-resources) @ crm-pymes ---
-[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] Copying 4 resources from src/main/resources to target/classes
 [INFO] 
 [INFO] --- compiler:3.13.0:compile (default-compile) @ crm-pymes ---
 [INFO] Recompiling the module because of changed source code.
@@ -30,36 +30,36 @@
 [INFO] -------------------------------------------------------
 [INFO] Running com.pymes.crm.servicio.ClienteServiceTest
 [INFO] Running com.pymes.crm.servicio.ClienteServiceTest$Eliminar
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.056 s -- in com.pymes.crm.servicio.ClienteServiceTest$Eliminar
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.063 s -- in com.pymes.crm.servicio.ClienteServiceTest$Eliminar
 [INFO] Running com.pymes.crm.servicio.ClienteServiceTest$Buscar
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in com.pymes.crm.servicio.ClienteServiceTest$Buscar
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.pymes.crm.servicio.ClienteServiceTest$Buscar
 [INFO] Running com.pymes.crm.servicio.ClienteServiceTest$Registrar
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in com.pymes.crm.servicio.ClienteServiceTest$Registrar
-[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.110 s -- in com.pymes.crm.servicio.ClienteServiceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.pymes.crm.servicio.ClienteServiceTest$Registrar
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.109 s -- in com.pymes.crm.servicio.ClienteServiceTest
 [INFO] Running com.pymes.crm.servicio.InventarioServiceTest
 [INFO] Running com.pymes.crm.servicio.InventarioServiceTest$Invalidas
-[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.072 s -- in com.pymes.crm.servicio.InventarioServiceTest$Invalidas
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.094 s -- in com.pymes.crm.servicio.InventarioServiceTest$Invalidas
 [INFO] Running com.pymes.crm.servicio.InventarioServiceTest$Validas
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in com.pymes.crm.servicio.InventarioServiceTest$Validas
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.122 s -- in com.pymes.crm.servicio.InventarioServiceTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.pymes.crm.servicio.InventarioServiceTest$Validas
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.139 s -- in com.pymes.crm.servicio.InventarioServiceTest
 [INFO] Running com.pymes.crm.servicio.ValidadorClienteTest
 [INFO] Running com.pymes.crm.servicio.ValidadorClienteTest$Reglas
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in com.pymes.crm.servicio.ValidadorClienteTest$Reglas
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in com.pymes.crm.servicio.ValidadorClienteTest$Reglas
 [INFO] Running com.pymes.crm.servicio.ValidadorClienteTest$Telefono
-[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in com.pymes.crm.servicio.ValidadorClienteTest$Telefono
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.028 s -- in com.pymes.crm.servicio.ValidadorClienteTest$Telefono
 [INFO] Running com.pymes.crm.servicio.ValidadorClienteTest$Email
-[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.040 s -- in com.pymes.crm.servicio.ValidadorClienteTest$Email
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.079 s -- in com.pymes.crm.servicio.ValidadorClienteTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s -- in com.pymes.crm.servicio.ValidadorClienteTest$Email
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.088 s -- in com.pymes.crm.servicio.ValidadorClienteTest
 [INFO] Running com.pymes.crm.seguridad.HashContrasenaTest
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.202 s -- in com.pymes.crm.seguridad.HashContrasenaTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.292 s -- in com.pymes.crm.seguridad.HashContrasenaTest
 [INFO] Running com.pymes.crm.seguridad.AuthServiceTest
 [INFO] Running com.pymes.crm.seguridad.AuthServiceTest$Autorizacion
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.053 s -- in com.pymes.crm.seguridad.AuthServiceTest$Autorizacion
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.054 s -- in com.pymes.crm.seguridad.AuthServiceTest$Autorizacion
 [INFO] Running com.pymes.crm.seguridad.AuthServiceTest$Token
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.099 s -- in com.pymes.crm.seguridad.AuthServiceTest$Token
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.093 s -- in com.pymes.crm.seguridad.AuthServiceTest$Token
 [INFO] Running com.pymes.crm.seguridad.AuthServiceTest$Autenticacion
-[ERROR] Tests run: 9, Failures: 5, Errors: 0, Skipped: 0, Time elapsed: 0.244 s <<< FAILURE! -- in com.pymes.crm.seguridad.AuthServiceTest$Autenticacion
-[ERROR] com.pymes.crm.seguridad.AuthServiceTest$Autenticacion.bloqueoPorIntentos -- Time elapsed: 0.029 s <<< FAILURE!
+[ERROR] Tests run: 9, Failures: 5, Errors: 0, Skipped: 0, Time elapsed: 0.259 s <<< FAILURE! -- in com.pymes.crm.seguridad.AuthServiceTest$Autenticacion
+[ERROR] com.pymes.crm.seguridad.AuthServiceTest$Autenticacion.bloqueoPorIntentos -- Time elapsed: 0.030 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Expected com.pymes.crm.seguridad.AutenticacionException to be thrown, but nothing was thrown.
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
 	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
@@ -71,7 +71,7 @@ org.opentest4j.AssertionFailedError: Expected com.pymes.crm.seguridad.Autenticac
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 
-[ERROR] com.pymes.crm.seguridad.AuthServiceTest$Autenticacion.loginCorrectoReiniciaIntentos -- Time elapsed: 0.026 s <<< FAILURE!
+[ERROR] com.pymes.crm.seguridad.AuthServiceTest$Autenticacion.loginCorrectoReiniciaIntentos -- Time elapsed: 0.025 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Expected com.pymes.crm.seguridad.AutenticacionException to be thrown, but nothing was thrown.
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
 	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
@@ -83,7 +83,7 @@ org.opentest4j.AssertionFailedError: Expected com.pymes.crm.seguridad.Autenticac
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 
-[ERROR] com.pymes.crm.seguridad.AuthServiceTest$Autenticacion.credencialesIncorrectas(String, String)[1] -- Time elapsed: 0.023 s <<< FAILURE!
+[ERROR] com.pymes.crm.seguridad.AuthServiceTest$Autenticacion.credencialesIncorrectas(String, String)[1] -- Time elapsed: 0.026 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Expected com.pymes.crm.seguridad.AutenticacionException to be thrown, but nothing was thrown.
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
 	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
@@ -120,7 +120,7 @@ org.opentest4j.AssertionFailedError: Expected com.pymes.crm.seguridad.Autenticac
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 
-[ERROR] com.pymes.crm.seguridad.AuthServiceTest$Autenticacion.credencialesIncorrectas(String, String)[2] -- Time elapsed: 0.022 s <<< FAILURE!
+[ERROR] com.pymes.crm.seguridad.AuthServiceTest$Autenticacion.credencialesIncorrectas(String, String)[2] -- Time elapsed: 0.023 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Expected com.pymes.crm.seguridad.AutenticacionException to be thrown, but nothing was thrown.
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
 	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
@@ -157,7 +157,7 @@ org.opentest4j.AssertionFailedError: Expected com.pymes.crm.seguridad.Autenticac
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 
-[ERROR] com.pymes.crm.seguridad.AuthServiceTest$Autenticacion.credencialesIncorrectas(String, String)[3] -- Time elapsed: 0.022 s <<< FAILURE!
+[ERROR] com.pymes.crm.seguridad.AuthServiceTest$Autenticacion.credencialesIncorrectas(String, String)[3] -- Time elapsed: 0.023 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Expected com.pymes.crm.seguridad.AutenticacionException to be thrown, but nothing was thrown.
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
 	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
@@ -194,12 +194,12 @@ org.opentest4j.AssertionFailedError: Expected com.pymes.crm.seguridad.Autenticac
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 
-[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.398 s -- in com.pymes.crm.seguridad.AuthServiceTest
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.409 s -- in com.pymes.crm.seguridad.AuthServiceTest
 [INFO] Running com.pymes.crm.web.InventarioApiTest
-[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.328 s -- in com.pymes.crm.web.InventarioApiTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.373 s -- in com.pymes.crm.web.InventarioApiTest
 [INFO] Running com.pymes.crm.web.SeguridadApiTest
-[ERROR] Tests run: 12, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.096 s <<< FAILURE! -- in com.pymes.crm.web.SeguridadApiTest
-[ERROR] com.pymes.crm.web.SeguridadApiTest.bloqueoPorFuerzaBruta -- Time elapsed: 0.008 s <<< FAILURE!
+[ERROR] Tests run: 12, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.088 s <<< FAILURE! -- in com.pymes.crm.web.SeguridadApiTest
+[ERROR] com.pymes.crm.web.SeguridadApiTest.bloqueoPorFuerzaBruta -- Time elapsed: 0.005 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: expected: <401> but was: <200>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
@@ -226,7 +226,7 @@ org.opentest4j.AssertionFailedError: expected: <401> but was: <200>
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 
 [INFO] Running com.pymes.crm.web.ClientesApiTest
-[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.072 s -- in com.pymes.crm.web.ClientesApiTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.106 s -- in com.pymes.crm.web.ClientesApiTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -239,13 +239,13 @@ org.opentest4j.AssertionFailedError: expected: <401> but was: <200>
 [ERROR]   SeguridadApiTest.bloqueoPorFuerzaBruta:89 expected: <401> but was: <200>
 [ERROR]   SeguridadApiTest.contrasenaIncorrecta:35 expected: <401> but was: <200>
 [INFO] 
-[ERROR] Tests run: 91, Failures: 7, Errors: 0, Skipped: 0
+[ERROR] Tests run: 92, Failures: 7, Errors: 0, Skipped: 0
 [INFO] 
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD FAILURE
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  4.096 s
-[INFO] Finished at: 2026-10-14T17:15:04Z
+[INFO] Total time:  4.530 s
+[INFO] Finished at: 2026-10-14T17:22:23Z
 [INFO] ------------------------------------------------------------------------
 [ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.3:test (default-test) on project crm-pymes: There are test failures.
 [ERROR] 
