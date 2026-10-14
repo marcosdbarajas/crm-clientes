@@ -1,11 +1,11 @@
 {
-  "fecha": "2026-10-14 17:21:41",
-  "commit": "d315b54",
+  "fecha": "2026-10-14 18:32:18",
+  "commit": "f3b1a24",
   "sistema": "Ubuntu 26.04.1 LTS",
   "java": "OpenJDK 25.0.4.1",
   "maven": "3.9.11",
   "node": "v22.20.0",
   "playwright": "1.55.1",
   "newman": "6.2.1",
-  "duracion": "0 min 49 s"
+  "duracion": "1 min 27 s"
 }

@@ -1,15 +1,15 @@
 ######################################################
-  EJECUCIÓN OFICIAL · commit d315b54 · 2026-10-14 17:21:41
+  EJECUCIÓN OFICIAL · commit f3b1a24 · 2026-10-14 18:32:18
 ######################################################
 ==============================================
  CRM PyMEs - Etapa 4: Pruebas
- 2026-10-14 17:21:41
+ 2026-10-14 18:32:18
 ==============================================
 
 >> [1/4] Pruebas unitarias y de integración (JUnit 5 + JaCoCo)
-[INFO] Tests run: 92, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 121, Failures: 0, Errors: 0, Skipped: 0
 [INFO] BUILD SUCCESS
-   Cobertura de líneas: 93.2%
+   Cobertura de líneas: 93.4%
 
 >> [2/4] Reporte HTML de pruebas (Surefire)
    target/reports/surefire.html
@@ -19,7 +19,7 @@
    Validaciones: 42 ejecutadas, 0 fallidas
 
 >> [4/4] Pruebas end-to-end en el navegador (Playwright)
-  14 passed (10.3s)
+  17 passed (15.5s)
 
 Reportes generados:
   - JUnit (HTML):      target/reports/surefire.html
@@ -37,35 +37,41 @@ Reportes generados:
 >         if (false) {
 
 >> 2. Se ejecutan las pruebas con el defecto (deben FALLAR)
-[ERROR] com.pymes.crm.servicio.InventarioServiceTest$Invalidas.venderMasQueElStock -- Time elapsed: 0.003 s <<< FAILURE!
+[ERROR] com.pymes.crm.servicio.InventarioServiceTest$Invalidas.venderMasQueElStock -- Time elapsed: 0.001 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Expected com.pymes.crm.servicio.StockInsuficienteException to be thrown, but nothing was thrown.
-[ERROR] com.pymes.crm.servicio.InventarioServiceTest$Invalidas.venderUnaMasQueElStock -- Time elapsed: 0.004 s <<< FAILURE!
+[ERROR] com.pymes.crm.servicio.InventarioServiceTest$Invalidas.venderUnaMasQueElStock -- Time elapsed: 0.002 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Expected com.pymes.crm.servicio.StockInsuficienteException to be thrown, but nothing was thrown.
-[ERROR] com.pymes.crm.servicio.InventarioServiceTest$Invalidas.ventaConStockAgotado -- Time elapsed: 0.003 s <<< FAILURE!
+[ERROR] com.pymes.crm.servicio.InventarioServiceTest$Invalidas.ventaConStockAgotado -- Time elapsed: 0.002 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Expected com.pymes.crm.servicio.StockInsuficienteException to be thrown, but nothing was thrown.
-[ERROR] Tests run: 92, Failures: 5, Errors: 0, Skipped: 0
+[ERROR] Tests run: 121, Failures: 5, Errors: 0, Skipped: 0
 [INFO] BUILD FAILURE
 
 >> 3. Se corrige el código y se vuelven a ejecutar las pruebas (deben PASAR)
-[INFO] Tests run: 92, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 121, Failures: 0, Errors: 0, Skipped: 0
 [INFO] BUILD SUCCESS
 
 >> 1. Se introduce el defecto: se elimina la verificación de la contraseña (cualquiera podría entrar)
-47c47
+52c52
 <         if (encontrado.isEmpty() || !HashContrasena.verificar(contrasena, encontrado.get().hashContrasena())) {
 ---
 >         if (encontrado.isEmpty()) {
 
 >> 2. Se ejecutan las pruebas con el defecto (deben FALLAR)
-[ERROR] com.pymes.crm.seguridad.AuthServiceTest$Autenticacion.bloqueoPorIntentos -- Time elapsed: 0.030 s <<< FAILURE!
+[ERROR] com.pymes.crm.seguridad.AuthServiceTest$Autenticacion.bloqueoTemporal -- Time elapsed: 0.026 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Expected com.pymes.crm.seguridad.AutenticacionException to be thrown, but nothing was thrown.
-[ERROR] com.pymes.crm.seguridad.AuthServiceTest$Autenticacion.loginCorrectoReiniciaIntentos -- Time elapsed: 0.025 s <<< FAILURE!
+[ERROR] com.pymes.crm.seguridad.AuthServiceTest$Autenticacion.bloqueoPorIntentos -- Time elapsed: 0.022 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Expected com.pymes.crm.seguridad.AutenticacionException to be thrown, but nothing was thrown.
-[ERROR] com.pymes.crm.seguridad.AuthServiceTest$Autenticacion.credencialesIncorrectas(String, String)[1] -- Time elapsed: 0.026 s <<< FAILURE!
+[ERROR] com.pymes.crm.seguridad.AuthServiceTest$Autenticacion.loginCorrectoReiniciaIntentos -- Time elapsed: 0.022 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Expected com.pymes.crm.seguridad.AutenticacionException to be thrown, but nothing was thrown.
-[ERROR] Tests run: 92, Failures: 7, Errors: 0, Skipped: 0
+[ERROR] Tests run: 121, Failures: 9, Errors: 0, Skipped: 0
 [INFO] BUILD FAILURE
 
 >> 3. Se corrige el código y se vuelven a ejecutar las pruebas (deben PASAR)
-[INFO] Tests run: 92, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 121, Failures: 0, Errors: 0, Skipped: 0
 [INFO] BUILD SUCCESS
+
+>> Monitoreo: ataques simulados contra el CRM en Docker y alertas de Prometheus
+   Ataques simulados (evidencias/logs/simulacion-ataques.txt). Esperando la evaluación de Prometheus...
+   ALERTA AtaqueFuerzaBruta FIRING
+   ALERTA RecorridoDeRutas FIRING
+   ALERTA MuchosAccesosDenegados FIRING

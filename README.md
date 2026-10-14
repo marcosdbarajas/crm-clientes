@@ -1,6 +1,7 @@
 # CRM PyMEs · Ciclo de vida del software con énfasis en **Pruebas**
 
-Plataforma web de gestión de clientes, inventario y ventas para pequeñas y medianas empresas.
+Plataforma web de gestión de clientes, inventario y ventas para pequeñas y medianas empresas,
+con monitoreo de seguridad en tiempo real.
 Proyecto académico de **Nuevas Tecnologías** que aplica las 8 etapas del ciclo de vida del software
 (modelo DevOps) con herramientas open source, profundizando en la **Etapa 4: Pruebas (Test)**.
 
@@ -11,9 +12,10 @@ Proyecto académico de **Nuevas Tecnologías** que aplica las 8 etapas del ciclo
 
 | Módulo | Regla que se prueba |
 |---|---|
-| 🔐 **Autenticación** | Con usuario o contraseña incorrectos **no deja entrar** (mismo mensaje para ambos: no revela qué usuarios existen). Contraseñas cifradas con PBKDF2 + sal. Bloqueo tras 5 intentos fallidos. La sesión (token) expira a los 30 min. |
+| 🔐 **Autenticación** | Con usuario o contraseña incorrectos **no deja entrar** (mismo mensaje para ambos: no revela qué usuarios existen). Contraseñas cifradas con PBKDF2 + sal. Bloqueo temporal (15 min) tras 5 intentos fallidos. La sesión (token) expira a los 30 min. |
 | 🛡️ **Autorización** | Sin token no hay acceso a los datos (401). El **vendedor no puede eliminar** clientes; solo el administrador (403). |
 | 📦 **Inventario y ventas** | **No se puede vender más de lo que hay en bodega** (vender 8 con 6 → rechazado, 409): el stock nunca queda negativo, ni siquiera con ventas simultáneas. Cantidades 0 o negativas → rechazadas. |
+| 📡 **Monitoreo** | El administrador ve en tiempo real cómo corre la app desde que se enciende y cada evento de seguridad (fuerza bruta, cuentas bloqueadas, recorrido de rutas, accesos sin permiso). Registro de auditoría persistente. Prometheus + Grafana en Docker con alertas. |
 | 👥 **Clientes** | Nombre de 3+ letras, correo válido y único, celular `3xx` o fijo `60x` de 10 dígitos, valor ≥ 0. |
 
 Usuarios del CRM: `admin` / `marcos123` (administrador) y `vendedor` / `marcos123` (vendedor).
@@ -22,19 +24,19 @@ Usuarios del CRM: `admin` / `marcos123` (administrador) y `vendedor` / `marcos12
 
 | Nivel | Herramienta | Cantidad | Resultado |
 |---|---|---|---|
-| Unitarias | JUnit 5 | 64 | ✅ 64 / 64 |
-| Integración (API REST real) | JUnit 5 + HttpClient | 28 | ✅ 28 / 28 |
+| Unitarias | JUnit 5 | 86 | ✅ 86 / 86 |
+| Integración (API REST real) | JUnit 5 + HttpClient | 35 | ✅ 35 / 35 |
 | API desde Postman | Postman + Newman | 21 peticiones · 42 validaciones | ✅ 0 fallos |
-| End-to-end (navegador) | Playwright | 14 | ✅ 14 / 14 |
-| Cobertura de código | JaCoCo | — | ✅ 93,2 % de líneas (mínimo 70 %) |
+| End-to-end (navegador) | Playwright | 17 | ✅ 17 / 17 |
+| Cobertura de código | JaCoCo | — | ✅ 93,4 % de líneas (mínimo 70 %) |
 
 ```
               /\
-             /E2E\          14 · Playwright (Chromium)
+             /E2E\          17 · Playwright (Chromium)
             /------\
-           /  API   \       28 JUnit + 21 Postman/Newman
+           /  API   \       35 JUnit + 21 Postman/Newman
           /----------\
-         /  Unitarias \    64 · JUnit 5
+         /  Unitarias \    86 · JUnit 5
         /--------------\
 ```
 
@@ -49,15 +51,18 @@ crm-pymes/
 ├── src/main/java/com/pymes/crm/
 │   ├── App.java / Aplicacion.java  # Punto de entrada y armado de componentes
 │   ├── seguridad/                # Login, contraseñas, sesiones y roles
+│   ├── monitoreo/                # Registro de auditoría, detección de ataques y métricas
 │   ├── servicio/                 # Reglas de negocio: clientes e inventario
 │   ├── modelo/ · repositorio/    # Datos (en memoria)
 │   └── web/                      # API REST y archivos estáticos
 ├── src/main/resources/public/    # Interfaz web (HTML, CSS, JS)
 ├── src/test/java/com/pymes/crm/  # Etapa 4: pruebas unitarias y de integración (JUnit 5)
 ├── postman/                      # Etapa 4: colección de Postman + Newman
+├── monitoreo/                    # Etapa 8: Prometheus (reglas de alerta) y Grafana (tablero)
+├── Dockerfile · docker-compose.yml  # Etapas 6-8: CRM + Prometheus + Grafana en contenedores
 ├── e2e/                          # Etapa 4: pruebas end-to-end (Playwright)
 ├── evidencias/                   # e2e/ (pantallas), capturas/ (reportes), logs/
-├── scripts/                      # ejecutar-pruebas.sh, ejecutar-postman.sh, inyectar-defecto.sh
+├── scripts/                      # ejecucion-oficial.sh, inyectar-defecto.sh, simular-ataques.sh...
 ├── docs/                         # Plan de pruebas y ciclo de vida
 ├── presentacion/                 # Diapositivas .pptx / .pdf y su generador
 └── .github/workflows/ci.yml      # Etapa 5: integración continua (GitHub Actions)
@@ -84,6 +89,34 @@ las versiones de las herramientas, los resultados y la inyección de defectos.
 Para ver el CRM desde Windows, en VS Code abre la pestaña **Puertos** y reenvía el `8080`.
 La colección `postman/crm-pymes.postman_collection.json` se puede importar en Postman
 (con el CRM iniciado con `CRM_MODO_PRUEBAS=1 java -jar target/crm-pymes-1.0.0.jar 8086`).
+
+## Monitoreo en tiempo real
+
+- **Panel del administrador** (pestaña *Monitoreo en tiempo real*, solo rol ADMIN): hora de encendido, tiempo
+  activo, peticiones, latencia, errores, sesiones, memoria y el **registro de auditoría en vivo** (cada 2 s),
+  con filtros por seguridad y eventos críticos.
+- **Detección de ataques**: login fallido, fuerza bruta (5 intentos en 5 min desde una IP), cuenta bloqueada,
+  recorrido de rutas (`../` o `%2e%2e`), accesos sin sesión o sin permiso, ventas sin stock y errores 5xx.
+- **Registro persistente** en `logs/auditoria.jsonl` (JSON Lines); en Docker, en el volumen `crm-registros`.
+  Se conserva entre reinicios (se registran `APP_INICIADA` y `APP_DETENIDA`).
+- **Métricas Prometheus** en `GET /metrics`.
+
+## Docker: CRM + Prometheus + Grafana
+
+```bash
+docker compose up -d --build              # levanta los 3 contenedores
+./scripts/simular-ataques.sh              # genera tráfico y ataques para ver el monitoreo en acción
+docker compose logs -f crm                # salida de la app
+docker compose down                       # apaga (los volúmenes y el registro se conservan)
+```
+
+| Servicio | URL | Acceso |
+|---|---|---|
+| CRM | http://localhost:8080 | `admin` / `marcos123` |
+| Prometheus (alertas) | http://localhost:9090/alerts | — |
+| Grafana (tablero) | http://localhost:3000 | `admin` / `marcos123` |
+
+Reglas de alerta: CRM caído, fuerza bruta, recorrido de rutas, muchos accesos denegados y errores 5xx.
 
 ## Reportes (evidencia)
 

@@ -4,7 +4,7 @@ CRM PyMEs - Pruebas de API
 
 ❏ 0. Preparación
 ↳ Reiniciar datos de prueba
-  POST http://localhost:8086/api/pruebas/reiniciar [204 No Content, 64B, 22ms]
+  POST http://localhost:8086/api/pruebas/reiniciar [204 No Content, 64B, 21ms]
   ✓  Responde 204
 
 ↳ El servicio está activo
@@ -15,7 +15,7 @@ CRM PyMEs - Pruebas de API
 
 ❏ 1. Seguridad - Autenticación
 ↳ Login con contraseña incorrecta
-  POST http://localhost:8086/api/login [401 Unauthorized, 204B, 39ms]
+  POST http://localhost:8086/api/login [401 Unauthorized, 204B, 21ms]
   ✓  Responde 401
   ✓  Mensaje: Usuario o contraseña incorrectos
   ✓  No entrega token
@@ -37,19 +37,19 @@ CRM PyMEs - Pruebas de API
   ✓  Mensaje: Sesión inválida
 
 ↳ Login correcto - administrador
-  POST http://localhost:8086/api/login [200 OK, 210B, 18ms]
+  POST http://localhost:8086/api/login [200 OK, 210B, 17ms]
   ✓  Responde 200
   ✓  Rol ADMIN
   ✓  Responde en menos de 1 segundo
 
 ↳ Login correcto - vendedor
-  POST http://localhost:8086/api/login [200 OK, 216B, 15ms]
+  POST http://localhost:8086/api/login [200 OK, 216B, 14ms]
   ✓  Responde 200
   ✓  Rol VENDEDOR
 
 ❏ 2. Manejo de datos - Clientes
 ↳ Registrar cliente válido
-  POST http://localhost:8086/api/clientes [201 Created, 267B, 10ms]
+  POST http://localhost:8086/api/clientes [201 Created, 267B, 8ms]
   ✓  Responde 201
   ✓  Correo normalizado
 
@@ -75,17 +75,17 @@ CRM PyMEs - Pruebas de API
 
 ❏ 4. Manejo de datos - Inventario
 ↳ Consultar inventario inicial
-  GET http://localhost:8086/api/productos [200 OK, 388B, 10ms]
+  GET http://localhost:8086/api/productos [200 OK, 388B, 9ms]
   ✓  Responde 200
   ✓  El teclado tiene 6 unidades en bodega
 
 ↳ Vender 8 cuando hay 6 en bodega
-  POST http://localhost:8086/api/ventas [409 Conflict, 215B, 6ms]
+  POST http://localhost:8086/api/ventas [409 Conflict, 215B, 5ms]
   ✓  Responde 409
   ✓  Mensaje: Stock insuficiente para Teclado inalámbrico: solicitadas 8, disponibles 6
 
 ↳ El stock sigue en 6 (no quedó negativo)
-  GET http://localhost:8086/api/productos [200 OK, 388B, 2ms]
+  GET http://localhost:8086/api/productos [200 OK, 388B, 3ms]
   ✓  Responde 200
   ✓  El teclado tiene 6 unidades en bodega
 
@@ -110,7 +110,7 @@ CRM PyMEs - Pruebas de API
   ✓  Responde 204
 
 ↳ El token cerrado ya no sirve
-  GET http://localhost:8086/api/clientes [401 Unauthorized, 188B, 2ms]
+  GET http://localhost:8086/api/clientes [401 Unauthorized, 188B, 3ms]
   ✓  Responde 401
 
 ┌─────────────────────────┬─────────────────┬─────────────────┐
@@ -126,9 +126,9 @@ CRM PyMEs - Pruebas de API
 ├─────────────────────────┼─────────────────┼─────────────────┤
 │              assertions │              42 │               0 │
 ├─────────────────────────┴─────────────────┴─────────────────┤
-│ total run duration: 434ms                                   │
+│ total run duration: 404ms                                   │
 ├─────────────────────────────────────────────────────────────┤
 │ total data received: 1.7kB (approx)                         │
 ├─────────────────────────────────────────────────────────────┤
-│ average response time: 7ms [min: 2ms, max: 39ms, s.d.: 8ms] │
+│ average response time: 6ms [min: 2ms, max: 21ms, s.d.: 6ms] │
 └─────────────────────────────────────────────────────────────┘

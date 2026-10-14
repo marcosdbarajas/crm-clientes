@@ -43,6 +43,7 @@
       "fieldConfig": {
         "defaults": {
           "unit": "short",
+          "decimals": 0,
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -116,6 +117,7 @@
       "fieldConfig": {
         "defaults": {
           "unit": "s",
+          "decimals": 0,
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -172,6 +174,7 @@
       "fieldConfig": {
         "defaults": {
           "unit": "short",
+          "decimals": 0,
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -217,7 +220,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum(increase(crm_eventos_nivel_total{nivel=\"ALERTA\"}[5m]))",
+          "expr": "round(sum(increase(crm_eventos_nivel_total{nivel=\"ALERTA\"}[5m])))",
           "legendFormat": "",
           "datasource": {
             "type": "prometheus",
@@ -228,6 +231,7 @@
       "fieldConfig": {
         "defaults": {
           "unit": "short",
+          "decimals": 0,
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -277,7 +281,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum(increase(crm_eventos_nivel_total{nivel=\"CRITICO\"}[5m]))",
+          "expr": "round(sum(increase(crm_eventos_nivel_total{nivel=\"CRITICO\"}[5m])))",
           "legendFormat": "",
           "datasource": {
             "type": "prometheus",
@@ -288,6 +292,7 @@
       "fieldConfig": {
         "defaults": {
           "unit": "short",
+          "decimals": 0,
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -348,6 +353,7 @@
       "fieldConfig": {
         "defaults": {
           "unit": "short",
+          "decimals": 0,
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -502,7 +508,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum by (tipo) (increase(crm_eventos_total{tipo=~\"LOGIN_FALLIDO|FUERZA_BRUTA|CUENTA_BLOQUEADA|ACCESO_DENEGADO|ACCESO_NO_AUTENTICADO|RECORRIDO_DE_RUTAS\"}[1m]))",
+          "expr": "round(sum by (tipo) (increase(crm_eventos_total{tipo=~\"LOGIN_FALLIDO|FUERZA_BRUTA|CUENTA_BLOQUEADA|ACCESO_DENEGADO|ACCESO_NO_AUTENTICADO|RECORRIDO_DE_RUTAS\"}[1m])))",
           "legendFormat": "{{tipo}}",
           "datasource": {
             "type": "prometheus",

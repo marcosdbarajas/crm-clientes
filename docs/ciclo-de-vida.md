@@ -8,11 +8,11 @@ documentado también en el tablero de Trello del proyecto.
 | 1 | **Planificación** | Objetivos, alcance y requisitos del CRM; backlog en tarjetas | Trello, OpenProject |
 | 2 | **Código** | Java 21 (clientes, seguridad, inventario, API) + interfaz HTML/CSS/JS, versionado con Git | VS Code (Remote-SSH), Git |
 | 3 | **Construir** | `pom.xml` compila y empaqueta `crm-pymes-1.0.0.jar` | Apache Maven |
-| 4 | **Pruebas** ⭐ | 64 unitarias + 28 de integración + 21 peticiones Postman + 14 E2E, cobertura 93,2 %; énfasis en seguridad e inventario | **JUnit 5, Postman + Newman, Playwright, JaCoCo** |
+| 4 | **Pruebas** ⭐ | 86 unitarias + 35 de integración + 21 peticiones Postman + 17 E2E, cobertura 93,4 %; énfasis en seguridad e inventario | **JUnit 5, Postman + Newman, Playwright, JaCoCo** |
 | 5 | **Lanzamiento** | Pipeline CI que compila y prueba en cada cambio | GitHub Actions (`.github/workflows/ci.yml`) |
-| 6 | **Desplegar** | El `.jar` se ejecuta en la VM; empaquetable en contenedor | Java, Docker (propuesto) |
-| 7 | **Operar** | Servidor HTTP en el puerto 8080, endpoint `/api/salud` | Servidor HTTP del JDK, Nginx (propuesto) |
-| 8 | **Monitorear** | `/api/salud` y `/api/resumen` exponen el estado y métricas del negocio | Prometheus + Grafana (propuesto) |
+| 6 | **Desplegar** | Imagen Docker del CRM (compilación en 2 etapas, corre sin root) y `docker compose up -d --build` | Docker, Docker Compose |
+| 7 | **Operar** | Contenedores con reinicio automático y chequeo de salud; registro de auditoría en volumen persistente | Docker (healthcheck, volúmenes) |
+| 8 | **Monitorear** | Panel del administrador en tiempo real, detección de ataques, `/metrics`, alertas y tablero | Panel propio, Prometheus, Grafana |
 
 ## ¿Por qué la etapa de Pruebas es clave?
 - Detecta errores **antes** de que lleguen al cliente (más barato que corregir en producción).

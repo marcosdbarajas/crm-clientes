@@ -21,7 +21,7 @@ def umbrales(*pasos):
 
 
 def stat(titulo, expr, x, w, unidad="short", pasos=((None, "green"),), mapeos=None, color="background"):
-    defaults = {"unit": unidad, "thresholds": umbrales(*pasos), "color": {"mode": "thresholds"}}
+    defaults = {"unit": unidad, "decimals": 0, "thresholds": umbrales(*pasos), "color": {"mode": "thresholds"}}
     if mapeos:
         defaults["mappings"] = mapeos
     panel(titulo, "stat", [(expr, "")], x, 0, w, 4,
@@ -44,9 +44,9 @@ stat("Estado del CRM", 'up{job="crm"}', 0, 4, pasos=((None, "red"), (1, "green")
      mapeos=[{"type": "value", "options": {"0": {"text": "CAÍDO"}, "1": {"text": "EN LÍNEA"}}}])
 stat("Tiempo activo", "crm_tiempo_activo_segundos", 4, 4, unidad="s", color="value")
 stat("Peticiones (total)", "sum(crm_http_peticiones_total)", 8, 4, color="value")
-stat("Alertas de seguridad (5 min)", 'sum(increase(crm_eventos_nivel_total{nivel="ALERTA"}[5m]))', 12, 4,
+stat("Alertas de seguridad (5 min)", 'round(sum(increase(crm_eventos_nivel_total{nivel="ALERTA"}[5m])))', 12, 4,
      pasos=((None, "green"), (1, "orange")))
-stat("Eventos CRÍTICOS (5 min)", 'sum(increase(crm_eventos_nivel_total{nivel="CRITICO"}[5m]))', 16, 4,
+stat("Eventos CRÍTICOS (5 min)", 'round(sum(increase(crm_eventos_nivel_total{nivel="CRITICO"}[5m])))', 16, 4,
      pasos=((None, "green"), (1, "red")))
 stat("Sesiones activas", "crm_sesiones_activas", 20, 4, color="value")
 
@@ -60,7 +60,7 @@ serie("Tiempo de respuesta (percentiles)", [
 
 # Fila 3: seguridad
 serie("Eventos de seguridad (cada minuto)",
-      [('sum by (tipo) (increase(crm_eventos_total{tipo=~"' + SEGURIDAD + '"}[1m]))', "{{tipo}}")], 0, 12, 16, apilado=True)
+      [('round(sum by (tipo) (increase(crm_eventos_total{tipo=~"' + SEGURIDAD + '"}[1m])))', "{{tipo}}")], 0, 12, 16, apilado=True)
 panel("Total por tipo de evento de seguridad", "bargauge",
       [('sum by (tipo) (crm_eventos_total{tipo=~"' + SEGURIDAD + '"})', "{{tipo}}")], 16, 12, 8, 8,
       fieldConfig={"defaults": {"thresholds": umbrales((None, "orange"), (5, "red")), "color": {"mode": "thresholds"}}, "overrides": []},
