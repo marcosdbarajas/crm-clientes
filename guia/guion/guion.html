@@ -1,0 +1,47 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Guion de exposición</title>
+<style>
+@page{size:Letter;margin:12mm 15mm 12mm 15mm}
+body{font-family:"DejaVu Sans",sans-serif;font-size:9.7pt;color:#1f2937;line-height:1.3;margin:0}
+header{border-bottom:3px solid #2563eb;padding-bottom:8px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-end}
+h1{font-size:19pt;margin:0;color:#1e3a8a}
+.sub{color:#475569;font-size:9.5pt;margin-top:2px}
+.total{background:#1e3a8a;color:#fff;border-radius:8px;padding:6px 12px;font-size:9.5pt;text-align:center}
+.total b{display:block;font-size:15pt}
+.d{display:grid;grid-template-columns:44px 1fr 46px;gap:8px;padding:4px 0;border-bottom:1px solid #e5e7eb;break-inside:avoid}
+.n{background:#dbeafe;color:#1e3a8a;font-weight:bold;border-radius:6px;text-align:center;padding:4px 0;height:fit-content;font-size:9.5pt}
+.n.m{background:#dcfce7;color:#166534}
+.t{font-weight:bold;color:#111827;margin-bottom:1px}
+.q{color:#374151}
+.min{color:#2563eb;font-weight:bold;text-align:right;font-size:9.5pt}
+.tip{margin-top:12px;background:#fef3c7;border-left:4px solid #d97706;padding:8px 10px;border-radius:4px;font-size:9.5pt;break-inside:avoid}
+code{font-family:"DejaVu Sans Mono",monospace;font-size:9pt;background:#f1f5f9;padding:0 3px;border-radius:3px}
+</style></head><body>
+<header><div><h1>Guion de exposición · Etapa 4: Pruebas</h1>
+<div class="sub">CRM PyMEs · Nuevas Tecnologías · Marcos Guzmán</div></div>
+<div class="total"><b>≈ 18 min</b>de 20 máx.</div></header>
+<div class="d"><div class="n">1</div><div><div class="t">Portada</div><div class="q">“Buenas. Soy Marcos y me tocó la etapa 4 del ciclo de vida: Pruebas. Les voy a mostrar cómo comprobamos que un sistema real funciona y es seguro, con evidencia y no con promesas.”</div></div><div class="min">0:30</div></div>
+<div class="d"><div class="n">2</div><div><div class="t">Ubicación en el ciclo</div><div class="q">“Las pruebas van después del desarrollo y antes del despliegue. Son la última barrera antes de que el software llegue al usuario. En Trello cada etapa tiene sus tarjetas, y esta es la mía.”</div></div><div class="min">0:45</div></div>
+<div class="d"><div class="n">3</div><div><div class="t">El proyecto</div><div class="q">“Construí un CRM para PyMEs, es decir, un sistema para gestionar clientes, inventario y ventas. Tiene inicio de sesión con dos roles, administrador y vendedor. Todo corre en una máquina virtual Ubuntu.”</div></div><div class="min">0:45</div></div>
+<div class="d"><div class="n">4</div><div><div class="t">Qué es la etapa de pruebas</div><div class="q">“Probar no es usar la app a ver si funciona. Es revisar de forma automática y repetible que cumple lo que promete y que no hace lo que no debe.”</div></div><div class="min">0:45</div></div>
+<div class="d"><div class="n">5</div><div><div class="t">Lo más importante</div><div class="q">“Me enfoqué en dos riesgos. Seguridad: que nadie entre con un usuario o una contraseña incorrectos. Manejo de datos: que no se pueda vender 8 unidades si en bodega hay 6.”</div></div><div class="min">0:45</div></div>
+<div class="d"><div class="n">6</div><div><div class="t">Pirámide de pruebas</div><div class="q">“Seguí la pirámide de pruebas. En la base hay 86 pruebas unitarias, que son muchas y rápidas. En el medio, 35 de integración contra la API real. Arriba, 17 pruebas de punta a punta en el navegador. A eso se suman 21 peticiones de Postman.”</div></div><div class="min">1:00</div></div>
+<div class="d"><div class="n">7</div><div><div class="t">Herramientas</div><div class="q">“Usé JUnit para las pruebas, Maven para ejecutarlas, JaCoCo para medir cobertura, Postman y Newman para la API, Playwright para el navegador y GitHub Actions para ejecutarlas solas. Todas son de código abierto.”</div></div><div class="min">0:45</div></div>
+<div class="d"><div class="n">8</div><div><div class="t">Configuración Maven</div><div class="q">“Maven no solo ejecuta las pruebas, también exige calidad. Si la cobertura baja del 70 %, el build falla.”</div></div><div class="min">0:30</div></div>
+<div class="d"><div class="n">9</div><div><div class="t">Seguridad: cómo se prueba</div><div class="q">“Probé usuario inexistente, contraseña con mayúscula y contraseña incompleta, y todas dan 401. Un vendedor que entra al panel de administrador recibe 403. Después de 5 intentos fallidos la cuenta se bloquea 15 minutos. Las contraseñas se guardan cifradas.”</div></div><div class="min">1:00</div></div>
+<div class="d"><div class="n">10</div><div><div class="t">Seguridad: evidencia</div><div class="q">“Aquí está el resultado real: todas en verde, y la captura del login rechazando la contraseña incorrecta.”</div></div><div class="min">0:45</div></div>
+<div class="d"><div class="n">11</div><div><div class="t">Inventario: cómo se prueba</div><div class="q">“El teclado tiene 6 unidades. Intento vender 8, el sistema responde 409 Conflicto y el stock sigue en 6. También pruebo cantidades negativas o en cero y dos ventas al mismo tiempo.”</div></div><div class="min">1:00</div></div>
+<div class="d"><div class="n">12</div><div><div class="t">Inventario: evidencia</div><div class="q">“Aquí se ve que la prueba pasa: el mensaje de stock insuficiente y que el inventario no cambió.”</div></div><div class="min">0:45</div></div>
+<div class="d"><div class="n">13</div><div><div class="t">Postman + Newman</div><div class="q">“Postman define las peticiones a la API y Newman las ejecuta desde la consola: 21 peticiones y 42 validaciones, 0 fallidas. Además genera este reporte HTML.”</div></div><div class="min">0:45</div></div>
+<div class="d"><div class="n">14</div><div><div class="t">Playwright</div><div class="q">“Playwright abre un navegador de verdad y actúa como un usuario: inicia sesión, crea clientes, vende. Guarda capturas y video de cada prueba.”</div></div><div class="min">0:45</div></div>
+<div class="d"><div class="n">15</div><div><div class="t">Evidencia JUnit</div><div class="q">“Este es el reporte oficial: 121 pruebas, 0 fallos.”</div></div><div class="min">0:30</div></div>
+<div class="d"><div class="n">16</div><div><div class="t">Evidencia cobertura</div><div class="q">“JaCoCo muestra que las pruebas recorren el 93.4 % de las líneas de código.”</div></div><div class="min">0:30</div></div>
+<div class="d"><div class="n">17</div><div><div class="t">Inyección de defectos</div><div class="q">“¿Cómo sé que las pruebas sirven? Rompí el código a propósito. Quité el control de stock y 5 pruebas fallaron. Debilité la seguridad y 9 fallaron. Si las pruebas no detectaran nada, no servirían.”</div></div><div class="min">1:00</div></div>
+<div class="d"><div class="n">18</div><div><div class="t">Hallazgo real</div><div class="q">“Las pruebas encontraron un error de verdad: un estilo CSS hacía que el panel apareciera aunque no hubieras iniciado sesión. Playwright lo detectó, lo corregí y la prueba quedó para que no vuelva a pasar.”</div></div><div class="min">0:45</div></div>
+<div class="d"><div class="n m">M1</div><div><div class="t">Monitoreo en tiempo real</div><div class="q">“Probar antes no basta, también hay que vigilar mientras la app corre. El administrador tiene un panel que se actualiza cada 2 segundos: tiempo encendida, peticiones y alertas de ataques.”</div></div><div class="min">1:00</div></div>
+<div class="d"><div class="n m">M2</div><div><div class="t">Registro de auditoría</div><div class="q">“Cada evento queda guardado en un archivo: inicios de sesión, fallos, accesos denegados, ataques. Si la app se reinicia, el historial no se pierde.”</div></div><div class="min">0:45</div></div>
+<div class="d"><div class="n m">M3</div><div><div class="t">Prometheus + Grafana en Docker</div><div class="q">“Con Docker levanto tres contenedores: la app, Prometheus, que recoge las métricas cada 5 segundos, y Grafana, que las muestra en un tablero. Simulé ataques y se activaron 3 alertas automáticas.”</div></div><div class="min">1:00</div></div>
+<div class="d"><div class="n">19</div><div><div class="t">Integración continua</div><div class="q">“Con GitHub Actions, cada vez que subo código se ejecutan todas las pruebas solas. Si alguna falla, el cambio no pasa. Esas son las pruebas de regresión.”</div></div><div class="min">0:45</div></div>
+<div class="d"><div class="n">20</div><div><div class="t">Reproducir la evidencia</div><div class="q">“Todo se puede repetir con un solo script, <code>ejecucion-oficial.sh</code>. Registra el commit, la fecha y las versiones, y genera el informe. Es evidencia rastreable.”</div></div><div class="min">0:30</div></div>
+<div class="d"><div class="n">21</div><div><div class="t">Conclusiones</div><div class="q">“Probar es lo que da confianza. Automaticé los riesgos más importantes, demostré que las pruebas detectan errores reales y dejé el sistema vigilado. Como siguiente paso quedarían pruebas de rendimiento con k6. Gracias, ¿preguntas?”</div></div><div class="min">0:45</div></div>
+<div class="tip"><b>Si te falta tiempo:</b> en las diapositivas 8, 15, 16 y 20 basta con mostrarlas, sin explicar. <b>Si preguntan por rendimiento:</b> “Quedó fuera del alcance de esta etapa. El sistema ya mide tiempos de respuesta con Prometheus y el siguiente paso sería una prueba de carga con k6.”</div>
+</body></html>
