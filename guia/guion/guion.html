@@ -1,47 +1,147 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><title>Guion de exposición</title>
 <style>
-@page{size:Letter;margin:12mm 15mm 12mm 15mm}
-body{font-family:"DejaVu Sans",sans-serif;font-size:9.7pt;color:#1f2937;line-height:1.3;margin:0}
-header{border-bottom:3px solid #2563eb;padding-bottom:8px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-end}
-h1{font-size:19pt;margin:0;color:#1e3a8a}
-.sub{color:#475569;font-size:9.5pt;margin-top:2px}
-.total{background:#1e3a8a;color:#fff;border-radius:8px;padding:6px 12px;font-size:9.5pt;text-align:center}
+@page{size:Letter;margin:10mm 14mm}
+body{font-family:"DejaVu Sans",sans-serif;font-size:9.2pt;color:#1f2937;line-height:1.27;margin:0}
+header{border-bottom:3px solid #2563eb;padding-bottom:8px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:flex-end}
+h1{font-size:18pt;margin:0;color:#1e3a8a}
+.sub{color:#475569;font-size:9pt;margin-top:2px}
+.total{background:#1e3a8a;color:#fff;border-radius:8px;padding:6px 12px;font-size:9pt;text-align:center}
 .total b{display:block;font-size:15pt}
-.d{display:grid;grid-template-columns:44px 1fr 46px;gap:8px;padding:4px 0;border-bottom:1px solid #e5e7eb;break-inside:avoid}
-.n{background:#dbeafe;color:#1e3a8a;font-weight:bold;border-radius:6px;text-align:center;padding:4px 0;height:fit-content;font-size:9.5pt}
+.d{display:grid;grid-template-columns:44px 1fr 46px;gap:8px;padding:3px 0;border-bottom:1px solid #e5e7eb;break-inside:avoid}
+.n{background:#dbeafe;color:#1e3a8a;font-weight:bold;border-radius:6px;text-align:center;padding:4px 0;height:fit-content;font-size:9pt}
 .n.m{background:#dcfce7;color:#166534}
 .t{font-weight:bold;color:#111827;margin-bottom:1px}
 .q{color:#374151}
-.min{color:#2563eb;font-weight:bold;text-align:right;font-size:9.5pt}
-.tip{margin-top:12px;background:#fef3c7;border-left:4px solid #d97706;padding:8px 10px;border-radius:4px;font-size:9.5pt;break-inside:avoid}
-code{font-family:"DejaVu Sans Mono",monospace;font-size:9pt;background:#f1f5f9;padding:0 3px;border-radius:3px}
+.min{color:#2563eb;font-weight:bold;text-align:right;font-size:9pt}
+.tip{margin-top:10px;background:#fef3c7;border-left:4px solid #d97706;padding:7px 10px;border-radius:4px;font-size:9pt;break-inside:avoid}
+code{font-family:"DejaVu Sans Mono",monospace;font-size:8.4pt;background:#f1f5f9;padding:0 3px;border-radius:3px}
+.anexo{break-before:page}.anexo2{margin-top:14px}.anexo2 p{margin:2px 0 4px}
+h2{font-size:13pt;color:#1e3a8a;margin:0 0 4px;border-bottom:2px solid #dbeafe;padding-bottom:3px}
+h3{font-size:10.2pt;color:#111827;margin:9px 0 2px}
+.anexo p{margin:2px 0 4px}
+pre{font-family:"DejaVu Sans Mono",monospace;font-size:7.9pt;background:#0f172a;color:#e2e8f0;border-radius:5px;padding:6px 9px;margin:3px 0 6px;white-space:pre-wrap;break-inside:avoid}
+table{width:100%;border-collapse:collapse;font-size:8.6pt;margin:4px 0 8px}
+th{background:#1e3a8a;color:#fff;text-align:left;padding:4px 6px}
+td{border-bottom:1px solid #e5e7eb;padding:4px 6px;vertical-align:top}
+.ojo{background:#fee2e2;border-left:4px solid #dc2626;padding:6px 10px;border-radius:4px;font-size:9pt;margin:6px 0;break-inside:avoid}
 </style></head><body>
 <header><div><h1>Guion de exposición · Etapa 4: Pruebas</h1>
-<div class="sub">CRM PyMEs · Nuevas Tecnologías · Marcos Guzmán</div></div>
-<div class="total"><b>≈ 18 min</b>de 20 máx.</div></header>
+<div class="sub">CRM PyMEs · Nuevas Tecnologías · Marcos Guzmán · Anexos: instalación, GitHub y conexiones</div></div>
+<div class="total"><b>≈ 17 min</b>de 20 máx.</div></header>
 <div class="d"><div class="n">1</div><div><div class="t">Portada</div><div class="q">“Buenas. Soy Marcos y me tocó la etapa 4 del ciclo de vida: Pruebas. Les voy a mostrar cómo comprobamos que un sistema real funciona y es seguro, con evidencia y no con promesas.”</div></div><div class="min">0:30</div></div>
-<div class="d"><div class="n">2</div><div><div class="t">Ubicación en el ciclo</div><div class="q">“Las pruebas van después del desarrollo y antes del despliegue. Son la última barrera antes de que el software llegue al usuario. En Trello cada etapa tiene sus tarjetas, y esta es la mía.”</div></div><div class="min">0:45</div></div>
-<div class="d"><div class="n">3</div><div><div class="t">El proyecto</div><div class="q">“Construí un CRM para PyMEs, es decir, un sistema para gestionar clientes, inventario y ventas. Tiene inicio de sesión con dos roles, administrador y vendedor. Todo corre en una máquina virtual Ubuntu.”</div></div><div class="min">0:45</div></div>
-<div class="d"><div class="n">4</div><div><div class="t">Qué es la etapa de pruebas</div><div class="q">“Probar no es usar la app a ver si funciona. Es revisar de forma automática y repetible que cumple lo que promete y que no hace lo que no debe.”</div></div><div class="min">0:45</div></div>
-<div class="d"><div class="n">5</div><div><div class="t">Lo más importante</div><div class="q">“Me enfoqué en dos riesgos. Seguridad: que nadie entre con un usuario o una contraseña incorrectos. Manejo de datos: que no se pueda vender 8 unidades si en bodega hay 6.”</div></div><div class="min">0:45</div></div>
-<div class="d"><div class="n">6</div><div><div class="t">Pirámide de pruebas</div><div class="q">“Seguí la pirámide de pruebas. En la base hay 86 pruebas unitarias, que son muchas y rápidas. En el medio, 35 de integración contra la API real. Arriba, 17 pruebas de punta a punta en el navegador. A eso se suman 21 peticiones de Postman.”</div></div><div class="min">1:00</div></div>
-<div class="d"><div class="n">7</div><div><div class="t">Herramientas</div><div class="q">“Usé JUnit para las pruebas, Maven para ejecutarlas, JaCoCo para medir cobertura, Postman y Newman para la API, Playwright para el navegador y GitHub Actions para ejecutarlas solas. Todas son de código abierto.”</div></div><div class="min">0:45</div></div>
-<div class="d"><div class="n">8</div><div><div class="t">Configuración Maven</div><div class="q">“Maven no solo ejecuta las pruebas, también exige calidad. Si la cobertura baja del 70 %, el build falla.”</div></div><div class="min">0:30</div></div>
-<div class="d"><div class="n">9</div><div><div class="t">Seguridad: cómo se prueba</div><div class="q">“Probé usuario inexistente, contraseña con mayúscula y contraseña incompleta, y todas dan 401. Un vendedor que entra al panel de administrador recibe 403. Después de 5 intentos fallidos la cuenta se bloquea 15 minutos. Las contraseñas se guardan cifradas.”</div></div><div class="min">1:00</div></div>
-<div class="d"><div class="n">10</div><div><div class="t">Seguridad: evidencia</div><div class="q">“Aquí está el resultado real: todas en verde, y la captura del login rechazando la contraseña incorrecta.”</div></div><div class="min">0:45</div></div>
-<div class="d"><div class="n">11</div><div><div class="t">Inventario: cómo se prueba</div><div class="q">“El teclado tiene 6 unidades. Intento vender 8, el sistema responde 409 Conflicto y el stock sigue en 6. También pruebo cantidades negativas o en cero y dos ventas al mismo tiempo.”</div></div><div class="min">1:00</div></div>
-<div class="d"><div class="n">12</div><div><div class="t">Inventario: evidencia</div><div class="q">“Aquí se ve que la prueba pasa: el mensaje de stock insuficiente y que el inventario no cambió.”</div></div><div class="min">0:45</div></div>
-<div class="d"><div class="n">13</div><div><div class="t">Postman + Newman</div><div class="q">“Postman define las peticiones a la API y Newman las ejecuta desde la consola: 21 peticiones y 42 validaciones, 0 fallidas. Además genera este reporte HTML.”</div></div><div class="min">0:45</div></div>
-<div class="d"><div class="n">14</div><div><div class="t">Playwright</div><div class="q">“Playwright abre un navegador de verdad y actúa como un usuario: inicia sesión, crea clientes, vende. Guarda capturas y video de cada prueba.”</div></div><div class="min">0:45</div></div>
-<div class="d"><div class="n">15</div><div><div class="t">Evidencia JUnit</div><div class="q">“Este es el reporte oficial: 121 pruebas, 0 fallos.”</div></div><div class="min">0:30</div></div>
-<div class="d"><div class="n">16</div><div><div class="t">Evidencia cobertura</div><div class="q">“JaCoCo muestra que las pruebas recorren el 93.4 % de las líneas de código.”</div></div><div class="min">0:30</div></div>
-<div class="d"><div class="n">17</div><div><div class="t">Inyección de defectos</div><div class="q">“¿Cómo sé que las pruebas sirven? Rompí el código a propósito. Quité el control de stock y 5 pruebas fallaron. Debilité la seguridad y 9 fallaron. Si las pruebas no detectaran nada, no servirían.”</div></div><div class="min">1:00</div></div>
-<div class="d"><div class="n">18</div><div><div class="t">Hallazgo real</div><div class="q">“Las pruebas encontraron un error de verdad: un estilo CSS hacía que el panel apareciera aunque no hubieras iniciado sesión. Playwright lo detectó, lo corregí y la prueba quedó para que no vuelva a pasar.”</div></div><div class="min">0:45</div></div>
-<div class="d"><div class="n m">M1</div><div><div class="t">Monitoreo en tiempo real</div><div class="q">“Probar antes no basta, también hay que vigilar mientras la app corre. El administrador tiene un panel que se actualiza cada 2 segundos: tiempo encendida, peticiones y alertas de ataques.”</div></div><div class="min">1:00</div></div>
-<div class="d"><div class="n m">M2</div><div><div class="t">Registro de auditoría</div><div class="q">“Cada evento queda guardado en un archivo: inicios de sesión, fallos, accesos denegados, ataques. Si la app se reinicia, el historial no se pierde.”</div></div><div class="min">0:45</div></div>
-<div class="d"><div class="n m">M3</div><div><div class="t">Prometheus + Grafana en Docker</div><div class="q">“Con Docker levanto tres contenedores: la app, Prometheus, que recoge las métricas cada 5 segundos, y Grafana, que las muestra en un tablero. Simulé ataques y se activaron 3 alertas automáticas.”</div></div><div class="min">1:00</div></div>
-<div class="d"><div class="n">19</div><div><div class="t">Integración continua</div><div class="q">“Con GitHub Actions, cada vez que subo código se ejecutan todas las pruebas solas. Si alguna falla, el cambio no pasa. Esas son las pruebas de regresión.”</div></div><div class="min">0:45</div></div>
-<div class="d"><div class="n">20</div><div><div class="t">Reproducir la evidencia</div><div class="q">“Todo se puede repetir con un solo script, <code>ejecucion-oficial.sh</code>. Registra el commit, la fecha y las versiones, y genera el informe. Es evidencia rastreable.”</div></div><div class="min">0:30</div></div>
-<div class="d"><div class="n">21</div><div><div class="t">Conclusiones</div><div class="q">“Probar es lo que da confianza. Automaticé los riesgos más importantes, demostré que las pruebas detectan errores reales y dejé el sistema vigilado. Como siguiente paso quedarían pruebas de rendimiento con k6. Gracias, ¿preguntas?”</div></div><div class="min">0:45</div></div>
-<div class="tip"><b>Si te falta tiempo:</b> en las diapositivas 8, 15, 16 y 20 basta con mostrarlas, sin explicar. <b>Si preguntan por rendimiento:</b> “Quedó fuera del alcance de esta etapa. El sistema ya mide tiempos de respuesta con Prometheus y el siguiente paso sería una prueba de carga con k6.”</div>
+<div class="d"><div class="n">2</div><div><div class="t">Ubicación en el ciclo</div><div class="q">“Las pruebas van después del desarrollo y antes del despliegue. Son la última barrera antes de que el software llegue al usuario. En Trello cada etapa tiene sus tarjetas, y esta es la mía.”</div></div><div class="min">0:40</div></div>
+<div class="d"><div class="n">3</div><div><div class="t">El proyecto</div><div class="q">“Construí un CRM para PyMEs: un sistema para gestionar clientes, inventario y ventas, con inicio de sesión para administrador y vendedor. Todo corre en una máquina virtual Ubuntu llamada dev-lab; en mi PC no se instaló nada.”</div></div><div class="min">0:40</div></div>
+<div class="d"><div class="n">4</div><div><div class="t">Qué es la etapa de pruebas y para qué sirve</div><div class="q">“Probar no es usar la app a ver si funciona. Una prueba es un código que usa el programa y comprueba el resultado: si espero un 409 y llega un 409, pasa; si no, falla y me avisa. Sirve para tres cosas: encontrar errores antes que el cliente, demostrar con evidencia que el sistema cumple, y poder cambiar el código sin miedo, porque si rompo algo las pruebas lo detectan en segundos.”</div></div><div class="min">1:00</div></div>
+<div class="d"><div class="n">5</div><div><div class="t">Lo más importante</div><div class="q">“Me enfoqué en dos riesgos. Seguridad: que nadie entre con un usuario o una contraseña incorrectos. Manejo de datos: que no se pueda vender 8 unidades si en bodega hay 6.”</div></div><div class="min">0:40</div></div>
+<div class="d"><div class="n">6</div><div><div class="t">Pirámide de pruebas</div><div class="q">“Seguí la pirámide de pruebas. En la base, 86 pruebas unitarias: prueban una pieza sola y son muy rápidas. En el medio, 35 de integración: levantan el servidor y llaman a la API real. Arriba, 17 de punta a punta: un navegador que actúa como usuario. Además, 21 peticiones de Postman contra la API.”</div></div><div class="min">0:50</div></div>
+<div class="d"><div class="n">7</div><div><div class="t">Herramientas y cómo se instalaron</div><div class="q">“Todo se instaló dentro de la VM. Java 25 con apt. Maven y Node.js los descargué de sus páginas oficiales en la carpeta del usuario, sin permisos de administrador. JUnit y JaCoCo no se instalan: están declarados en el pom.xml y Maven los descarga solo la primera vez. Newman y Playwright se instalan con npm install, que lee el package.json. Y Docker con apt.”</div></div><div class="min">1:15</div></div>
+<div class="d"><div class="n">8</div><div><div class="t">Configuración Maven</div><div class="q">“Con <code>mvn verify</code> se compila, se corren las pruebas y se mide la cobertura. Si la cobertura baja del 70 %, el build falla.”</div></div><div class="min">0:20</div></div>
+<div class="d"><div class="n">9</div><div><div class="t">Seguridad: cómo se prueba</div><div class="q">“Probé usuario inexistente, contraseña con mayúscula y contraseña incompleta, y todas dan 401. Un vendedor que entra al panel de administrador recibe 403. Después de 5 intentos fallidos la cuenta se bloquea 15 minutos. Las contraseñas se guardan cifradas.”</div></div><div class="min">0:50</div></div>
+<div class="d"><div class="n">10</div><div><div class="t">Seguridad: evidencia</div><div class="q">“Aquí está el resultado real: todas en verde, y la captura del login rechazando la contraseña incorrecta.”</div></div><div class="min">0:25</div></div>
+<div class="d"><div class="n">11</div><div><div class="t">Inventario: cómo se prueba</div><div class="q">“El teclado tiene 6 unidades. Intento vender 8: el sistema responde 409 Conflicto y el stock sigue en 6. También pruebo cantidades negativas o en cero y dos ventas al mismo tiempo.”</div></div><div class="min">0:50</div></div>
+<div class="d"><div class="n">12</div><div><div class="t">Inventario: evidencia</div><div class="q">“Aquí se ve la prueba en verde: el mensaje de stock insuficiente y el inventario sin cambios.”</div></div><div class="min">0:25</div></div>
+<div class="d"><div class="n">13</div><div><div class="t">Postman + Newman</div><div class="q">“Postman es la herramienta más usada para probar APIs: guarda las peticiones en una colección, y cada una trae validaciones, por ejemplo que el código sea 401 o que el stock siga en 6. Newman es el ejecutor de Postman para la consola, así que la misma colección corre sola, sin abrir ninguna ventana. Resultado: 21 peticiones, 42 validaciones, 0 fallidas, y este reporte HTML.”</div></div><div class="min">1:00</div></div>
+<div class="d"><div class="n">14</div><div><div class="t">Playwright</div><div class="q">“Playwright abre un navegador de verdad y actúa como un usuario: inicia sesión, crea clientes, vende. Guarda capturas y video de cada prueba.”</div></div><div class="min">0:40</div></div>
+<div class="d"><div class="n">15</div><div><div class="t">Evidencia JUnit</div><div class="q">“JUnit es el estándar para probar en Java. Cada prueba es un método marcado con @Test que prepara datos, ejecuta y compara con assertEquals. Maven las corre todas y genera este reporte: 121 pruebas, 0 fallos.”</div></div><div class="min">0:40</div></div>
+<div class="d"><div class="n">16</div><div><div class="t">Evidencia cobertura</div><div class="q">“JaCoCo mide qué líneas del código ejecutaron las pruebas: el 93.4 %.”</div></div><div class="min">0:25</div></div>
+<div class="d"><div class="n">17</div><div><div class="t">Inyección de defectos</div><div class="q">“¿Cómo sé que las pruebas sirven? Rompí el código a propósito. Quité el control de stock y 5 pruebas fallaron. Debilité la seguridad y 9 fallaron. Si las pruebas no detectaran nada, no servirían.”</div></div><div class="min">0:50</div></div>
+<div class="d"><div class="n">18</div><div><div class="t">Hallazgo real</div><div class="q">“Las pruebas encontraron un error de verdad: un estilo CSS mostraba el panel sin haber iniciado sesión. Playwright lo detectó, lo corregí y la prueba quedó para que no vuelva a pasar.”</div></div><div class="min">0:35</div></div>
+<div class="d"><div class="n m">M1</div><div><div class="t">Monitoreo en tiempo real</div><div class="q">“Probar antes no basta, también hay que vigilar mientras la app corre. El administrador tiene un panel que se actualiza cada 2 segundos: tiempo encendida, peticiones y alertas de ataques.”</div></div><div class="min">0:45</div></div>
+<div class="d"><div class="n m">M2</div><div><div class="t">Registro de auditoría</div><div class="q">“Cada evento queda guardado en un archivo: inicios de sesión, fallos, accesos denegados, ataques. Si la app se reinicia, el historial no se pierde.”</div></div><div class="min">0:35</div></div>
+<div class="d"><div class="n m">M3</div><div><div class="t">Prometheus + Grafana en Docker y cómo se conecta todo</div><div class="q">“Con <code>docker compose up</code> se levantan tres contenedores en una red interna: la app, Prometheus, que le pide las métricas a la app cada 5 segundos, y Grafana, que se las pide a Prometheus y las grafica. Desde mi PC entro por SSH a la VM y abro un túnel cifrado para ver las páginas, porque el firewall de la VM no deja pasar nada más. Simulé ataques y se activaron 3 alertas.”</div></div><div class="min">1:00</div></div>
+<div class="d"><div class="n">19</div><div><div class="t">Git, GitHub e integración continua</div><div class="q">“El proyecto está versionado con Git: cada cambio es un commit. El archivo <code>.github/workflows/ci.yml</code> le dice a GitHub Actions que, en cada push, prepare una máquina limpia con Java 21 y Node 22, corra JUnit, Newman y Playwright y guarde los reportes. Si algo falla, el cambio queda marcado en rojo. Esas son las pruebas de regresión.”</div></div><div class="min">1:00</div></div>
+<div class="d"><div class="n">20</div><div><div class="t">Reproducir la evidencia</div><div class="q">“Todo se repite con un solo script, <code>ejecucion-oficial.sh</code>. Registra el commit, la fecha y las versiones, y genera el informe.”</div></div><div class="min">0:25</div></div>
+<div class="d"><div class="n">21</div><div><div class="t">Conclusiones</div><div class="q">“Probar es lo que da confianza. Automaticé los riesgos más importantes, demostré que las pruebas detectan errores reales y dejé el sistema vigilado. Como siguiente paso quedarían pruebas de rendimiento con k6. Gracias, ¿preguntas?”</div></div><div class="min">0:40</div></div>
+<div class="tip"><b>Si te falta tiempo:</b> en las diapositivas 8, 10, 12, 16 y 20 basta con mostrarlas. <b>Si preguntan por rendimiento:</b> “Quedó fuera del alcance de esta etapa; el sistema ya mide tiempos de respuesta y el siguiente paso sería una prueba de carga con k6.” <b>Los anexos</b> son para estudiar y responder preguntas; no se leen en la exposición.</div>
+<section class="anexo">
+<h2>Anexo A · Para qué sirve y cómo se usa cada herramienta</h2>
+<table><tr><th style="width:17%">Herramienta</th><th style="width:38%">Para qué sirve</th><th>Cómo se usa en el proyecto</th></tr>
+<tr><td><b>JUnit 5</b></td><td>Escribir pruebas en Java. Cada prueba es un método con <code>@Test</code> que compara lo esperado con lo obtenido (<code>assertEquals</code>, <code>assertThrows</code>).</td><td>121 pruebas en <code>src/test/java</code>. Se ejecutan con <code>mvn test</code> o <code>mvn verify</code>.</td></tr>
+<tr><td><b>Maven</b></td><td>Construir el proyecto: descarga dependencias, compila, prueba y empaqueta. Todo se define en <code>pom.xml</code>.</td><td><code>mvn verify</code> compila, corre JUnit con Surefire y mide cobertura con JaCoCo (mínimo 70 %).</td></tr>
+<tr><td><b>JaCoCo</b></td><td>Medir qué porcentaje del código ejecutaron las pruebas.</td><td>Plugin del <code>pom.xml</code>. Reporte en <code>target/site/jacoco/index.html</code> (93.4 %).</td></tr>
+<tr><td><b>Postman</b></td><td>Diseñar y guardar peticiones a una API con sus validaciones, en una colección.</td><td><code>postman/crm-pymes.postman_collection.json</code> (formato Postman v2.1): 21 peticiones, 42 validaciones. Se genera con <code>node generar-coleccion.js</code> y se puede importar en Postman (Import → archivo).</td></tr>
+<tr><td><b>Newman</b></td><td>Ejecutar colecciones de Postman desde la consola, sin interfaz gráfica, para automatizarlas.</td><td><code>npx newman run crm-pymes.postman_collection.json -r cli,htmlextra,junit</code> (dentro de <code>scripts/ejecutar-postman.sh</code>).</td></tr>
+<tr><td><b>Playwright</b></td><td>Controlar un navegador real para probar la interfaz como lo haría un usuario.</td><td>17 pruebas en <code>e2e/tests</code>. Se ejecutan con <code>npx playwright test</code>. Guarda capturas y video.</td></tr>
+<tr><td><b>Docker / Compose</b></td><td>Empaquetar la app con todo lo que necesita en un contenedor y levantar varios servicios con un archivo.</td><td><code>Dockerfile</code> y <code>docker-compose.yml</code>. Se levanta con <code>docker compose up -d --build --wait</code>.</td></tr>
+<tr><td><b>Prometheus / Grafana</b></td><td>Recoger métricas y disparar alertas (Prometheus) y graficarlas (Grafana).</td><td>No se instalan: Docker descarga las imágenes <code>prom/prometheus:v3.5.0</code> y <code>grafana/grafana:12.1.1</code>.</td></tr>
+<tr><td><b>GitHub Actions</b></td><td>Ejecutar las pruebas automáticamente en la nube en cada push (integración continua).</td><td><code>.github/workflows/ci.yml</code>.</td></tr>
+</table>
+<p>Para correr todo de una vez: <code>./scripts/ejecutar-pruebas.sh</code> (JUnit + JaCoCo, Newman y Playwright).</p>
+
+<h2 style="margin-top:12px">Anexo B · Cómo se instaló cada programa (todo en la VM)</h2>
+<h3>Java 25 (OpenJDK) · con apt</h3>
+<pre>sudo apt install openjdk-25-jdk
+java -version</pre>
+<h3>Maven 3.9.11 · descarga oficial en la carpeta del usuario, sin sudo</h3>
+<pre>mkdir -p ~/.local/opt
+curl -LO https://archive.apache.org/dist/maven/maven-3/3.9.11/binaries/apache-maven-3.9.11-bin.tar.gz
+tar -xzf apache-maven-3.9.11-bin.tar.gz -C ~/.local/opt
+echo 'export PATH=$HOME/.local/opt/apache-maven-3.9.11/bin:$PATH' >> ~/.bashrc
+source ~/.bashrc &amp;&amp; mvn -v</pre>
+<h3>JUnit 5, JaCoCo y Surefire · no se instalan</h3>
+<p>Se declaran en <code>pom.xml</code> (JUnit 5.13.4, JaCoCo 0.8.14, Surefire 3.5.3). La primera vez que se ejecuta <code>mvn verify</code>, Maven los descarga de Maven Central y los guarda en <code>~/.m2</code>.</p>
+<h3>Node.js 22.20.0 · descarga oficial, sin sudo</h3>
+<pre>curl -LO https://nodejs.org/dist/v22.20.0/node-v22.20.0-linux-x64.tar.xz
+tar -xJf node-v22.20.0-linux-x64.tar.xz -C ~/.local/opt
+echo 'export PATH=$HOME/.local/opt/node-v22.20.0-linux-x64/bin:$PATH' >> ~/.bashrc
+source ~/.bashrc &amp;&amp; node -v</pre>
+<h3>Newman (ejecutor de Postman) · con npm, versión fijada en postman/package.json</h3>
+<pre>cd postman
+npm install          # instala newman 6.2.1 y newman-reporter-htmlextra 1.23.1
+npx newman --version</pre>
+<h3>Playwright y su navegador · con npm</h3>
+<pre>cd e2e
+npm install          # instala @playwright/test 1.55.1
+PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64 npx playwright install chromium</pre>
+<p>La variable es necesaria porque Playwright todavía no reconoce Ubuntu 26.04; se usa el navegador compilado para 24.04.</p>
+<h3>Docker Engine y Docker Compose · con apt</h3>
+<pre>sudo apt install docker.io docker-compose-v2
+sudo usermod -aG docker marcos     # usar docker sin sudo (cerrar sesión y volver a entrar)
+docker --version &amp;&amp; docker compose version</pre>
+</section>
+<section class="anexo2">
+<h2>Anexo C · Git y GitHub: cómo se versiona y cómo se sube</h2>
+<h3>Lo que ya está hecho: Git local en la VM</h3>
+<pre>git init                      # crear el repositorio
+git add -A                    # preparar todos los cambios
+git commit -m "mensaje"       # guardar una versión (el proyecto tiene 27 commits en la rama main)
+git log --oneline             # ver el historial</pre>
+<div class="ojo"><b>Importante:</b> el proyecto todavía <b>no está subido a GitHub</b>. El archivo de integración continua (<code>.github/workflows/ci.yml</code>) está listo, pero GitHub Actions solo se ejecuta cuando el repositorio está en GitHub. Para que la diapositiva 19 sea real, hay que hacer estos pasos antes de exponer.</div>
+<h3>Paso 1 · Crear una llave SSH en la VM y registrarla en GitHub</h3>
+<pre>ssh-keygen -t ed25519 -C "mdgbarajas123@gmail.com"     # Enter a todo
+cat ~/.ssh/id_ed25519.pub                               # copiar el texto que muestra</pre>
+<p>En github.com: <b>Settings → SSH and GPG keys → New SSH key</b>, pegar el texto y guardar. Probar la conexión:</p>
+<pre>ssh -T git@github.com          # responde: Hi USUARIO! You've successfully authenticated</pre>
+<h3>Paso 2 · Crear el repositorio vacío en GitHub</h3>
+<p>En github.com: <b>New repository</b> → nombre <code>crm-pymes</code> → sin README ni .gitignore → <b>Create repository</b>.</p>
+<h3>Paso 3 · Conectar el repositorio local y subirlo</h3>
+<pre>cd ~/proyectos/nuevas-tecnologias/crm-pymes
+git remote add origin git@github.com:USUARIO/crm-pymes.git
+git push -u origin main</pre>
+<h3>Paso 4 · Ver la integración continua</h3>
+<p>En el repositorio, pestaña <b>Actions</b>: aparece “CI - Pruebas CRM PyMEs” ejecutándose. Al terminar, en <b>Artifacts</b> se descargan los reportes (JaCoCo, Surefire, Newman, Playwright). Desde ahí, cada <code>git push</code> vuelve a correr todo.</p>
+<h3>Qué hace ci.yml, paso a paso</h3>
+<table><tr><th style="width:34%">Paso del workflow</th><th>Qué hace</th></tr>
+<tr><td><code>on: push / pull_request</code></td><td>Se dispara en cada push a main y en cada pull request.</td></tr>
+<tr><td><code>actions/checkout</code></td><td>Descarga el código en una máquina Ubuntu limpia de GitHub.</td></tr>
+<tr><td><code>actions/setup-java</code> (Temurin 21)</td><td>Instala Java 21 y guarda en caché las dependencias de Maven.</td></tr>
+<tr><td><code>mvn -B -ntp verify</code></td><td>JUnit (121 pruebas) y JaCoCo con el mínimo de 70 %.</td></tr>
+<tr><td><code>actions/setup-node</code> (22)</td><td>Instala Node.js.</td></tr>
+<tr><td><code>./scripts/ejecutar-postman.sh</code></td><td>Levanta la app y corre Newman con la colección de Postman.</td></tr>
+<tr><td><code>npm ci</code> · <code>npx playwright install --with-deps chromium</code> · <code>npx playwright test</code></td><td>Instala Playwright y su navegador y corre las 17 pruebas de punta a punta.</td></tr>
+<tr><td><code>actions/upload-artifact</code></td><td>Guarda los reportes como evidencia, aunque alguna prueba falle.</td></tr>
+</table>
+
+<h2 style="margin-top:12px">Anexo D · Cómo se conecta todo</h2>
+<table><tr><th style="width:22%">Conexión</th><th style="width:40%">Cómo funciona</th><th>Dónde está configurada</th></tr>
+<tr><td><b>PC → VM (SSH)</b></td><td>Conexión cifrada con llave, sin contraseña. <code>dev-lab.mshome.net</code> es el nombre que Hyper-V le da a la VM en su red interna.</td><td>En el PC: <code>~/.ssh/config</code> (Host dev-lab, usuario marcos). En la VM: <code>~/.ssh/authorized_keys</code>.</td></tr>
+<tr><td><b>Túnel SSH</b></td><td>El firewall (ufw) de la VM bloquea los puertos. El túnel lleva 8080, 3000 y 9090 al PC por dentro de la conexión SSH.</td><td><code>ssh -N -L 8080:localhost:8080 -L 3000:localhost:3000 -L 9090:localhost:9090 dev-lab</code></td></tr>
+<tr><td><b>VS Code → VM</b></td><td>La extensión Remote-SSH usa la misma configuración SSH: se edita y se abre la terminal directamente en la VM.</td><td>VS Code → Remote-SSH → dev-lab.</td></tr>
+<tr><td><b>Red de Docker</b></td><td>Compose crea una red interna donde cada contenedor se encuentra por su nombre de servicio.</td><td><code>docker-compose.yml</code></td></tr>
+<tr><td><b>Prometheus → CRM</b></td><td>Cada 5 segundos pide <code>http://crm:8080/metrics</code> y evalúa las 5 reglas de alerta.</td><td><code>monitoreo/prometheus/prometheus.yml</code> y <code>alertas.yml</code></td></tr>
+<tr><td><b>Grafana → Prometheus</b></td><td>Consulta <code>http://prometheus:9090</code> y dibuja el tablero de 12 paneles. Se configura sola al arrancar.</td><td><code>monitoreo/grafana/provisioning/</code></td></tr>
+<tr><td><b>Docker → CRM (salud)</b></td><td>Cada 10 segundos comprueba que el puerto 8080 responda y marca el contenedor como healthy.</td><td><code>docker-compose.yml</code> (healthcheck)</td></tr>
+<tr><td><b>Datos persistentes</b></td><td>Los volúmenes guardan auditoría, métricas y Grafana aunque se borren los contenedores.</td><td>Volúmenes <code>crm-registros</code>, <code>prometheus-datos</code>, <code>grafana-datos</code></td></tr>
+</table>
+</section>
 </body></html>
