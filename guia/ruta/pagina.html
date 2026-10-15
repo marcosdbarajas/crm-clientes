@@ -1,0 +1,96 @@
+<title>Comandos de la demostración</title>
+<style>
+/* Lista vertical de pasos; cada bloque de código con su botón Copiar */
+:root{--bg:#f5f7fb;--card:#ffffff;--fg:#1b2333;--muted:#5b6578;--line:#dde3ee;--code:#0f1729;--codefg:#e3e9f5;--accent:#2457d6;--ok:#15803d;--okbg:#e7f6ec;
+--v1:#1e3a8a;--v2:#6d28d9;--v3:#475569;--nav:#15803d;--w:#e9edf4;--wfg:#334155;
+--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1220;--card:#151c2e;--fg:#e6eaf3;--muted:#9aa5bb;--line:#26304a;--code:#070b15;--codefg:#dbe4f6;--accent:#7aa2ff;--ok:#4ade80;--okbg:#12301f;--v1:#3b5bd9;--v2:#8b5cf6;--v3:#64748b;--nav:#16a34a;--w:#222b40;--wfg:#c7d0e0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1220;--card:#151c2e;--fg:#e6eaf3;--muted:#9aa5bb;--line:#26304a;--code:#070b15;--codefg:#dbe4f6;--accent:#7aa2ff;--ok:#4ade80;--okbg:#12301f;--v1:#3b5bd9;--v2:#8b5cf6;--v3:#64748b;--nav:#16a34a;--w:#222b40;--wfg:#c7d0e0;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.45;margin:0;padding-inline:16px;padding-block:24px 60px}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:18px;width:100%}
+header h1{font-size:1.6rem;margin:0 0 4px;text-wrap:balance}
+header p{margin:0;color:var(--muted)}
+.leyenda{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:.75rem;font-weight:600;border-radius:999px;padding:2px 10px;white-space:nowrap;color:#fff}
+.chip.W{background:var(--w);color:var(--wfg)}.chip.V1{background:var(--v1)}.chip.V2{background:var(--v2)}.chip.V3{background:var(--v3)}.chip.NAV{background:var(--nav)}
+.barra{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;background:var(--bg);padding-block:8px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
+.prog{flex:1;height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.barra span{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.barra button{font:inherit;font-size:.8rem;background:none;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:3px 9px;cursor:pointer}
+h2{font-size:1.05rem;margin:10px 0 0;color:var(--accent)}
+.paso{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px}
+.paso.hecho{border-color:var(--ok)}
+.num{width:28px;height:28px;border-radius:7px;background:var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;font-variant-numeric:tabular-nums}
+.paso.hecho .num{background:var(--ok);color:var(--card)}
+.cuerpo{min-width:0;display:flex;flex-direction:column;gap:6px}
+.tit{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.tit b{font-size:1rem}
+.que{color:var(--muted);font-size:.9rem}
+.bloque{position:relative;background:var(--code);border-radius:8px}
+.bloque pre{margin:0;padding:10px 100px 10px 12px;color:var(--codefg);font-family:var(--mono);font-size:.82rem;line-height:1.5;overflow-x:auto;white-space:pre}
+.copiar{position:absolute;top:7px;right:7px;font:600 .8rem var(--sans);background:var(--accent);color:#fff;border:0;border-radius:6px;padding:5px 11px;cursor:pointer}
+.copiar.ok{background:var(--ok)}
+.copiar:focus-visible,.barra button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ver{font-size:.8rem;color:var(--ok)}
+.ver code{font-family:var(--mono);background:var(--okbg);padding:1px 5px;border-radius:4px;word-break:break-all}
+@media (prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<div class="wrap">
+<header><h1>Comandos de la demostración · CRM PyMEs</h1>
+<p>Haz clic en <b>Copiar</b>, pega en la ventana que indica la etiqueta (clic derecho o Ctrl + V) y presiona Enter.</p></header>
+<div class="leyenda"><span class="chip V1">Ventana 1 · VM</span><span class="chip V2">Ventana 2 · túnel</span><span class="chip V3">Ventana 3 · CMD</span><span class="chip NAV">Navegador + ventana 1</span><span class="chip W">Windows</span></div>
+<div class="barra"><div class="prog"><i id="prog"></i></div><span id="cuenta">0 de 0</span><button id="reiniciar" type="button">Reiniciar</button></div>
+<main id="pasos" class="wrap"></main>
+</div>
+<script>
+const FASES = __DATOS__;
+const ETQ = {W:'Windows',V1:'Ventana 1 · VM',V2:'Ventana 2 · túnel',V3:'Ventana 3 · CMD',NAV:'Navegador + ventana 1'};
+const SALTO = String.fromCharCode(10);
+let hechos = {};
+try { hechos = JSON.parse(localStorage.getItem('demo-hechos') || '{}'); } catch (e) {}
+const guardar = () => { try { localStorage.setItem('demo-hechos', JSON.stringify(hechos)); } catch (e) {} };
+const el = (tag, cls, txt) => { const x = document.createElement(tag); if (cls) x.className = cls; if (txt != null) x.textContent = txt; return x; };
+const cont = document.getElementById('pasos');
+let n = 0;
+FASES.forEach(([fase, pasos]) => {
+  cont.appendChild(el('h2', null, fase));
+  pasos.forEach(([v, titulo, que, cmds, ver]) => {
+    const id = ++n;
+    const p = el('div', 'paso'); p.dataset.id = id;
+    p.appendChild(el('div', 'num', id));
+    const c = el('div', 'cuerpo');
+    const t = el('div', 'tit'); t.appendChild(el('b', null, titulo)); t.appendChild(el('span', 'chip ' + v, ETQ[v])); c.appendChild(t);
+    c.appendChild(el('div', 'que', que));
+    if (cmds.length) {
+      const b = el('div', 'bloque'); const pre = el('pre', null, cmds.join(SALTO)); b.appendChild(pre);
+      const btn = el('button', 'copiar', 'Copiar'); btn.type = 'button';
+      btn.addEventListener('click', () => copiar(pre, btn, id));
+      b.appendChild(btn); c.appendChild(b);
+    } else {
+      const btn = el('button', 'copiar', 'Marcar como hecho'); btn.type = 'button'; btn.style.position = 'static'; btn.style.alignSelf = 'flex-start';
+      btn.addEventListener('click', () => marcar(id)); c.appendChild(btn);
+    }
+    if (ver) { const d = el('div', 'ver', 'Verás: '); d.appendChild(el('code', null, ver)); c.appendChild(d); }
+    p.appendChild(c); cont.appendChild(p);
+  });
+});
+function marcar(id) { hechos[id] = 1; guardar(); pintar(); }
+function pintar() {
+  document.querySelectorAll('.paso').forEach(p => p.classList.toggle('hecho', !!hechos[p.dataset.id]));
+  const k = Object.keys(hechos).length;
+  document.getElementById('cuenta').textContent = k + ' de ' + n + ' pasos';
+  document.getElementById('prog').style.width = (100 * k / n) + '%';
+}
+function seleccionar(pre) { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+function copiar(pre, btn, id) {
+  const listo = (txt) => { btn.textContent = txt; btn.classList.add('ok'); setTimeout(() => { btn.textContent = 'Copiar'; btn.classList.remove('ok'); }, 1600); marcar(id); };
+  const respaldo = () => { seleccionar(pre); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} listo(ok ? 'Copiado ✓' : 'Usa Ctrl + C'); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(pre.textContent).then(() => listo('Copiado ✓'), respaldo);
+  else respaldo();
+}
+document.getElementById('reiniciar').addEventListener('click', () => { hechos = {}; guardar(); pintar(); });
+pintar();
+</script>
