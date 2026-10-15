@@ -1,0 +1,173 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Demostración técnica</title>
+<style>
+@page{size:Letter;margin:11mm 14mm}
+body{font-family:"DejaVu Sans",sans-serif;font-size:9.1pt;color:#1f2937;line-height:1.32;margin:0}
+header{border-bottom:3px solid #2563eb;padding-bottom:7px;margin-bottom:10px}
+h1{font-size:17pt;margin:0;color:#1e3a8a}
+.sub{color:#475569;font-size:9pt;margin-top:2px}
+h2{font-size:12.5pt;color:#fff;background:#1e3a8a;border-radius:6px;padding:5px 10px;margin:11px 0 5px;break-after:avoid}
+h3{font-size:10pt;color:#1e3a8a;margin:8px 0 2px;break-after:avoid}
+p{margin:2px 0 5px}
+ul{margin:2px 0 6px;padding-left:18px}
+li{margin:1px 0}
+pre{font-family:"DejaVu Sans Mono",monospace;font-size:7.8pt;background:#0f172a;color:#e2e8f0;border-radius:5px;padding:6px 9px;margin:3px 0 6px;white-space:pre-wrap;break-inside:avoid;line-height:1.4}
+pre .c{color:#94a3b8}
+code{font-family:"DejaVu Sans Mono",monospace;font-size:8.4pt;background:#f1f5f9;padding:0 3px;border-radius:3px}
+table{width:100%;border-collapse:collapse;font-size:8.6pt;margin:4px 0 8px}
+th{background:#dbeafe;color:#1e3a8a;text-align:left;padding:4px 6px}
+td{border-bottom:1px solid #e5e7eb;padding:3px 6px;vertical-align:top}
+.por{background:#eff6ff;border-left:4px solid #2563eb;border-radius:4px;padding:6px 10px;margin:4px 0 6px;break-inside:avoid}
+.mostrar{background:#f0fdf4;border-left:4px solid #16a34a;border-radius:4px;padding:6px 10px;margin:4px 0 6px;break-inside:avoid}
+.ojo{background:#fef3c7;border-left:4px solid #d97706;border-radius:4px;padding:6px 10px;margin:4px 0 6px;break-inside:avoid}
+.orden{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 4px}
+.orden div{border:1px solid #e2e8f0;border-radius:6px;padding:6px 8px;font-size:8.6pt}
+.orden b{color:#1e3a8a;display:block}
+.salto{break-before:page}
+</style></head><body>
+<header><h1>Demostración técnica: herramientas, código y pruebas</h1>
+<div class="sub">CRM PyMEs · Etapa 4: Pruebas · por qué usé cada herramienta, dónde está el código, qué comandos ejecutar y qué mostrar</div></header>
+
+<h3 style="margin-top:0">Orden sugerido de la demostración</h3>
+<div class="orden">
+<div><b>1. La aplicación</b>Login, contraseña incorrecta, vender 8 con 6.</div>
+<div><b>2. El código que se prueba</b>En qué se basa y dónde está cada cosa.</div>
+<div><b>3. JUnit</b>Dónde está, cómo se escribe una prueba, ejecutarla.</div>
+<div><b>4. Postman + Newman</b>La colección y su ejecución.</div>
+<div><b>5. Playwright</b>Una prueba en el navegador.</div>
+<div><b>6. Todo junto</b>Suite completa e inyección de un defecto.</div>
+</div>
+<div class="ojo"><b>Antes de empezar:</b> en la ventana 1 (conectada a la VM) entra a la carpeta y carga el entorno. Así quedan listos Maven, Node y Playwright:
+<pre>cd ~/proyectos/nuevas-tecnologias/crm-pymes
+source scripts/entorno.sh</pre>En VS Code ten abiertos los archivos que se nombran abajo.</div>
+
+<h2>1 · La aplicación</h2>
+<p>Es un CRM para PyMEs: clientes, inventario y ventas, con inicio de sesión para administrador y vendedor. Se levanta con Docker y se abre en el navegador por el túnel.</p>
+<pre>docker compose up -d --build --wait     <span class="c"># compila y enciende la app, Prometheus y Grafana</span>
+docker compose ps                       <span class="c"># los 3 contenedores arriba; el CRM en (healthy)</span></pre>
+<div class="mostrar"><b>Qué mostrar:</b> abre <code>http://localhost:8080</code>, intenta entrar con <code>admin / admin123</code> (no entra), luego con <code>admin / marcos123</code>. En la pestaña Operación intenta vender 8 teclados (hay 6): sale el error y el stock no cambia. Abre la pestaña Monitoreo en tiempo real.</div>
+
+<h2>2 · El código que se prueba y en qué se basa</h2>
+<p><b>En qué se basa:</b> Java 21 puro, sin frameworks. El servidor web es el <code>HttpServer</code> que trae el propio JDK, y el código está organizado por capas. Elegí no usar Spring para que todo el comportamiento sea visible y se pueda probar sin "magia" de por medio.</p>
+<table><tr><th style="width:34%">Carpeta (src/main/java/com/pymes/crm/)</th><th>Qué contiene</th></tr>
+<tr><td><code>web/</code></td><td>El servidor y las rutas de la API: <code>CrmServidor.java</code> (/api/login, /api/ventas, /api/salud, /metrics...).</td></tr>
+<tr><td><code>seguridad/</code></td><td>Inicio de sesión, contraseñas cifradas (PBKDF2), roles, bloqueo tras 5 intentos: <code>AuthService.java</code>.</td></tr>
+<tr><td><code>servicio/</code></td><td>Reglas del negocio: <code>InventarioService.java</code> (ventas y stock), <code>ValidadorCliente.java</code>.</td></tr>
+<tr><td><code>monitoreo/</code></td><td>Registro de auditoría, detección de ataques y métricas para Prometheus.</td></tr>
+<tr><td><code>repositorio/</code> y <code>modelo/</code></td><td>Los datos: clientes, productos (teclado con 6 unidades...) y ventas.</td></tr>
+<tr><td><code>src/main/resources/public/</code></td><td>La pantalla web: HTML, CSS y JavaScript.</td></tr>
+</table>
+<h3>La regla más importante: InventarioService.java (método vender)</h3>
+<pre>public synchronized Venta vender(long productoId, int cantidad, String vendedor) {
+    if (cantidad &lt;= 0) {
+        throw new ValidacionException("La cantidad debe ser mayor que cero");
+    }
+    Producto producto = productos.buscarPorId(productoId) ...;
+    if (cantidad &gt; producto.stock()) {                     <span class="c">// pedir 8 con 6 en bodega</span>
+        throw new StockInsuficienteException("Stock insuficiente para " + ...);
+    }
+    productos.guardar(producto.conStock(producto.stock() - cantidad));   <span class="c">// solo aquí baja el stock</span>
+    ...
+}</pre>
+<p><code>synchronized</code> hace que dos ventas al mismo tiempo no puedan vender la misma unidad. Esto es exactamente lo que comprueban las pruebas.</p>
+<h2>3 · JUnit 5: pruebas unitarias y de integración</h2>
+<div class="por"><b>Por qué JUnit:</b> es el estándar para probar en Java, lo usan prácticamente todas las empresas y se integra directo con Maven y con la integración continua. Permite probar cada pieza por separado, muy rápido, y también la API con el servidor encendido.</div>
+<h3>Dónde metí JUnit</h3>
+<table><tr><th style="width:42%">Archivo</th><th>Qué es</th></tr>
+<tr><td><code>pom.xml</code></td><td>Aquí se declara JUnit 5.13.4. No se instala: Maven lo descarga solo.</td></tr>
+<tr><td><code>src/test/java/com/pymes/crm/servicio/InventarioServiceTest.java</code></td><td>Unitarias de inventario: vender 8 con 6, cantidades inválidas, ventas simultáneas.</td></tr>
+<tr><td><code>src/test/java/com/pymes/crm/seguridad/AuthServiceTest.java</code></td><td>Unitarias de seguridad: credenciales incorrectas, bloqueo, sesiones.</td></tr>
+<tr><td><code>src/test/java/com/pymes/crm/web/InventarioApiTest.java</code> y <code>SeguridadApiTest.java</code></td><td>Integración: encienden el servidor y llaman a la API real (409, 401, 403).</td></tr>
+</table>
+<p>La carpeta <code>src/test/java</code> es la convención de Maven: todo lo que esté ahí son pruebas, y nunca va en la aplicación final.</p>
+<h3>En el pom.xml</h3>
+<pre>&lt;junit.version&gt;5.13.4&lt;/junit.version&gt;
+...
+&lt;dependency&gt;
+  &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
+  &lt;artifactId&gt;junit-jupiter&lt;/artifactId&gt;
+  &lt;scope&gt;test&lt;/scope&gt;          <span class="c">&lt;!-- solo para las pruebas --&gt;</span>
+&lt;/dependency&gt;</pre>
+<h3>Cómo se ve una prueba: InventarioServiceTest.java</h3>
+<pre>@Test
+@DisplayName("Vender 8 productos cuando solo hay 6 en bodega es rechazado")
+void venderMasQueElStock() {
+    StockInsuficienteException error = assertThrows(StockInsuficienteException.class,
+            () -&gt; inventario.vender(TECLADO, 8, "vendedor"));       <span class="c">// 1. intento vender 8</span>
+    assertEquals("Stock insuficiente para Teclado inalámbrico: solicitadas 8, disponibles 6",
+            error.getMessage());                                    <span class="c">// 2. el mensaje es el correcto</span>
+    assertEquals(6, stockTeclado());                                <span class="c">// 3. el stock sigue en 6</span>
+    assertTrue(inventario.listarVentas().isEmpty());                <span class="c">// 4. no se registró venta</span>
+}</pre>
+<ul><li><code>@Test</code> marca el método como prueba. <code>@DisplayName</code> es el nombre legible que sale en el reporte.</li>
+<li><code>assertThrows</code> exige que el código lance ese error; <code>assertEquals</code> compara lo esperado con lo obtenido. Si algo no coincide, la prueba falla.</li></ul>
+<h3>Una prueba con varios casos: AuthServiceTest.java</h3>
+<pre>@ParameterizedTest(name = "rechaza usuario [{0}] con contraseña [{1}]")
+@CsvSource({"admin, admin123", "admin, Marcos123", "admin, marcos12", "noexiste, marcos123"})
+@DisplayName("No deja entrar con usuario o contraseña incorrectos")
+void credencialesIncorrectas(String usuario, String contrasena) {
+    AutenticacionException error = assertThrows(AutenticacionException.class,
+            () -&gt; auth.iniciarSesion(usuario, contrasena));
+    assertEquals(AuthService.CREDENCIALES_INCORRECTAS, error.getMessage());   <span class="c">// mismo mensaje siempre</span>
+}</pre>
+<p>Una sola prueba corre 4 veces, una por cada fila: contraseña vieja, mayúscula cambiada, incompleta y usuario que no existe.</p>
+<h3>Comandos</h3>
+<pre>mvn test -Dtest="InventarioServiceTest*"    <span class="c"># solo las pruebas de inventario (10 pruebas, ~20 s)</span>
+mvn test -Dtest="AuthServiceTest*"          <span class="c"># solo las de seguridad</span>
+mvn verify                                  <span class="c"># todo: compila, 121 pruebas y cobertura JaCoCo (mín. 70 %)</span></pre>
+<div class="mostrar"><b>Qué mostrar:</b> abre <code>InventarioServiceTest.java</code> en VS Code, explica la prueba de arriba y ejecuta el primer comando: aparece <code>Tests run: 10, Failures: 0</code> y <code>BUILD SUCCESS</code>. Los reportes quedan en <code>target/site/jacoco/index.html</code> (cobertura) y <code>target/reports/surefire.html</code> (resultado de cada prueba).</div>
+<h2>4 · Postman + Newman: pruebas de la API</h2>
+<div class="por"><b>Por qué Postman y Newman:</b> JUnit prueba desde dentro del código; Postman prueba la API desde afuera, como lo haría otro sistema o una app móvil, y es la herramienta más usada en la industria para eso. Newman es el ejecutor oficial de Postman para la consola: corre la misma colección sin abrir ventanas, y así se puede automatizar y meter en la integración continua.</div>
+<h3>Dónde está</h3>
+<table><tr><th style="width:42%">Archivo</th><th>Qué es</th></tr>
+<tr><td><code>postman/generar-coleccion.js</code></td><td>El código que arma la colección: cada petición con sus validaciones.</td></tr>
+<tr><td><code>postman/crm-pymes.postman_collection.json</code></td><td>La colección en formato Postman v2.1 (21 peticiones, 42 validaciones). Se puede importar en Postman.</td></tr>
+<tr><td><code>postman/package.json</code></td><td>Fija las versiones de Newman 6.2.1 y del reporte HTML.</td></tr>
+<tr><td><code>scripts/ejecutar-postman.sh</code></td><td>Enciende la app en el puerto 8086, corre Newman y la apaga.</td></tr>
+</table>
+<h3>Cómo se ve una prueba: generar-coleccion.js</h3>
+<pre>peticion("Vender 8 cuando hay 6 en bodega", "POST", "/api/ventas", {
+  token: "tokenVendedor", formulario: { productoId: "1", cantidad: "8" },
+  pruebas: [estado(409), errorEs("Stock insuficiente para Teclado inalámbrico: solicitadas 8, disponibles 6")] }),
+peticion("El stock sigue en 6 (no quedó negativo)", "GET", "/api/productos",
+  { token: "tokenVendedor", pruebas: stockTeclado(6) }),</pre>
+<p>Cada petición se envía a la API y luego se validan el código de respuesta (409) y el contenido. Van encadenadas: primero se inicia sesión y el token se guarda para las siguientes.</p>
+<h3>Comandos</h3>
+<pre>node postman/generar-coleccion.js     <span class="c"># (re)genera la colección a partir del código</span>
+./scripts/ejecutar-postman.sh         <span class="c"># enciende la app, corre Newman con la colección y genera los reportes</span></pre>
+<div class="mostrar"><b>Qué mostrar:</b> abre <code>generar-coleccion.js</code>, explica la petición de vender 8 y ejecuta el script. Muestra el reporte <code>postman/reportes/newman.html</code>: 21 peticiones, 42 validaciones, 0 fallidas. Si quieres mostrar Postman, importa el archivo <code>.json</code> en web.postman.co.</div>
+
+<h2>5 · Playwright: pruebas en el navegador</h2>
+<div class="por"><b>Por qué Playwright:</b> las pruebas de API no ven la pantalla. Playwright controla un navegador real y hace lo mismo que un usuario. Frente a Selenium o Cypress, espera solo a que los elementos aparezcan (menos pruebas inestables), corre sin ventana y graba video y capturas. Fue la que encontró el error real del CSS.</div>
+<h3>Dónde está</h3>
+<table><tr><th style="width:42%">Archivo</th><th>Qué es</th></tr>
+<tr><td><code>e2e/playwright.config.js</code></td><td>Configuración: enciende la app en el puerto 8085, usa Chromium y guarda capturas y video.</td></tr>
+<tr><td><code>e2e/tests/seguridad.spec.js</code></td><td>5 pruebas de inicio de sesión. También <code>inventario.spec.js</code>, <code>clientes.spec.js</code> y <code>monitoreo.spec.js</code>.</td></tr>
+</table>
+<h3>Cómo se ve una prueba: seguridad.spec.js</h3>
+<pre>test("SEG-01 Con contraseña incorrecta NO deja entrar y muestra el error", async ({ page }) =&gt; {
+  await iniciarSesion(page, { usuario: "admin", contrasena: "admin123" });    <span class="c">// escribe y da clic</span>
+  await expect(page.getByTestId("mensaje-login")).toHaveText("Usuario o contraseña incorrectos");
+  await expect(page.getByTestId("pantalla-app")).toBeHidden();               <span class="c">// el panel NO aparece</span>
+  await page.screenshot({ path: EVIDENCIAS + "07-login-incorrecto.png", fullPage: true });
+});</pre>
+<h3>Comandos</h3>
+<pre>cd e2e
+npx playwright test tests/seguridad.spec.js    <span class="c"># solo las 5 de seguridad (~5 s)</span>
+npx playwright test                            <span class="c"># las 17 pruebas</span>
+cd ..</pre>
+<div class="mostrar"><b>Qué mostrar:</b> abre <code>seguridad.spec.js</code>, explica SEG-01 y ejecuta el primer comando: <code>5 passed</code>. Muestra la captura <code>evidencias/e2e/07-login-incorrecto.png</code>.</div>
+
+<h2>6 · Todo junto y la prueba de que las pruebas sirven</h2>
+<pre>./scripts/ejecutar-pruebas.sh               <span class="c"># JUnit + JaCoCo, Newman y Playwright de una vez (~1 min)</span>
+./scripts/inyectar-defecto.sh inventario    <span class="c"># quita el control de stock: fallan 5; restaura: todo verde</span></pre>
+<div class="mostrar"><b>Qué mostrar:</b> el resumen final (121 pruebas, 93.4 %, 21 peticiones y 42 validaciones, 17 passed) y luego la inyección del defecto: <code>Failures: 5 · BUILD FAILURE</code> y, al restaurar, <code>BUILD SUCCESS</code>.</div>
+
+<h3>Si te preguntan "¿por qué...?"</h3>
+<table><tr><th style="width:36%">Pregunta</th><th>Respuesta corta</th></tr>
+<tr><td>¿Por qué tres herramientas y no una?</td><td>Cada una prueba un nivel: JUnit el código, Newman la API y Playwright la pantalla. Es la pirámide de pruebas.</td></tr>
+<tr><td>¿Por qué Java sin Spring?</td><td>Para que todo el comportamiento esté a la vista en el código y se pueda probar sin configuración oculta.</td></tr>
+<tr><td>¿Por qué Maven?</td><td>Descarga las dependencias, compila, corre las pruebas y mide cobertura con un solo comando.</td></tr>
+<tr><td>¿Por qué Newman y no solo Postman?</td><td>Postman necesita a alguien dando clics; Newman lo ejecuta solo, en la consola o en GitHub Actions.</td></tr>
+<tr><td>¿Por qué Playwright y no Selenium?</td><td>Espera automática, menos pruebas inestables, video y capturas incluidos, y se instala con npm.</td></tr>
+</table>
+</body></html>
