@@ -1,29 +1,46 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Ruta rápida de la demostración</title>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Guía de comandos de la demostración</title>
 <style>
-@page{size:Letter;margin:9mm 11mm}
-body{font-family:"DejaVu Sans",sans-serif;font-size:8.6pt;color:#1f2937;line-height:1.2;margin:0}
-header{border-bottom:3px solid #2563eb;padding-bottom:7px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:flex-end}
-h1{font-size:17pt;margin:0;color:#1e3a8a}
-.sub{color:#475569;font-size:9pt;margin-top:2px}
-.total{background:#1e3a8a;color:#fff;border-radius:8px;padding:5px 12px;font-size:8.5pt;text-align:center}
-.total b{display:block;font-size:15pt}
-main{columns:2;column-gap:14px}
-section{break-inside:avoid;margin-bottom:8px;border:1px solid #e2e8f0;border-radius:8px;overflow:hidden}
-h2{margin:0;font-size:10pt;background:#eff6ff;color:#1e3a8a;padding:4px 8px;display:flex;align-items:center;gap:7px}
+@page{size:Letter;margin:11mm 11mm 13mm 11mm}
+body{font-family:"DejaVu Sans",sans-serif;font-size:8.8pt;color:#1f2937;line-height:1.28;margin:0}
+header{border-bottom:3px solid #2563eb;padding-bottom:7px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:flex-end}
+h1{font-size:16pt;margin:0;color:#1e3a8a}
+.sub{color:#475569;font-size:8.5pt;margin-top:2px}
+.total{background:#1e3a8a;color:#fff;border-radius:8px;padding:5px 12px;font-size:8pt;text-align:center}
+.total b{display:block;font-size:14pt}
+.leyenda{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:9px}
+.leyenda div{border:1px solid #e2e8f0;border-radius:6px;padding:5px 7px;font-size:7.8pt;color:#475569}
+.leyenda b{display:block;margin-bottom:1px}
+section{margin-bottom:8px;border:1px solid #e2e8f0;border-radius:8px;overflow:hidden}
+h2{margin:0;font-size:10pt;background:#eff6ff;color:#1e3a8a;padding:5px 8px;display:flex;align-items:center;gap:7px;break-after:avoid}
 h2 i{font-style:normal;background:#2563eb;color:#fff;border-radius:50%;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:8.5pt}
-h2 em{margin-left:auto;font-style:normal;font-weight:normal;font-size:7.5pt;color:#475569;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:1px 7px;white-space:nowrap}
-.p{display:grid;grid-template-columns:22px 1fr;gap:6px;padding:3px 8px;border-top:1px solid #f1f5f9}
-.n{background:#dbeafe;color:#1e3a8a;font-weight:bold;border-radius:5px;text-align:center;font-size:8pt;height:16px;line-height:16px}
-.p b{display:block;color:#111827}
-.p span{color:#4b5563;font-size:8pt}
+.p{display:grid;grid-template-columns:22px 1fr;gap:7px;padding:5px 8px;border-top:1px solid #f1f5f9;break-inside:avoid}
+.n{background:#dbeafe;color:#1e3a8a;font-weight:bold;border-radius:5px;text-align:center;font-size:8pt;height:17px;line-height:17px}
+.t{display:flex;align-items:center;gap:8px}
+.t b{color:#111827;font-size:9.2pt}
+.d{font-size:7.3pt;border-radius:10px;padding:1px 8px;white-space:nowrap;font-weight:bold}
+.d.w{background:#f1f5f9;color:#334155;border:1px solid #cbd5e1}
+.d.v1{background:#1e3a8a;color:#fff}
+.d.v2{background:#7c3aed;color:#fff}
+.d.v3{background:#475569;color:#fff}
+.d.nav{background:#16a34a;color:#fff}
+.q{color:#4b5563;margin:1px 0 3px}
+pre{margin:2px 0 3px;background:#0f172a;color:#e2e8f0;border-radius:5px;padding:5px 8px;font-family:"DejaVu Sans Mono",monospace;font-size:7.6pt;line-height:1.35;white-space:pre-wrap;word-break:break-all}
+.ver{font-size:7.6pt;color:#166534}
+.ver code{font-family:"DejaVu Sans Mono",monospace;background:#f0fdf4;padding:0 3px;border-radius:3px;color:#14532d}
 .cierre h2{background:#f0fdf4;color:#166534}
 .cierre h2 i{background:#16a34a}
 .cierre .n{background:#dcfce7;color:#166534}
-.pie{margin-top:4px;font-size:8pt;color:#64748b;text-align:center}
+.aviso{background:#fef3c7;border-left:4px solid #d97706;border-radius:4px;padding:6px 9px;font-size:8pt;margin-bottom:9px}
 </style></head><body>
-<header><div><h1>Ruta rápida de la demostración</h1>
-<div class="sub">CRM PyMEs · desde encender la VM hasta simular ataques · Etapa 4: Pruebas</div></div>
+<header><div><h1>Guía de comandos de la demostración</h1>
+<div class="sub">CRM PyMEs · qué pegar y en qué ventana, desde encender la VM hasta simular ataques</div></div>
 <div class="total"><b>{{TOTAL}}</b>pasos</div></header>
+<div class="leyenda">
+<div><b style="color:#1e3a8a">■ Ventana 1 · VM</b>CMD conectada con ssh dev-lab. Aquí va casi todo.</div>
+<div><b style="color:#7c3aed">■ Ventana 2 · túnel</b>Segunda CMD con el túnel. Se deja abierta y quieta.</div>
+<div><b style="color:#475569">■ Ventana 3 · CMD</b>Tercera CMD de Windows, solo para abrir páginas.</div>
+<div><b style="color:#16a34a">■ Navegador</b>CRM, Grafana y Prometheus.</div>
+</div>
+<div class="aviso"><b>Cómo pegar:</b> copia el bloque negro completo y pégalo con clic derecho (o Ctrl + V) en la ventana indicada; luego presiona Enter. Si un comando ocupa varias líneas, cada línea que termina en <code>\</code> continúa en la siguiente: pégalas todas juntas.</div>
 <main>{{CUERPO}}</main>
-<div class="pie">Los comandos de cada paso están en la Guía Paso a Paso (mismo número). Usuarios: admin / marcos123 · vendedor / marcos123 · Grafana admin / marcos123</div>
 </body></html>
