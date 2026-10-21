@@ -1,0 +1,68 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Instalación de herramientas</title>
+<style>
+@page{size:Letter;margin:11mm 14mm}
+body{font-family:"DejaVu Sans",sans-serif;font-size:9.2pt;color:#1f2937;line-height:1.32;margin:0}
+header{border-bottom:3px solid #2563eb;padding-bottom:6px;margin-bottom:8px}
+h1{font-size:16pt;margin:0;color:#1e3a8a}
+.sub{color:#475569;font-size:8.8pt;margin-top:2px}
+.b{display:grid;grid-template-columns:150px 1fr;gap:10px;padding:5px 0;border-bottom:1px solid #e5e7eb;break-inside:avoid}
+.b h2{font-size:10pt;margin:0;color:#1e3a8a}
+.b h2 small{display:block;font-weight:normal;color:#64748b;font-size:7.8pt;margin-top:1px}
+.b p{margin:0 0 3px;color:#374151;font-size:8.6pt}
+pre{font-family:"DejaVu Sans Mono",monospace;font-size:7.7pt;background:#0f172a;color:#e2e8f0;border-radius:5px;padding:5px 8px;margin:0;white-space:pre-wrap;line-height:1.38}
+pre .c{color:#94a3b8}
+code{font-family:"DejaVu Sans Mono",monospace;font-size:8pt;background:#f1f5f9;padding:0 3px;border-radius:3px}
+.nota{margin-top:8px;background:#fef3c7;border-left:4px solid #d97706;border-radius:4px;padding:6px 10px;font-size:8.6pt}
+</style></head><body>
+<header><h1>Cómo se instaló cada herramienta del proyecto</h1>
+<div class="sub">CRM PyMEs · todo dentro de la VM Ubuntu 26.04 (dev-lab) · comandos y versiones usados en este proyecto</div></header>
+
+<div class="b"><h2>Java 25<small>OpenJDK · con apt</small></h2><div>
+<p>Instalado el 5 de octubre con el gestor de paquetes de Ubuntu. El proyecto compila para Java 21.</p>
+<pre>sudo apt install -y openjdk-25-jdk
+java -version</pre></div></div>
+
+<div class="b"><h2>Maven 3.9.11<small>descarga oficial · sin sudo</small></h2><div>
+<p>Descargado de Apache en la carpeta del usuario, sin permisos de administrador.</p>
+<pre>mkdir -p ~/.local/opt &amp;&amp; cd ~/.local/opt
+curl -fsSL https://archive.apache.org/dist/maven/maven-3/3.9.11/binaries/apache-maven-3.9.11-bin.tar.gz | tar xz
+echo 'export PATH="$HOME/.local/opt/apache-maven-3.9.11/bin:$PATH"' &gt;&gt; ~/.bashrc
+source ~/.bashrc &amp;&amp; mvn -v</pre></div></div>
+
+<div class="b"><h2>JUnit 5.13.4 · JaCoCo 0.8.14 · Surefire 3.5.3<small>no se instalan</small></h2><div>
+<p>Están declarados en el <code>pom.xml</code>. La primera vez que se ejecuta Maven, los descarga de Maven Central y los guarda en <code>~/.m2</code>.</p>
+<pre>cd ~/proyectos/nuevas-tecnologias/crm-pymes
+mvn verify          <span class="c"># descarga JUnit, JaCoCo y Surefire, compila y corre las pruebas</span></pre></div></div>
+
+<div class="b"><h2>Node.js 22.20.0<small>descarga oficial · sin sudo</small></h2><div>
+<p>Necesario para Newman y Playwright. Descargado de nodejs.org en la carpeta del usuario.</p>
+<pre>cd ~/.local/opt
+curl -fsSL https://nodejs.org/dist/v22.20.0/node-v22.20.0-linux-x64.tar.xz | tar xJ
+echo 'export PATH="$HOME/.local/opt/node-v22.20.0-linux-x64/bin:$PATH"' &gt;&gt; ~/.bashrc
+source ~/.bashrc &amp;&amp; node -v &amp;&amp; npm -v</pre></div></div>
+
+<div class="b"><h2>Newman 6.2.1<small>ejecutor de Postman · con npm</small></h2><div>
+<p>Las versiones (Newman y su reporte HTML 1.23.1) están fijadas en <code>postman/package.json</code>.</p>
+<pre>cd ~/proyectos/nuevas-tecnologias/crm-pymes/postman
+npm install
+npx newman --version</pre></div></div>
+
+<div class="b"><h2>Playwright 1.55.1<small>con npm + navegador Chromium</small></h2><div>
+<p>La versión está fijada en <code>e2e/package.json</code>. La variable es necesaria porque Playwright aún no reconoce Ubuntu 26.04.</p>
+<pre>cd ~/proyectos/nuevas-tecnologias/crm-pymes/e2e
+npm install
+PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64 npx playwright install chromium</pre></div></div>
+
+<div class="b"><h2>Docker 29.1.3 + Compose 2.40.3<small>con apt</small></h2><div>
+<p>Instalado el 14 de octubre. Agregar el usuario al grupo docker permite usarlo sin sudo (hay que cerrar sesión y volver a entrar).</p>
+<pre>sudo apt install -y docker.io docker-compose-v2
+sudo usermod -aG docker marcos
+docker --version &amp;&amp; docker compose version</pre></div></div>
+
+<div class="b"><h2>Prometheus 3.5.0 · Grafana 12.1.1<small>no se instalan</small></h2><div>
+<p>Docker descarga sus imágenes oficiales (<code>prom/prometheus:v3.5.0</code> y <code>grafana/grafana:12.1.1</code>) la primera vez que se levanta el proyecto.</p>
+<pre>cd ~/proyectos/nuevas-tecnologias/crm-pymes
+docker compose up -d --build --wait</pre></div></div>
+
+<div class="nota"><b>Para no repetir el PATH en cada terminal:</b> <code>source scripts/entorno.sh</code> carga Maven, Node y la variable de Playwright. <b>En el PC con Windows no se instaló nada</b>: solo se usan SSH (que ya trae Windows), el navegador y VS Code.</div>
+</body></html>
