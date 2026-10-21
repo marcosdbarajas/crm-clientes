@@ -1,0 +1,61 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Comandos del ciclo de vida</title>
+<style>
+@page{size:Letter;margin:9mm 12mm}
+body{font-family:"DejaVu Sans",sans-serif;font-size:8.8pt;color:#1f2937;line-height:1.27;margin:0}
+h1{font-size:15pt;margin:0 0 2px;color:#1e3a8a}
+.sub{color:#475569;font-size:8.6pt;margin-bottom:8px;border-bottom:3px solid #2563eb;padding-bottom:6px}
+h2{font-size:10.5pt;color:#fff;background:#1e3a8a;border-radius:5px;padding:4px 9px;margin:7px 0 4px}
+pre{font-family:"DejaVu Sans Mono",monospace;font-size:8pt;background:#0f172a;color:#e2e8f0;border-radius:5px;padding:6px 9px;margin:3px 0 4px;white-space:pre-wrap;line-height:1.38}
+pre .c{color:#94a3b8}
+table{width:100%;border-collapse:collapse}
+th{background:#dbeafe;color:#1e3a8a;text-align:left;padding:4px 6px;font-size:8.6pt}
+td{border-bottom:1px solid #e5e7eb;padding:3px 6px;vertical-align:top;font-size:8.4pt}
+td:first-child{font-weight:bold;color:#1e3a8a;width:13%;white-space:nowrap}
+td:nth-child(2){width:33%}
+code{font-family:"DejaVu Sans Mono",monospace;font-size:8pt;background:#f1f5f9;padding:0 3px;border-radius:3px}
+.nota{margin-top:7px;background:#fef3c7;border-left:4px solid #d97706;border-radius:4px;padding:6px 10px;font-size:8.6pt}
+</style></head><body>
+<h1>Comandos del ciclo de vida · CRM PyMEs</h1>
+<div class="sub">Las 8 etapas DevOps, ejecutables desde la terminal de VS Code (conectada a la VM dev-lab)</div>
+
+<h2>Antes de empezar</h2>
+<pre><span class="c"># Ventana 1 (CMD de Windows): entrar a la VM y a la carpeta del proyecto</span>
+ssh dev-lab
+cd ~/proyectos/nuevas-tecnologias/crm-pymes
+source scripts/entorno.sh
+docker compose up -d --build --wait      <span class="c"># desarrollo :8080 · Prometheus :9090 · Grafana :3000 · registro :5000</span>
+
+<span class="c"># Ventana 2 (otra CMD de Windows): túnel para ver las páginas en el navegador</span>
+ssh -N -L 8080:localhost:8080 -L 8081:localhost:8081 -L 3000:localhost:3000 -L 9090:localhost:9090 dev-lab</pre>
+
+<h2>Las 8 etapas</h2>
+<table><tr><th>Etapa</th><th>Comando</th><th>Qué hace</th></tr>
+<tr><td>1 · Plan</td><td><code>./scripts/ciclo.sh plan</code></td><td>Muestra el tablero de Trello, el plan de pruebas y los casos de seguridad e inventario.</td></tr>
+<tr><td>2 · Code</td><td><code>./scripts/ciclo.sh code</code></td><td>Historial de Git, líneas de código por parte y las capas de la aplicación.</td></tr>
+<tr><td>3 · Build</td><td><code>./scripts/ciclo.sh build</code></td><td>Compila el jar con Maven y construye la imagen Docker.</td></tr>
+<tr><td>4 · Test</td><td><code>./scripts/ciclo.sh test</code></td><td>JUnit + JaCoCo (121 pruebas, 93.4 %), Newman (42 validaciones) y Playwright (17).</td></tr>
+<tr><td>5 · Release</td><td><code>./scripts/ciclo.sh release</code></td><td>Pasa las pruebas, publica la imagen en el registro privado, crea la etiqueta Git y guarda jar, huella SHA-256 y notas en <code>releases/</code>.</td></tr>
+<tr><td>6 · Deploy</td><td><code>./scripts/ciclo.sh deploy</code></td><td>Despliega la versión publicada en producción (:8081), hace 4 pruebas de humo y vuelve atrás sola si fallan.</td></tr>
+<tr><td>7 · Operate</td><td><code>./scripts/ciclo.sh operate</code></td><td>Estado y salud de los servicios, CPU y RAM, historial de despliegues y copia de seguridad.</td></tr>
+<tr><td>8 · Monitor</td><td><code>./scripts/ciclo.sh monitor</code></td><td>Ataca producción y muestra las alertas de Prometheus activándose.</td></tr>
+<tr><td>Todas</td><td><code>./scripts/ciclo.sh todo</code></td><td>Ejecuta las 8 etapas en orden.</td></tr>
+</table>
+
+<h2>Comandos de operación útiles</h2>
+<pre>./scripts/operar.sh estado                 <span class="c"># estado, salud, versión y recursos</span>
+./scripts/operar.sh logs 10                <span class="c"># últimos 10 eventos de auditoría de producción</span>
+./scripts/operar.sh respaldo               <span class="c"># copia de seguridad de la auditoría</span>
+./scripts/operar.sh reiniciar              <span class="c"># reinicia producción y comprueba que vuelve sana</span>
+./scripts/desplegar.sh 1.0.0-37            <span class="c"># desplegar (o volver a) una versión concreta</span>
+docker compose -f docker-compose.produccion.yml down     <span class="c"># apagar producción</span>
+docker compose down                                       <span class="c"># apagar desarrollo, monitoreo y registro</span></pre>
+
+<h2>Dónde ver cada cosa</h2>
+<table><tr><th>Página</th><th>Dirección</th><th>Usuario</th></tr>
+<tr><td>Desarrollo</td><td><code>http://localhost:8080</code></td><td>admin / marcos123 · vendedor / marcos123</td></tr>
+<tr><td>Producción</td><td><code>http://localhost:8081</code></td><td>admin / marcos123</td></tr>
+<tr><td>Grafana</td><td><code>http://localhost:3000</code></td><td>admin / marcos123</td></tr>
+<tr><td>Prometheus</td><td><code>http://localhost:9090/alerts</code></td><td>sin usuario</td></tr>
+</table>
+<div class="nota"><b>En VS Code sin escribir comandos:</b> menú <b>Terminal → Ejecutar tarea…</b> y elegir “Etapa 1 · Plan” … “Etapa 8 · Monitor” o “Ciclo completo”. <b>Release</b> exige que no haya cambios sin guardar en Git.</div>
+</body></html>
