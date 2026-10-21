@@ -1,0 +1,29 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Instalación resumida</title>
+<style>
+@page{size:Letter;margin:14mm 15mm}
+body{font-family:"DejaVu Sans",sans-serif;font-size:9.6pt;color:#1f2937;line-height:1.35;margin:0}
+h1{font-size:15pt;margin:0 0 2px;color:#1e3a8a}
+.sub{color:#475569;font-size:8.8pt;margin-bottom:10px}
+table{width:100%;border-collapse:collapse}
+th{background:#1e3a8a;color:#fff;text-align:left;padding:5px 7px;font-size:9pt}
+td{border-bottom:1px solid #e5e7eb;padding:6px 7px;vertical-align:top}
+td:first-child{font-weight:bold;color:#1e3a8a;width:16%}
+td:nth-child(2){width:46%}
+code{font-family:"DejaVu Sans Mono",monospace;font-size:7.9pt;background:#f1f5f9;padding:1px 3px;border-radius:3px;word-break:break-all}
+.pie{margin-top:10px;font-size:8.8pt;color:#475569}
+</style></head><body>
+<h1>Herramientas instaladas: comando y para qué</h1>
+<div class="sub">CRM PyMEs · todo se instaló dentro de la VM Ubuntu (dev-lab); en Windows no se instaló nada.</div>
+<table>
+<tr><th>Herramienta</th><th>Comando</th><th>Para qué</th></tr>
+<tr><td>Java 25</td><td><code>sudo apt install -y openjdk-25-jdk</code></td><td>Lenguaje de la aplicación y de las pruebas JUnit.</td></tr>
+<tr><td>Maven 3.9.11</td><td><code>curl -fsSL https://archive.apache.org/dist/maven/maven-3/3.9.11/binaries/apache-maven-3.9.11-bin.tar.gz | tar xz</code></td><td>Compilar el proyecto y ejecutar las pruebas con un solo comando (<code>mvn verify</code>).</td></tr>
+<tr><td>JUnit 5 y JaCoCo</td><td>No se instalan: van en el <code>pom.xml</code> y Maven los descarga.</td><td>JUnit: pruebas unitarias y de integración. JaCoCo: medir la cobertura.</td></tr>
+<tr><td>Node.js 22</td><td><code>curl -fsSL https://nodejs.org/dist/v22.20.0/node-v22.20.0-linux-x64.tar.xz | tar xJ</code></td><td>Requisito para ejecutar Newman y Playwright.</td></tr>
+<tr><td>Newman</td><td><code>cd postman &amp;&amp; npm install</code></td><td>Ejecutar la colección de Postman desde la consola: pruebas de la API.</td></tr>
+<tr><td>Playwright</td><td><code>cd e2e &amp;&amp; npm install &amp;&amp; npx playwright install chromium</code></td><td>Probar la aplicación en un navegador real, como un usuario.</td></tr>
+<tr><td>Docker y Compose</td><td><code>sudo apt install -y docker.io docker-compose-v2</code></td><td>Levantar la app, Prometheus y Grafana en contenedores con un comando.</td></tr>
+<tr><td>Prometheus y Grafana</td><td>No se instalan: Docker descarga sus imágenes con <code>docker compose up</code>.</td><td>Monitorear la app en tiempo real y alertar ataques.</td></tr>
+</table>
+<div class="pie">Maven y Node se descargaron en <code>~/.local/opt</code> (sin permisos de administrador) y se agregaron al PATH en <code>~/.bashrc</code>.</div>
+</body></html>
