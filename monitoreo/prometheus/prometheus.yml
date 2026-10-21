@@ -13,3 +13,10 @@ scrape_configs:
       - targets: ["crm:8080"]
         labels:
           aplicacion: crm-pymes
+  - job_name: crm-produccion
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["crm-produccion:8080"]
+        labels:
+          aplicacion: crm-pymes
+          entorno: produccion

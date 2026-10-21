@@ -1,0 +1,119 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Etapa 1 · Plan",
+      "type": "shell",
+      "command": "./scripts/ciclo.sh plan",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "focus": true
+      }
+    },
+    {
+      "label": "Etapa 2 · Code",
+      "type": "shell",
+      "command": "./scripts/ciclo.sh code",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "focus": true
+      }
+    },
+    {
+      "label": "Etapa 3 · Build",
+      "type": "shell",
+      "command": "./scripts/ciclo.sh build",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "focus": true
+      }
+    },
+    {
+      "label": "Etapa 4 · Test",
+      "type": "shell",
+      "command": "./scripts/ciclo.sh test",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "focus": true
+      }
+    },
+    {
+      "label": "Etapa 5 · Release",
+      "type": "shell",
+      "command": "./scripts/ciclo.sh release",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "focus": true
+      }
+    },
+    {
+      "label": "Etapa 6 · Deploy",
+      "type": "shell",
+      "command": "./scripts/ciclo.sh deploy",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "focus": true
+      }
+    },
+    {
+      "label": "Etapa 7 · Operate",
+      "type": "shell",
+      "command": "./scripts/ciclo.sh operate",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "focus": true
+      }
+    },
+    {
+      "label": "Etapa 8 · Monitor",
+      "type": "shell",
+      "command": "./scripts/ciclo.sh monitor",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "focus": true
+      }
+    },
+    {
+      "label": "Ciclo completo (las 8 etapas)",
+      "type": "shell",
+      "command": "./scripts/ciclo.sh todo",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "focus": true
+      }
+    },
+    {
+      "label": "Levantar entorno (Docker)",
+      "type": "shell",
+      "command": "docker compose up -d --build --wait && docker compose ps",
+      "problemMatcher": []
+    }
+  ]
+}

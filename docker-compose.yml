@@ -1,5 +1,7 @@
-# Etapas 6, 7 y 8: despliegue del CRM + monitoreo con Prometheus y Grafana.
-#   docker compose up -d --build     ->  CRM :8080 · Prometheus :9090 · Grafana :3000
+# Entorno de desarrollo: CRM + monitoreo (Prometheus, Grafana) + registro de imágenes (Release).
+#   docker compose up -d --build --wait  ->  CRM :8080 · Prometheus :9090 · Grafana :3000 · Registro :5000
+# Producción se despliega aparte con scripts/desplegar.sh (docker-compose.produccion.yml, puerto 8081).
+name: crm-pymes   # nombre fijo del proyecto Docker (la carpeta tiene un título largo)
 services:
   crm:
     build: .
@@ -11,7 +13,7 @@ services:
       - crm-registros:/datos          # registro de auditoría persistente
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8080' || exit 1"]
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/api/salud"]   # la app responde {"estado":"ok"}
       interval: 10s
       timeout: 3s
       retries: 5
@@ -50,7 +52,18 @@ services:
       - prometheus
     restart: unless-stopped
 
+  registro:
+    # Etapa 5 - Release: registro privado donde se publican las imágenes versionadas
+    image: registry:2.8.3
+    container_name: crm-registro
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - registro-datos:/var/lib/registry
+    restart: unless-stopped
+
 volumes:
   crm-registros:
   prometheus-datos:
   grafana-datos:
+  registro-datos:
