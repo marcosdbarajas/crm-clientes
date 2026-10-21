@@ -39,9 +39,9 @@ FALLOS=$(cat target/surefire-reports/TEST-*.xml | grep -o 'testsuite [^>]*' | gr
 COBERTURA=$(awk -F, 'NR>1{m+=$8; c+=$9} END{printf "%.1f", 100*c/(m+c)}' target/site/jacoco/jacoco.csv)
 echo "   Pruebas: $PRUEBAS · fallos: $FALLOS · cobertura de líneas: $COBERTURA %"
 
-titulo "[2/5] Construir la imagen Docker"
+titulo "[2/5] Empaquetar en una imagen Docker el mismo jar que pasó las pruebas"
 docker compose up -d --wait registro > /dev/null
-docker build -q -t "$IMAGEN" . > /dev/null
+docker build -q -f Dockerfile.release -t "$IMAGEN" . > /dev/null
 echo "   Imagen: $IMAGEN"
 
 titulo "[3/5] Publicar la imagen en el registro privado"

@@ -1,0 +1,12 @@
+# Etapa 5 - Release: imagen de la versión publicada.
+# No se vuelve a compilar: empaqueta exactamente el jar que ya pasó las 121 pruebas (mvn verify).
+FROM eclipse-temurin:21-jre
+# La app no corre como root: si alguien la vulnera, no controla el contenedor
+RUN useradd --system --create-home crm && mkdir -p /datos/logs && chown -R crm:crm /datos
+WORKDIR /app
+COPY target/crm-pymes-1.0.0.jar crm-pymes.jar
+ENV CRM_LOG_DIR=/datos/logs
+VOLUME ["/datos"]
+EXPOSE 8080
+USER crm
+CMD ["java", "-jar", "crm-pymes.jar", "8080"]
