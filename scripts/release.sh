@@ -30,7 +30,10 @@ echo " RELEASE CRM PyMEs $VERSION  (commit $COMMIT)"
 echo "=============================================="
 
 titulo "[1/5] Puerta de calidad: compilar, 121 pruebas y cobertura (mvn verify)"
-mvn -B -ntp -q clean verify 2>&1 | grep -v "^WARNING" | tail -5 || { echo "ERROR: las pruebas fallaron; no se publica la versión."; exit 1; }
+if ! mvn -B -ntp -q clean verify > /tmp/release-mvn.log 2>&1; then
+  grep -E "FAIL|ERROR" /tmp/release-mvn.log | head -15
+  echo "ERROR: las pruebas fallaron; no se publica la versión."; exit 1
+fi
 PRUEBAS=$(cat target/surefire-reports/TEST-*.xml | grep -o 'testsuite [^>]*' | grep -o ' tests="[0-9]*"' | grep -o '[0-9]*' | paste -sd+ | bc)
 FALLOS=$(cat target/surefire-reports/TEST-*.xml | grep -o 'testsuite [^>]*' | grep -o ' failures="[0-9]*"' | grep -o '[0-9]*' | paste -sd+ | bc)
 COBERTURA=$(awk -F, 'NR>1{m+=$8; c+=$9} END{printf "%.1f", 100*c/(m+c)}' target/site/jacoco/jacoco.csv)
