@@ -16,7 +16,7 @@ plan() {
   grep '^## ' docs/plan-de-pruebas.md | sed 's/^## /   /'
   echo ""
   echo "Casos de prueba planeados para los dos riesgos principales:"
-  awk '/^## 4\./,/^## 6\./' docs/plan-de-pruebas.md | grep -E '^\| *(SEG|INV)' | cut -d'|' -f2,3 | sed 's/^ */   /'
+  awk '/^## 4\./,/^## 6\./' docs/plan-de-pruebas.md | grep -E '^\| *(SEG|INV)' | cut -d'|' -f2,3 | tr -d '*' | sed 's/^ */   /'
 }
 
 code() {
@@ -39,7 +39,7 @@ build() {
   banner "3 · BUILD" "Compilar y empaquetar: jar con Maven e imagen con Docker"
   mvn -B -ntp -q -DskipTests clean package 2>&1 | grep -v "^WARNING" || true
   echo "Jar:    $(ls -lh target/crm-pymes-*.jar | awk '{print $9, "(" $5 ")"}')"
-  docker compose build -q crm
+  COMPOSE_BAKE=false docker compose build -q crm
   echo "Imagen: $(docker images crm-pymes:1.0.0 --format '{{.Repository}}:{{.Tag}} ({{.Size}}, creada {{.CreatedSince}})')"
 }
 
