@@ -11,9 +11,10 @@ source scripts/entorno.sh
 
 titulo() { echo ""; echo ">> $1"; }
 
-if [ -n "$(git status --porcelain)" ]; then
+# Las evidencias que regenera la etapa de pruebas no cuentan como cambios de código
+if [ -n "$(git status --porcelain -- . ':!evidencias')" ]; then
   echo "ERROR: hay cambios sin guardar en Git. Una versión solo se genera desde código confirmado (git commit)."
-  git status --short
+  git status --short -- . ':!evidencias'
   exit 1
 fi
 
