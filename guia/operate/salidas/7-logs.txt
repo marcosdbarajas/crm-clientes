@@ -1,0 +1,16 @@
+$ ./scripts/operar.sh logs 4
+{"id":436,"fecha":"2026-10-21T01:48:53.852395038Z","nivel":"INFO","tipo":"PETICION","usuario":"admin","ip":"172.18.0.1","metodo":"GET","ruta":"/api/resumen","codigo":200,"ms":15,"detalle":"Respuesta 200"}
+{"id":469,"fecha":"2026-10-21T01:51:27.756765965Z","nivel":"INFO","tipo":"APP_DETENIDA","usuario":"-","ip":"-","metodo":"-","ruta":"-","codigo":0,"ms":0,"detalle":"CRM PyMEs apagado"}
+{"id":470,"fecha":"2026-10-21T01:51:28.870003860Z","nivel":"INFO","tipo":"APP_INICIADA","usuario":"-","ip":"-","metodo":"-","ruta":"-","codigo":0,"ms":0,"detalle":"CRM PyMEs 1.0.0 encendido en el puerto 8080 (Java 21.0.12.1+1-LTS)"}
+{"id":473,"fecha":"2026-10-21T01:51:36.606743130Z","nivel":"INFO","tipo":"APP_INICIADA","usuario":"-","ip":"-","metodo":"-","ruta":"-","codigo":0,"ms":0,"detalle":"CRM PyMEs 1.0.0 encendido en el puerto 8080 (Java 21.0.12.1+1-LTS)"}
+
+$ docker logs --tail 4 crm-produccion
+Picked up JAVA_TOOL_OPTIONS: -Xmx256m
+CRM PyMEs escuchando en http://localhost:8080 · registro: /datos/logs/auditoria.jsonl
+Picked up JAVA_TOOL_OPTIONS: -Xmx256m
+CRM PyMEs escuchando en http://localhost:8080 · registro: /datos/logs/auditoria.jsonl
+
+$ docker volume ls --filter name=crm-produccion
+DRIVER    VOLUME NAME
+local     crm-produccion_registros
+

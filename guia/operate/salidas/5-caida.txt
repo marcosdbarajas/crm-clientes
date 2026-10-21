@@ -1,0 +1,11 @@
+$ docker inspect -f 'estado={{.State.Status}} salud={{.State.Health.Status}} reinicios={{.RestartCount}}' crm-produccion
+estado=running salud=healthy reinicios=0
+
+$ docker exec crm-produccion kill 1        # simular que la aplicación se cae
+01:51:27  estado=restarting salud=unhealthy reinicios=1
+01:51:30  estado=running salud=starting reinicios=1
+01:51:32  estado=running salud=starting reinicios=1
+01:51:34  estado=running salud=healthy reinicios=1
+
+$ curl -s localhost:8081/api/salud
+{"estado":"ok"}

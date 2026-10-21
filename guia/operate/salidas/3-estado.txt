@@ -1,0 +1,23 @@
+$ ./scripts/operar.sh estado
+>> Servicios
+crm-produccion  Up 2 minutes (healthy)   0.0.0.0:8081->8080/tcp, [::]:8081->8080/tcp
+crm-pymes       Up 39 minutes (healthy)  0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+crm-registro    Up 39 minutes            127.0.0.1:5000->5000/tcp
+crm-grafana     Up About an hour         0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+crm-prometheus  Up 38 minutes            0.0.0.0:9090->9090/tcp, [::]:9090->9090/tcp
+
+>> Salud
+   Desarrollo (8080): {"estado":"ok"}
+   Producción (8081): {"estado":"ok"} · versión 1.0.0-37
+   Encendida hace:    155 segundos
+
+>> Recursos (CPU y memoria)
+crm-produccion  CPU 4.98%  RAM 55.85MiB / 512MiB
+crm-pymes       CPU 0.25%  RAM 65.78MiB / 2.521GiB
+crm-registro    CPU 0.24%  RAM 19.15MiB / 2.521GiB
+crm-grafana     CPU 0.56%  RAM 167.1MiB / 2.521GiB
+crm-prometheus  CPU 0.19%  RAM 45.29MiB / 2.521GiB
+
+>> Últimos despliegues
+   2026-10-21 01:18:20 OK       1.0.0-37 (antes: ninguna)
+

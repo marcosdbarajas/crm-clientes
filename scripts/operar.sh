@@ -31,7 +31,7 @@ case "${1:-estado}" in
     tail -3 releases/despliegues.log 2>/dev/null | sed 's/^/   /' || echo "   (ninguno)"
     ;;
   logs)
-    docker exec crm-produccion tail -n "${2:-10}" /datos/logs/auditoria.jsonl
+    docker exec crm-produccion grep -v '"ruta":"/api/salud"' /datos/logs/auditoria.jsonl | tail -n "${2:-10}"   # sin los chequeos de salud
     ;;
   respaldo)
     ARCHIVO="auditoria-produccion-$(date '+%Y%m%d-%H%M%S').tar.gz"

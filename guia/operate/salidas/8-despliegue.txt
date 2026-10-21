@@ -1,0 +1,7 @@
+$ ./scripts/operar.sh reiniciar
+>> Producción reiniciada; esperando a que esté sana...
+   Producción: {"estado":"ok"} · versión 1.0.0-37
+
+$ tail -4 releases/despliegues.log
+2026-10-21 01:18:20 OK       1.0.0-37 (antes: ninguna)
+

@@ -1,0 +1,12 @@
+$ docker inspect -f '{{.HostConfig.RestartPolicy.Name}}' crm-produccion
+unless-stopped
+
+$ docker inspect -f '{{json .State.Health.Status}}' crm-produccion
+"healthy"
+
+$ docker inspect -f '{{range .State.Health.Log}}{{.Start.Format "15:04:05"}} código {{.ExitCode}}  {{.Output}}{{println}}{{end}}' crm-produccion | tail -4
+01:51:17 código 0  {"estado":"ok"}
+01:51:22 código 0  {"estado":"ok"}
+01:51:27 código 0  {"estado":"ok"}
+
+

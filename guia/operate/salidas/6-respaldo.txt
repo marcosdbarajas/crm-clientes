@@ -1,0 +1,12 @@
+$ ./scripts/operar.sh respaldo
+>> Respaldo creado: respaldos/auditoria-produccion-20261021-015134.tar.gz (8,0K)
+   Eventos guardados: 472
+   auditoria-produccion-20261021-015134.tar.gz
+   auditoria-produccion-20261021-014846.tar.gz
+   auditoria-produccion-20261021-014746.tar.gz
+   auditoria-produccion-20261021-011832.tar.gz
+
+$ ./scripts/operar.sh restaurar respaldos/auditoria-produccion-20261021-015134.tar.gz
+>> Restaurado respaldos/auditoria-produccion-20261021-015134.tar.gz; esperando a que producción esté sana...
+   Producción: {"estado":"ok"}
+

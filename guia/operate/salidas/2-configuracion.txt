@@ -1,0 +1,31 @@
+$ grep -v '^#' docker-compose.produccion.yml | sed '/^$/d'
+name: crm-produccion
+services:
+  crm:
+    image: localhost:5000/crm-pymes:${VERSION:?indica la versión a desplegar}
+    container_name: crm-produccion
+    ports:
+      - "8081:8080"
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xmx256m"     # límite de memoria de la JVM
+    volumes:
+      - registros:/datos                # auditoría de producción, separada de desarrollo
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/api/salud"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - monitoreo                       # misma red que Prometheus: también se monitorea producción
+volumes:
+  registros:
+networks:
+  monitoreo:
+    name: crm-pymes_default             # red del entorno de desarrollo (donde está Prometheus)
+    external: true
+
