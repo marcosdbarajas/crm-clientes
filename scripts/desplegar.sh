@@ -11,7 +11,7 @@ URL="http://localhost:8081"
 HISTORIAL="releases/despliegues.log"
 mkdir -p releases
 
-docker compose up -d --wait registro > /dev/null      # el registro y la red de monitoreo deben existir
+docker compose up -d --wait registro > /dev/null 2>&1      # el registro y la red de monitoreo deben existir
 
 VERSION="${1:-$(git tag --list 'v*' --sort=-creatordate | head -1 | sed 's/^v//')}"
 if [ -z "$VERSION" ]; then echo "ERROR: no hay versiones publicadas. Ejecuta primero ./scripts/release.sh"; exit 1; fi

@@ -71,7 +71,7 @@ monitor() {
   echo ""
   echo ">> Esperando a que Prometheus dispare las alertas (hasta 90 s)..."
   for i in $(seq 18); do
-    activas=$(curl -s localhost:9090/api/v1/alerts | grep -o '"state":"firing"' | wc -l)
+    activas=$(curl -s localhost:9090/api/v1/alerts | grep -o '"state":"firing"' | wc -l || true)
     [ "$activas" -ge 2 ] && break
     sleep 5
   done

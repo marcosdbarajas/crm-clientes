@@ -25,7 +25,7 @@ case "${1:-estado}" in
     echo "   Encendida hace:    $(curl -s -m 3 localhost:8081/metrics | grep '^crm_tiempo_activo_segundos' | awk '{print $2}') segundos"
     echo ""
     echo ">> Recursos (CPU y memoria)"
-    docker stats --no-stream --filter name=crm- --format '   {{.Name}}|CPU {{.CPUPerc}}|RAM {{.MemUsage}}' | column -t -s '|'
+    docker stats --no-stream $(docker ps --filter name=crm- --format '{{.Names}}') --format '   {{.Name}}|CPU {{.CPUPerc}}|RAM {{.MemUsage}}' | column -t -s '|'
     echo ""
     echo ">> Últimos despliegues"
     tail -3 releases/despliegues.log 2>/dev/null | sed 's/^/   /' || echo "   (ninguno)"

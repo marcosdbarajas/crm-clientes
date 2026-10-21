@@ -20,7 +20,7 @@ module.exports = [
  ]],
  ['Abrir las páginas', [
   ['V2', 'Abrir el túnel (ventana 2)', 'Abre OTRA ventana: Windows + R → cmd. Pega el comando; la ventana queda quieta, no la cierres.',
-    ['ssh -N -L 8080:localhost:8080 -L 3000:localhost:3000 -L 9090:localhost:9090 dev-lab'], '(no muestra nada: el túnel está abierto)'],
+    ['ssh -N -L 8080:localhost:8080 -L 8081:localhost:8081 -L 3000:localhost:3000 -L 9090:localhost:9090 dev-lab'], '(no muestra nada: el túnel está abierto)'],
   ['V3', 'Abrir el CRM (ventana 3)', 'Abre una tercera ventana CMD y pega. Entra con admin / marcos123 y abre la pestaña Monitoreo en tiempo real.', ['start http://localhost:8080']],
   ['V3', 'Abrir Grafana y Prometheus', 'En la misma ventana 3. Grafana: admin / marcos123.', ['start http://localhost:3000', 'start http://localhost:9090/alerts']]
  ]],

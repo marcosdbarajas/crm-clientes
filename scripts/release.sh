@@ -40,8 +40,8 @@ COBERTURA=$(awk -F, 'NR>1{m+=$8; c+=$9} END{printf "%.1f", 100*c/(m+c)}' target/
 echo "   Pruebas: $PRUEBAS · fallos: $FALLOS · cobertura de líneas: $COBERTURA %"
 
 titulo "[2/5] Empaquetar en una imagen Docker el mismo jar que pasó las pruebas"
-docker compose up -d --wait registro > /dev/null
-docker build -q -f Dockerfile.release -t "$IMAGEN" . > /dev/null
+docker compose up -d --wait registro > /dev/null 2>&1
+docker build -q -f Dockerfile.release -t "$IMAGEN" . > /dev/null 2>&1
 echo "   Imagen: $IMAGEN"
 
 titulo "[3/5] Publicar la imagen en el registro privado"
