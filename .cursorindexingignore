@@ -1,0 +1,11 @@
+# No se indexan (no ensucian la búsqueda semántica), pero el agente puede abrirlos si se los pides.
+**/*.min.js
+**/*.min.css
+**/*.map
+**/*.csv
+**/*.parquet
+**/coverage/**
+**/public/build/**
+**/storage/framework/**
+**/bootstrap/cache/**
+**/*.lock

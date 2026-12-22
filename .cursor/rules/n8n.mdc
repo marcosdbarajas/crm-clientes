@@ -1,0 +1,18 @@
+---
+description: Workflows de n8n versionados como JSON (seguridad, idempotencia, Meta Graph API)
+globs: n8n-workflows/**, **/*.workflow.json, **/workflows/*.json
+alwaysApply: false
+---
+
+# n8n
+
+- Los workflows se versionan como JSON exportado. Antes de guardarlos en git:
+  quita `pinData`, no dejes credenciales embebidas (solo referencias a Credentials por nombre o ID)
+  y no pongas tokens en encabezados de nodos HTTP Request: usa Credentials.
+- Nombres de nodo con verbo y objeto ("Obtener pedidos", "Publicar en Instagram").
+- Cada workflow de producción tiene un Error Workflow asignado.
+- Webhooks: autenticación (Header Auth o firma HMAC) y deduplicación por ID de evento.
+- Meta Graph API: respeta los límites de tasa (reintento con espera), maneja la expiración de tokens
+  y no guardes tokens de página en el JSON.
+- Si el MCP de n8n está conectado, úsalo para leer o ejecutar workflows en vez de adivinar su estructura.
+- Valida el JSON antes de entregarlo: `python3 -m json.tool archivo.json > /dev/null`.

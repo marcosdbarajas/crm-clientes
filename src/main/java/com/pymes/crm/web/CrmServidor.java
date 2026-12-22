@@ -35,6 +35,7 @@ import java.util.concurrent.Executors;
  *             GET|POST /api/clientes · DELETE /api/clientes/{id} (solo ADMIN)
  *             GET /api/productos · GET|POST /api/ventas
  * Solo ADMIN: GET /api/monitoreo/resumen · GET /api/monitoreo/eventos?desde=id
+ *             POST /api/productos/reabastecer (lo usa el Agente Asesor)
  * Prometheus: GET /metrics
  * Pruebas:    POST /api/pruebas/reiniciar (solo si se inicia en modo pruebas)
  * </pre>
@@ -74,6 +75,7 @@ public class CrmServidor {
             sesion(ex);
             responder(ex, 200, Json.lista(app.inventario().listarProductos(), Json::producto));
         });
+        ruta("/api/productos/reabastecer", this::reabastecer);
         ruta("/api/ventas", this::ventas);
         ruta("/api/pruebas/reiniciar", this::reiniciar);
         ruta("/api/monitoreo/resumen", this::monitoreoResumen);
@@ -184,6 +186,16 @@ public class CrmServidor {
         }
     }
 
+    /** POST /api/productos/reabastecer (solo ADMIN): ingresa unidades a la bodega. Lo usa el Agente Asesor. */
+    private void reabastecer(HttpExchange ex) throws IOException {
+        Sesion s = sesion(ex);
+        exigirMetodo(ex, "POST");
+        app.auth().exigirRol(s, Rol.ADMIN);
+        Map<String, String> f = parametros(leerCuerpo(ex));
+        responder(ex, 200, Json.producto(app.inventario().reabastecer(
+                Long.parseLong(valor(f, "productoId")), Integer.parseInt(valor(f, "cantidad")))));
+    }
+
     private void monitoreoResumen(HttpExchange ex) throws IOException {
         app.auth().exigirRol(sesion(ex), Rol.ADMIN);
         Monitor m = app.monitor();
@@ -208,7 +220,11 @@ public class CrmServidor {
         negocio.put("crm_ventas_valor_pesos", app.inventario().listarVentas().stream()
                 .mapToDouble(v -> v.total().doubleValue()).sum());
         negocio.put("crm_sesiones_activas", (double) app.auth().sesionesActivas());
-        byte[] cuerpo = FormatoPrometheus.generar(app.monitor().metricas(), negocio, java.time.Instant.now())
+        // Stock de cada producto: lo vigila el Agente Vigía y se grafica en Grafana
+        Map<String, Double> stockPorProducto = new LinkedHashMap<>();
+        app.inventario().listarProductos().forEach(pr -> stockPorProducto.put(pr.nombre(), (double) pr.stock()));
+        byte[] cuerpo = FormatoPrometheus.generar(app.monitor().metricas(), negocio, stockPorProducto,
+                        java.time.Instant.now())
                 .getBytes(StandardCharsets.UTF_8);
         ex.getResponseHeaders().set("Content-Type", "text/plain; version=0.0.4; charset=utf-8");
         ex.sendResponseHeaders(200, cuerpo.length);

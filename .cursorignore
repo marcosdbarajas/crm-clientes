@@ -1,0 +1,30 @@
+# Archivos que el agente y Tab no deben leer (sintaxis de .gitignore).
+# Grok Build ya ignora por defecto lo que está en .gitignore y los .env*; esto lo refuerza.
+# Ojo: la terminal y los MCP del agente pueden leer igual; por eso existe el hook guard_shell.py.
+
+# Secretos y llaves
+**/.env
+**/.env.*
+!**/.env.example
+**/*.pem
+**/*.key
+**/*.p12
+**/id_rsa*
+**/id_ed25519*
+**/credentials*.json
+**/service-account*.json
+
+# Respaldos y volcados de datos
+**/*.sql.gz
+**/*dump*.sql
+**/dumps/**
+**/backups/**
+**/*.tar.gz
+**/*.respaldo
+
+# Logs con datos de usuarios
+**/storage/logs/**
+**/auditoria.jsonl*
+
+# Uploads privados
+**/storage/app/private/**

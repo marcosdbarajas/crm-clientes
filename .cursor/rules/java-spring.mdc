@@ -1,0 +1,16 @@
+---
+description: Convenciones Java 25 y Spring Boot (capas, validación, pruebas, observabilidad)
+globs: **/*.java, **/pom.xml, **/build.gradle*, **/application*.yml, **/application*.properties
+alwaysApply: false
+---
+
+# Java y Spring Boot
+
+- Java 25 (LTS). Lee `pom.xml` para la versión de Spring Boot antes de usar APIs.
+- Capas: controller → service → repository. Inyección por constructor (sin `@Autowired` en campos).
+- DTOs como `record`. `@Valid` en los controladores y errores centralizados con `@RestControllerAdvice`.
+- Transacciones con `@Transactional` en la capa de servicio, no en controladores.
+- Pruebas: JUnit 5, MockMvc para endpoints, Testcontainers si se necesita BD real.
+- Observabilidad: Actuator + Micrometer exponiendo métricas para Prometheus; no expongas endpoints
+  sensibles de Actuator sin autenticación.
+- Microservicios: timeouts y reintentos en las llamadas entre servicios; health checks en Docker.

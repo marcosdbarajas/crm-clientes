@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      { "command": "python3 .cursor/hooks/guard_shell.py", "timeout": 10 }
+    ],
+    "afterFileEdit": [
+      { "command": "python3 .cursor/hooks/format_on_edit.py --registrar", "timeout": 10 }
+    ],
+    "stop": [
+      { "command": "python3 .cursor/hooks/format_on_edit.py --aplicar", "timeout": 90 }
+    ]
+  }
+}

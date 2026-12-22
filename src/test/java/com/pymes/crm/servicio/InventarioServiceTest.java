@@ -108,6 +108,42 @@ class InventarioServiceTest {
         }
     }
 
+    @Nested
+    @DisplayName("Reabastecimiento (lo ejecuta el Agente Asesor con aprobación del administrador)")
+    class Reabastecimiento {
+
+        @Test
+        @DisplayName("Ingresar 10 teclados con 6 en bodega deja 16")
+        void sumaAlStock() {
+            assertEquals(16, inventario.reabastecer(TECLADO, 10).stock());
+            assertEquals(16, stockTeclado());
+        }
+
+        @Test
+        @DisplayName("Después de agotar el stock, reabastecer permite volver a vender")
+        void reabastecerDespuesDeAgotar() {
+            inventario.vender(TECLADO, 6, "vendedor");
+            inventario.reabastecer(TECLADO, 3);
+            inventario.vender(TECLADO, 3, "vendedor");
+            assertEquals(0, stockTeclado());
+        }
+
+        @ParameterizedTest(name = "cantidad {0} -> rechazada")
+        @ValueSource(ints = {0, -5, 1001})
+        @DisplayName("Cantidades fuera de 1..1000 se rechazan y el stock no cambia")
+        void cantidadesInvalidas(int cantidad) {
+            assertThrows(ValidacionException.class, () -> inventario.reabastecer(TECLADO, cantidad));
+            assertEquals(6, stockTeclado());
+        }
+
+        @Test
+        @DisplayName("Producto inexistente: se rechaza")
+        void productoInexistente() {
+            ValidacionException e = assertThrows(ValidacionException.class, () -> inventario.reabastecer(99, 5));
+            assertEquals("No existe un producto con id 99", e.getMessage());
+        }
+    }
+
     @Test
     @DisplayName("Concurrencia: 10 ventas simultáneas de 1 unidad con 6 en bodega -> solo 6 se realizan")
     void ventasSimultaneas() throws InterruptedException {

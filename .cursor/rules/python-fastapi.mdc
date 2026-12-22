@@ -1,0 +1,35 @@
+---
+description: Convenciones Python 3.14 y FastAPI (async, Pydantic v2, agentes LLM, pruebas)
+globs: **/*.py, **/pyproject.toml, **/requirements*.txt
+alwaysApply: false
+---
+
+# Python y FastAPI
+
+## Entorno
+- Siempre dentro de `.venv` del proyecto (`python3 -m venv .venv`). Prohibido `pip install` global
+  y `--break-system-packages`.
+- Dependencias declaradas en `pyproject.toml` o `requirements.txt` con versión mínima.
+
+## FastAPI
+- Routers por dominio (`app/api/routes/<dominio>.py`) incluidos en `app/main.py`.
+- Esquemas Pydantic v2 separados de los modelos de BD. `response_model` en cada endpoint.
+- Dependencias con `Annotated[T, Depends(...)]`. Configuración con `pydantic-settings` leyendo variables de entorno.
+- Recursos compartidos (clientes HTTP, conexiones) en `lifespan`, no globales sueltos.
+- Async de punta a punta: `httpx.AsyncClient` con `timeout` explícito. Nunca `requests` dentro de código async.
+- Errores: `HTTPException` con mensajes claros y handlers propios para errores de dominio.
+
+## Agentes y LLM (agent-core)
+- Toda llamada a un modelo lleva timeout, reintentos con backoff (por ejemplo `tenacity`) y límite de tokens.
+- Salidas estructuradas validadas con Pydantic; si no validan, reintenta o falla de forma controlada.
+- No registres prompts ni respuestas con datos personales. Las API keys solo por variables de entorno.
+
+## Webhooks (Meta Graph API y similares)
+- Verifica la firma (`X-Hub-Signature-256` con HMAC-SHA256 y comparación en tiempo constante) antes de procesar.
+- Responde rápido (200) y procesa en segundo plano; deduplica por ID de evento.
+
+## Calidad
+- Type hints completos. `ruff` para lint y formato (el hook lo aplica tras cada edición).
+- Pruebas con `pytest`, `pytest-asyncio` y `httpx.ASGITransport` para la app FastAPI.
+- `logging` estructurado; nada de `print` en código de aplicación.
+- CORS restrictivo: lista explícita de orígenes, nunca `*` con credenciales.

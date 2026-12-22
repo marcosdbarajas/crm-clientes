@@ -1,0 +1,56 @@
+{
+  "_nota": "Grok Build ignora las claves que no conoce. terminalAllowlist corre sin pedir aprobación (coincidencia por prefijo). autoRun guía al clasificador del modo Auto-review. Nada de esto es una barrera de seguridad: la barrera dura es el hook guard_shell.py.",
+  "terminalAllowlist": [
+    "git status",
+    "git diff",
+    "git log",
+    "git show",
+    "pwd",
+    "php -l",
+    "php artisan test",
+    "php artisan route:list",
+    "php artisan about",
+    "vendor/bin/pint",
+    "vendor/bin/phpunit",
+    "vendor/bin/pest",
+    "composer validate",
+    "composer show",
+    "composer audit",
+    ".venv/bin/pytest",
+    ".venv/bin/ruff",
+    "docker ps",
+    "docker logs",
+    "docker compose ps",
+    "docker compose logs",
+    "docker compose config",
+    "./mvnw -q test",
+    "npm run build",
+    "npm run lint",
+    "npm test"
+  ],
+  "mcpAllowlist": [
+    "context7:*",
+    "laravel-boost:search-docs",
+    "laravel-boost:application-info",
+    "laravel-boost:list-routes",
+    "laravel-boost:database-schema",
+    "laravel-boost:last-error",
+    "laravel-boost:read-log-entries"
+  ],
+  "autoRun": {
+    "allow_instructions": [
+      "Running the project's tests, linters and formatters (php artisan test, vendor/bin/pint, ruff, pytest, mvnw test, npm run build or lint) is safe.",
+      "Read-only inspection commands (git status, git diff, git log, docker ps, docker logs, ls, reading source files other than .env) are safe.",
+      "Creating and editing source files inside the current workspace is safe."
+    ],
+    "block_instructions": [
+      "Always ask before using sudo or installing system packages (apt, snap).",
+      "Always ask before deleting files or directories, or running git reset --hard, git clean, or any git command that discards changes.",
+      "Always ask before stopping, removing or recreating Docker containers, or restarting system services with systemctl.",
+      "Always ask before running database migrations, seeders or SQL that modifies data, unless it targets the testing environment.",
+      "Always ask before git push, creating tags, or sending project data to external services.",
+      "Always ask before adding new dependencies (composer require, pip install, npm install).",
+      "Always ask before changing firewall, SSH, network or user account configuration."
+    ]
+  }
+}

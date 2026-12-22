@@ -1,0 +1,15 @@
+---
+description: Frontend web (Blade, HTML, CSS, JS): accesibilidad, responsive y formularios
+globs: **/*.blade.php, **/*.html, **/*.css, **/*.scss, **/*.js, **/*.ts, resources/js/**, resources/css/**
+alwaysApply: false
+---
+
+# Frontend web
+
+- HTML semántico (`header`, `main`, `nav`, `section`, `button` para acciones, `a` para navegación).
+- Accesibilidad: `alt` en imágenes, `label` asociado a cada campo, contraste AA, foco visible, navegable con teclado.
+- Responsive mobile-first; prueba a 360 px, 768 px y 1280 px.
+- Usa el stack que ya tenga el proyecto (Tailwind, Vite, Alpine). No agregues frameworks para algo simple.
+- Formularios: validación en el cliente para la experiencia y siempre también en el servidor.
+- Imágenes optimizadas (WebP/AVIF, `width`/`height`, `loading="lazy"` fuera de la primera pantalla).
+- Nada de claves ni tokens en JavaScript del navegador.

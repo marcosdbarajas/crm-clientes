@@ -86,6 +86,9 @@ public class Monitor {
                 tipo = "LOGIN_FALLIDO";
                 detalle = "Usuario o contraseña incorrectos";
             }
+        } else if (p.ruta().equals("/api/productos/reabastecer") && p.codigo() == 200) {
+            tipo = "REABASTECIMIENTO";
+            detalle = "Ingreso de mercancía a la bodega";
         } else if (p.ruta().equals("/api/logout") && p.codigo() == 204) {
             tipo = "SESION_CERRADA";
             detalle = "Cierre de sesión";

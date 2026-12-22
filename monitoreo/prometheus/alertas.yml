@@ -37,3 +37,19 @@ groups:
         annotations:
           resumen: "Errores internos del servidor"
           descripcion: "El CRM respondió con errores 5xx en los últimos 5 minutos."
+
+      - alert: ProductoAgotado
+        expr: crm_producto_stock_unidades{job="crm"} == 0
+        for: 10s
+        labels: { severidad: alerta }
+        annotations:
+          resumen: "Producto agotado: {{ $labels.producto }}"
+          descripcion: "El Agente Vigía ya lo detectó y el Asesor prepara un plan de compra en http://localhost:8094"
+
+      - alert: AgenteCaido
+        expr: up{job="agentes"} == 0
+        for: 30s
+        labels: { severidad: alerta }
+        annotations:
+          resumen: "Un agente inteligente no responde ({{ $labels.instance }})"
+          descripcion: "Prometheus no puede leer las métricas del agente desde hace más de 30 segundos."

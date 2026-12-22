@@ -1,0 +1,42 @@
+---
+description: Convenciones Laravel (PHP 8.5, SOLID, seguridad, Eloquent, tests)
+globs: **/*.php, routes/**, database/**, config/**
+alwaysApply: false
+---
+
+# Laravel
+
+Antes de escribir código, lee `composer.json` (versión de Laravel y paquetes) y una feature existente
+del proyecto para copiar sus convenciones. Si Laravel Boost está instalado, sus guías mandan sobre esta regla.
+
+## Arquitectura (SOLID aplicado)
+- Controladores delgados: reciben, delegan y responden. Máximo los 7 métodos REST; acciones extra → controlador invocable.
+- Validación en `FormRequest` (`rules()` + `authorize()`), nunca `$request->all()` sin validar.
+- Autorización con Policies/Gates (`Gate::authorize()`, middleware `can:`). Roles admin/cliente vía Gate o Policy, no con `if` sueltos.
+- Lógica de negocio en Actions/Services de una sola responsabilidad, inyectados por constructor.
+- APIs: `JsonResource` para la salida. Estados con Enums de PHP. Tipos de retorno y propiedades tipadas.
+
+## Base de datos
+- Migraciones reversibles (`down()` real). Una migración ya ejecutada no se edita: se crea otra.
+- Claves foráneas con `foreignId()->constrained()`, índices en columnas de búsqueda.
+- `DB::transaction()` en operaciones que tocan varias tablas.
+- Evita N+1: `with()` / `load()`; en desarrollo `Model::preventLazyLoading()`.
+
+## Seguridad
+- `$fillable` explícito; prohibido `$guarded = []`.
+- Blade con `{{ }}`. `{!! !!}` solo con HTML saneado y justificado.
+- `env()` solo dentro de `config/`. En el código usa `config()`.
+- Rate limiting en login, registro, recuperación de contraseña y APIs públicas.
+- Uploads: valida `mimes` y `max`, guarda en disco privado, sirve con URL firmada o controlador autorizado.
+
+## Tests
+- Feature test por endpoint: caso feliz + 403 (sin permiso) + 422 (validación).
+- `RefreshDatabase` solo contra la base de testing. Factories para los datos.
+- Usa Pest si el proyecto ya lo usa; si no, PHPUnit.
+
+## Herramientas
+- Formato: `vendor/bin/pint` (el hook lo aplica tras cada edición).
+- Compatibilidad: la VM corre PHP 8.5. Verifica que cada paquete lo soporte antes de instalarlo
+  (ejemplo real: `maatwebsite/excel` necesita `^4.0`).
+- Con Laravel Boost: usa `search-docs` antes de una API que no domines, y `database-schema` / `list-routes`
+  para inspeccionar en vez de suponer.

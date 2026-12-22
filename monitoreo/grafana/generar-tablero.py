@@ -20,11 +20,11 @@ def umbrales(*pasos):
     return {"mode": "absolute", "steps": [{"color": c, "value": v} for v, c in pasos]}
 
 
-def stat(titulo, expr, x, w, unidad="short", pasos=((None, "green"),), mapeos=None, color="background"):
+def stat(titulo, expr, x, w, unidad="short", pasos=((None, "green"),), mapeos=None, color="background", y=0):
     defaults = {"unit": unidad, "decimals": 0, "thresholds": umbrales(*pasos), "color": {"mode": "thresholds"}}
     if mapeos:
         defaults["mappings"] = mapeos
-    panel(titulo, "stat", [(expr, "")], x, 0, w, 4,
+    panel(titulo, "stat", [(expr, "")], x, y, w, 4,
           fieldConfig={"defaults": defaults, "overrides": []},
           options={"colorMode": color, "graphMode": "area", "textMode": "value",
                    "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": False}})
@@ -73,6 +73,32 @@ serie("Negocio: clientes, unidades en bodega y ventas", [
     ("crm_ventas_realizadas", "ventas")], 0, 20, 12)
 serie("Memoria de la JVM", [('crm_jvm_memoria_bytes{tipo="usada"}', "usada"), ('crm_jvm_memoria_bytes{tipo="maxima"}', "máxima")],
       12, 20, 12, unidad="bytes")
+
+# Fila 5: agentes inteligentes (Vigía reactivo y automático · Asesor deliberativo y semiautomático)
+paneles.append({"id": len(paneles) + 1, "type": "row", "title": "Agentes inteligentes", "collapsed": False,
+                "gridPos": {"x": 0, "y": 28, "w": 24, "h": 1}, "panels": []})
+EN_LINEA = [{"type": "value", "options": {"0": {"text": "APAGADO"}, "1": {"text": "EN LÍNEA"}}}]
+stat("Agente Vigía (reactivo)", 'up{job="agentes", instance="vigia:8093"}', 0, 4,
+     pasos=((None, "red"), (1, "green")), mapeos=EN_LINEA, y=29)
+stat("Agente Asesor (deliberativo)", 'up{job="agentes", instance="asesor:8094"}', 4, 4,
+     pasos=((None, "red"), (1, "green")), mapeos=EN_LINEA, y=29)
+stat("Alertas activas del Vigía", "sum(vigia_alertas_activas)", 8, 4, pasos=((None, "green"), (1, "orange")), y=29)
+stat("Plan esperando aprobación", "asesor_plan_pendiente", 12, 4, pasos=((None, "green"), (1, "orange")),
+     mapeos=[{"type": "value", "options": {"0": {"text": "NO"}, "1": {"text": "SÍ"}}}], y=29)
+stat("Planes ejecutados", "asesor_planes_ejecutados_total", 16, 4, color="value", y=29)
+stat("Unidades reabastecidas", "sum(asesor_unidades_reabastecidas_total) or vector(0)", 20, 4, color="value", y=29)
+panel("Stock por producto (lo que percibe el Vigía) · línea roja = mínimo 3", "timeseries",
+      [('crm_producto_stock_unidades{job="crm"}', "{{producto}}")], 0, 33, 12, 9,
+      fieldConfig={"defaults": {"unit": "short", "decimals": 0, "min": 0, "color": {"mode": "palette-classic"},
+                                "custom": {"drawStyle": "line", "lineWidth": 2, "fillOpacity": 10, "showPoints": "never",
+                                           "lineInterpolation": "stepAfter", "thresholdsStyle": {"mode": "line+area"}},
+                                "thresholds": umbrales((None, "transparent"), (0, "red"), (3, "transparent"))},
+                   "overrides": []},
+      options={"legend": {"displayMode": "list", "placement": "bottom"}, "tooltip": {"mode": "multi"}})
+serie("Decisiones de los agentes (cada minuto)", [
+    ('round(sum by (tipo) (increase(vigia_alertas_total[1m])))', "Vigía: {{tipo}}"),
+    ('round(sum(increase(asesor_unidades_reabastecidas_total[1m])))', "Asesor: unidades compradas")],
+      12, 33, 12, h=9, apilado=True)
 
 tablero = {
     "uid": "crm-pymes", "title": "CRM PyMEs · Monitoreo en tiempo real", "tags": ["crm", "seguridad"],

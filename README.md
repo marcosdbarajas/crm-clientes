@@ -24,19 +24,20 @@ Usuarios del CRM: `admin` / `marcos123` (administrador) y `vendedor` / `marcos12
 
 | Nivel | Herramienta | Cantidad | Resultado |
 |---|---|---|---|
-| Unitarias | JUnit 5 | 86 | ✅ 86 / 86 |
-| Integración (API REST real) | JUnit 5 + HttpClient | 35 | ✅ 35 / 35 |
+| Unitarias | JUnit 5 | 97 | ✅ 97 / 97 |
+| Integración (API REST real) | JUnit 5 + HttpClient | 41 | ✅ 41 / 41 |
 | API desde Postman | Postman + Newman | 21 peticiones · 42 validaciones | ✅ 0 fallos |
 | End-to-end (navegador) | Playwright | 17 | ✅ 17 / 17 |
-| Cobertura de código | JaCoCo | — | ✅ 93,4 % de líneas (mínimo 70 %) |
+| Cobertura de código | JaCoCo | — | ✅ 93,7 % de líneas (mínimo 70 %) |
+| Agentes inteligentes | unittest (Python) | 19 | ✅ 19 / 19 |
 
 ```
               /\
              /E2E\          17 · Playwright (Chromium)
             /------\
-           /  API   \       35 JUnit + 21 Postman/Newman
+           /  API   \       41 JUnit + 21 Postman/Newman
           /----------\
-         /  Unitarias \    86 · JUnit 5
+         /  Unitarias \    97 · JUnit 5 (+19 de los agentes en Python)
         /--------------\
 ```
 
@@ -58,6 +59,7 @@ crm-pymes/
 ├── src/main/resources/public/    # Interfaz web (HTML, CSS, JS)
 ├── src/test/java/com/pymes/crm/  # Etapa 4: pruebas unitarias y de integración (JUnit 5)
 ├── postman/                      # Etapa 4: colección de Postman + Newman
+├── agentes/                      # Agentes inteligentes: Vigía (reactivo) y Asesor (deliberativo)
 ├── monitoreo/                    # Etapa 8: Prometheus (reglas de alerta) y Grafana (tablero)
 ├── Dockerfile · docker-compose.yml  # Etapas 6-8: CRM + Prometheus + Grafana en contenedores
 ├── e2e/                          # Etapa 4: pruebas end-to-end (Playwright)
@@ -137,3 +139,27 @@ Reglas de alerta: CRM caído, fuerza bruta, recorrido de rutas, muchos accesos d
   (33 comandos validados en orden). Se regenera con `node guia/generar-guia.js`.
 - `presentacion/Etapa4-Pruebas-CRM-PyMEs.pptx` (y `.pdf`): se genera al final de la ejecución oficial,
   con los números leídos de los reportes de esa ejecución.
+
+## Agentes inteligentes
+
+Dos agentes en Python (sin dependencias externas) trabajan sobre el CRM y están **conectados entre sí**.
+
+| | Agente Vigía | Agente Asesor |
+|---|---|---|
+| Clasificación | **Reactivo** (reglas condición → acción) | **Deliberativo** (basado en metas y utilidad) |
+| Modo | **Automático**: revisa el CRM cada 10 s | **Semiautomático**: actúa solo cuando el administrador aprueba |
+| Tarea | Detecta productos agotados o bajo el mínimo, caídas del CRM y ataques (fuerza bruta, recorrido de rutas) | Estima el ritmo de venta, compara 3 planes de compra con una función de utilidad, elige el mejor y reabastece el CRM |
+| Conexión | Le avisa al Asesor cada vez que un producto se agota o baja del mínimo | Lee el historial de stock del Vigía y arma un plan en cuanto recibe un aviso |
+| Página | http://localhost:8093 | http://localhost:8094 |
+
+```bash
+docker compose up -d --build --wait     # CRM + Prometheus + Grafana + los dos agentes
+./scripts/simular-ventas.sh             # vende durante 150 s para que el stock baje
+cd agentes && python3 -m unittest discover -s pruebas -v   # pruebas de los agentes
+```
+
+Para el Asesor, el CRM tiene `POST /api/productos/reabastecer` (solo ADMIN, queda auditado como `REABASTECIMIENTO`)
+y `/metrics` publica `crm_producto_stock_unidades{producto="..."}`. En Grafana, la fila **Agentes inteligentes**
+muestra el stock por producto con la línea del mínimo, las alertas del Vigía y las compras del Asesor.
+Prometheus agrega las alertas `ProductoAgotado` y `AgenteCaido`.
+

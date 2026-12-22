@@ -12,6 +12,30 @@ public final class FormatoPrometheus {
 
     /** @param negocio métricas del negocio (clientes, stock, ventas...) como nombre -> valor */
     public static String generar(Metricas m, Map<String, Double> negocio, Instant ahora) {
+        return generar(m, negocio, Map.of(), ahora);
+    }
+
+    /**
+     * @param stockPorProducto unidades en bodega de cada producto (nombre -> stock); se publica como
+     *                         {@code crm_producto_stock_unidades{producto="..."}}
+     */
+    public static String generar(Metricas m, Map<String, Double> negocio, Map<String, Double> stockPorProducto,
+                                 Instant ahora) {
+        StringBuilder sb = new StringBuilder(generarBase(m, negocio, ahora));
+        if (!stockPorProducto.isEmpty()) {
+            metrica(sb, "crm_producto_stock_unidades", "gauge", "Unidades en bodega de cada producto");
+            stockPorProducto.forEach((producto, stock) ->
+                    linea(sb, "crm_producto_stock_unidades", "{producto=\"" + etiqueta(producto) + "\"}", stock));
+        }
+        return sb.toString();
+    }
+
+    /** Escapa una etiqueta según el formato de Prometheus (barra invertida, comillas y saltos de línea). */
+    static String etiqueta(String valor) {
+        return valor.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", "\\n");
+    }
+
+    private static String generarBase(Metricas m, Map<String, Double> negocio, Instant ahora) {
         StringBuilder sb = new StringBuilder();
         Runtime rt = Runtime.getRuntime();
 

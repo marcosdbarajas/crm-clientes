@@ -1,5 +1,6 @@
 # Entorno de desarrollo: CRM + monitoreo (Prometheus, Grafana) + registro de imágenes (Release).
 #   docker compose up -d --build --wait  ->  CRM :8080 · Prometheus :9090 · Grafana :3000 · Registro :5000
+#                                            Agente Vigía :8093 · Agente Asesor :8094
 # Producción se despliega aparte con scripts/desplegar.sh (docker-compose.produccion.yml, puerto 8081).
 name: crm-pymes   # nombre fijo del proyecto Docker (la carpeta tiene un título largo)
 services:
@@ -86,6 +87,57 @@ services:
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8092/salud"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  vigia:
+    # Agente 1 · REACTIVO y AUTOMÁTICO: vigila stock, caídas y ataques con reglas condición-acción
+    build: ./agentes
+    image: crm-agente-vigia:1.0.0
+    container_name: crm-agente-vigia
+    command: ["python", "vigia.py"]
+    environment:
+      CRM_URL: http://crm:8080
+      CRM_USUARIO: admin
+      CRM_CONTRASENA: marcos123
+      ASESOR_URL: http://asesor:8094     # conexión entre agentes: le avisa al Asesor
+      VIGIA_INTERVALO: "10"              # segundos entre cada revisión
+      STOCK_MINIMO: "3"
+    ports:
+      - "127.0.0.1:8093:8093"            # página del agente (se ve desde Windows con el túnel SSH)
+    depends_on:
+      crm:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8093/salud', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  asesor:
+    # Agente 2 · DELIBERATIVO y SEMIAUTOMÁTICO: planea compras y solo actúa si el administrador aprueba
+    build: ./agentes
+    image: crm-agente-asesor:1.0.0
+    container_name: crm-agente-asesor
+    command: ["python", "asesor.py"]
+    environment:
+      CRM_URL: http://crm:8080
+      CRM_USUARIO: admin
+      CRM_CONTRASENA: marcos123
+      VIGIA_URL: http://vigia:8093       # conexión entre agentes: lee el historial de stock del Vigía
+      STOCK_MINIMO: "3"
+      ASESOR_PRESUPUESTO: "3000000"      # pesos disponibles para comprar
+      ASESOR_HORIZONTE_HORAS: "8"        # el plan debe cubrir una jornada
+    ports:
+      - "127.0.0.1:8094:8094"
+    depends_on:
+      crm:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8094/salud', timeout=2)"]
       interval: 10s
       timeout: 3s
       retries: 5

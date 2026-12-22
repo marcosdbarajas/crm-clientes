@@ -1,0 +1,20 @@
+---
+description: Docker, scripts y servicios en la VM dev-lab (volúmenes, puertos, red cambiante)
+globs: **/Dockerfile*, **/docker-compose*.yml, **/docker-compose*.yaml, **/compose*.yml, **/compose*.yaml, **/*.sh
+alwaysApply: false
+---
+
+# Docker y VM dev-lab
+
+- La IP de la VM cambia según la red (casa, universidad, datos del celular). Usa `localhost` dentro de la VM
+  o `dev-lab.mshome.net` desde Windows. Nunca una IP fija.
+- Puertos abiertos en `ufw`: 22, 80, 8000, 8090. MySQL (3306) cerrado a propósito. No abras más sin pedirlo.
+- Hay volúmenes con datos reales (n8n, CRM). Prohibido `docker volume rm`, `docker volume prune`,
+  `docker system prune`, `docker compose down -v`.
+- `cloudflared` está detenido a propósito (`restart=no`): no lo reinicies ni lo borres.
+- Docker Compose v2 (`docker compose`), imágenes con versión fija (no `latest`), `healthcheck` en servicios
+  con dependencias, usuario no root, secretos vía `env_file` y nunca dentro de la imagen.
+- Scripts bash: `set -euo pipefail`, variables entre comillas, idempotentes, con mensajes de qué hacen.
+- El disco de la VM es limitado: evita builds redundantes y no limpies cachés sin permiso.
+- Logs de auditoría en JSONL: escribe cada línea completa de una vez (append + flush) y, al leer,
+  tolera una última línea cortada por un apagado brusco.

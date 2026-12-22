@@ -20,3 +20,9 @@ scrape_configs:
         labels:
           aplicacion: crm-pymes
           entorno: produccion
+  - job_name: agentes
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["vigia:8093", "asesor:8094"]
+        labels:
+          aplicacion: crm-pymes

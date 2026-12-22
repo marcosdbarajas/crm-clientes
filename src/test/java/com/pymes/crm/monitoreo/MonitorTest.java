@@ -40,7 +40,9 @@ class MonitorTest {
             "GET, /%2e%2e/%2E%2E/etc/passwd, 400, RECORRIDO_DE_RUTAS, CRITICO",
             "GET, /api/clientes, 500, ERROR_SERVIDOR, CRITICO",
             "POST, /api/clientes, 400, PETICION_RECHAZADA, INFO",
-            "GET, /api/clientes, 200, PETICION, INFO"
+            "GET, /api/clientes, 200, PETICION, INFO",
+            "POST, /api/productos/reabastecer, 200, REABASTECIMIENTO, INFO",
+            "POST, /api/productos/reabastecer, 403, ACCESO_DENEGADO, ALERTA"
     })
     @DisplayName("Clasifica cada petición según su riesgo")
     void clasificaPeticiones(String metodo, String ruta, int codigo, String tipo, Nivel nivel) {
@@ -110,5 +112,27 @@ class MonitorTest {
         assertTrue(texto.contains("crm_http_duracion_segundos_count 2"));
         assertTrue(texto.contains("crm_tiempo_activo_segundos 60"));
         assertTrue(texto.contains("crm_clientes_registrados 3"));
+    }
+
+    @Test
+    @DisplayName("Publica el stock de cada producto con su nombre como etiqueta (lo usa el Agente Vigía)")
+    void stockPorProducto() {
+        String texto = FormatoPrometheus.generar(monitor.metricas(), Map.of(),
+                Map.of("Teclado inalámbrico", 6.0), Instant.parse("2026-10-14T20:00:00Z"));
+        assertTrue(texto.contains("# TYPE crm_producto_stock_unidades gauge"), texto);
+        assertTrue(texto.contains("crm_producto_stock_unidades{producto=\"Teclado inalámbrico\"} 6"), texto);
+    }
+
+    @Test
+    @DisplayName("Escapa comillas y barras en las etiquetas para no romper el formato de Prometheus")
+    void escapaEtiquetas() {
+        assertEquals("Cable \\\"USB\\\" C\\\\A", FormatoPrometheus.etiqueta("Cable \"USB\" C\\A"));
+    }
+
+    @Test
+    @DisplayName("Sin productos no se publica la métrica de stock por producto")
+    void sinProductos() {
+        String texto = FormatoPrometheus.generar(monitor.metricas(), Map.of(), Instant.parse("2026-10-14T20:00:00Z"));
+        assertFalse(texto.contains("crm_producto_stock_unidades"));
     }
 }

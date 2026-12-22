@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agente Vigía · CRM PyMEs</title>
+<style>
+  :root { --fondo:#f4f6fb; --panel:#fff; --texto:#1f2937; --suave:#6b7280; --borde:#e5e7eb; --primario:#2563eb;
+          --exito:#15803d; --error:#b91c1c; --alerta:#b45309; }
+  [hidden] { display:none !important; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--fondo); color:var(--texto); }
+  .barra { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; padding:16px 32px; background:var(--panel); border-bottom:1px solid var(--borde); }
+  .barra h1 { margin:0; font-size:1.3rem; }
+  .barra p { margin:2px 0 0; color:var(--suave); font-size:.9rem; }
+  .chip { font-size:.85rem; padding:6px 12px; border-radius:999px; background:#fef3c7; }
+  .chip.ok { background:#dcfce7; color:var(--exito); } .chip.mal { background:#fee2e2; color:var(--error); }
+  .contenido { max-width:1100px; margin:24px auto; padding:0 16px; display:grid; gap:20px; }
+  .tarjetas { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; }
+  .kpi, .panel { background:var(--panel); border:1px solid var(--borde); border-radius:14px; padding:18px; }
+  .kpi span { color:var(--suave); font-size:.9rem; } .kpi strong { display:block; font-size:1.7rem; margin-top:6px; }
+  .panel h2 { margin:0 0 12px; font-size:1.1rem; }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--borde); vertical-align:top; }
+  th { color:var(--suave); font-weight:600; }
+  .n { font-size:.75rem; font-weight:700; padding:2px 8px; border-radius:999px; white-space:nowrap; }
+  .CRITICA { background:#fee2e2; color:var(--error); } .ALERTA { background:#fef3c7; color:var(--alerta); }
+  .RESUELTA { background:#dcfce7; color:var(--exito); } .INFO { background:#e0e7ff; color:#3730a3; }
+  .vacio { color:var(--suave); }
+  .tabla { overflow-x:auto; }
+  @media (max-width:600px) { .barra { padding:14px 16px; } }
+</style>
+</head>
+<body>
+<header class="barra">
+  <div>
+    <h1>Agente Vigía</h1>
+    <p>Agente reactivo · modo automático · vigila el CRM PyMEs</p>
+  </div>
+  <span id="crm" class="chip">Conectando…</span>
+</header>
+<main class="contenido">
+  <section class="tarjetas">
+    <div class="kpi"><span>Alertas activas</span><strong id="kActivas">–</strong></div>
+    <div class="kpi"><span>Stock mínimo</span><strong id="kMinimo">–</strong></div>
+    <div class="kpi"><span>Revisa cada</span><strong id="kIntervalo">–</strong></div>
+    <div class="kpi"><span>Último ciclo</span><strong id="kCiclo" style="font-size:1.1rem">–</strong></div>
+  </section>
+  <section class="panel">
+    <h2>Alertas activas</h2>
+    <div class="tabla"><table><thead><tr><th>Nivel</th><th>Tipo</th><th>Mensaje</th><th>Desde</th></tr></thead>
+    <tbody id="activas"></tbody></table></div>
+  </section>
+  <section class="panel">
+    <h2>Stock que percibe en este momento</h2>
+    <div class="tabla"><table><thead><tr><th>Producto</th><th>Unidades</th><th>Estado</th></tr></thead>
+    <tbody id="stock"></tbody></table></div>
+  </section>
+  <section class="panel">
+    <h2>Bitácora de decisiones</h2>
+    <div class="tabla"><table><thead><tr><th>Fecha</th><th>Regla</th><th>Acción</th><th>Mensaje</th></tr></thead>
+    <tbody id="bitacora"></tbody></table></div>
+  </section>
+  <section class="panel">
+    <h2>Reglas condición → acción</h2>
+    <div class="tabla"><table><thead><tr><th>Regla</th><th>Si…</th><th>Entonces…</th></tr></thead>
+    <tbody id="reglas"></tbody></table></div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const hora = f => f ? new Date(f).toLocaleString("es-CO") : "–";
+const fila = (celdas, vacio, cols) => celdas.length ? celdas.join("") : `<tr><td colspan="${cols}" class="vacio">${vacio}</td></tr>`;
+
+async function actualizar() {
+  try {
+    const e = await (await fetch("/api/estado")).json();
+    $("crm").textContent = e.crmDisponible ? "CRM en línea" : "CRM sin respuesta";
+    $("crm").className = "chip " + (e.crmDisponible ? "ok" : "mal");
+    $("kActivas").textContent = e.alertasActivas.length;
+    $("kMinimo").textContent = e.stockMinimo + " u";
+    $("kIntervalo").textContent = e.intervaloSegundos + " s";
+    $("kCiclo").textContent = hora(e.ultimoCiclo);
+    $("activas").innerHTML = fila(e.alertasActivas.map(a =>
+      `<tr><td><span class="n ${a.nivel}">${a.nivel}</span></td><td>${esc(a.tipo)}</td><td>${esc(a.mensaje)}</td><td>${hora(a.desde)}</td></tr>`),
+      "Sin alertas activas: todo en orden.", 4);
+    $("stock").innerHTML = fila(Object.entries(e.stock).map(([p, u]) => {
+      const est = u <= 0 ? ["CRITICA", "Agotado"] : u < e.stockMinimo ? ["ALERTA", "Bajo el mínimo"] : ["RESUELTA", "Normal"];
+      return `<tr><td>${esc(p)}</td><td>${u}</td><td><span class="n ${est[0]}">${est[1]}</span></td></tr>`;
+    }), "Todavía no hay lecturas.", 3);
+    $("bitacora").innerHTML = fila(e.bitacora.map(b =>
+      `<tr><td>${hora(b.fecha)}</td><td>${b.regla}</td><td><span class="n ${b.nivel}">${esc(b.accion)}</span></td><td>${esc(b.mensaje)}</td></tr>`),
+      "Aún no ha tomado decisiones.", 4);
+    $("reglas").innerHTML = e.reglas.map(r => `<tr><td>${r.id}</td><td>${esc(r.condicion)}</td><td>${esc(r.accion)}</td></tr>`).join("");
+  } catch (err) {
+    $("crm").textContent = "Sin conexión con el agente";
+    $("crm").className = "chip mal";
+  }
+}
+actualizar();
+setInterval(actualizar, 3000);
+</script>
+</body>
+</html>
